@@ -118,7 +118,7 @@ class H(BaseHTTPRequestHandler):
                 name = os.path.basename(q["name"][0]); p = os.path.join(OUT, name)
                 b = open(p, "rb").read()
                 self.send_response(200)
-                ct = "application/json" if name.endswith(".json") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                ct = "application/json; charset=utf-8" if name.endswith(".json") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                 self.send_header("Content-Type", ct)
                 self.send_header("Content-Disposition", "attachment; filename*=UTF-8''" + urllib.parse.quote(name))
                 self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
@@ -226,7 +226,7 @@ class H(BaseHTTPRequestHandler):
                         say(f"OK {os.path.basename(p)}  [{t['name']}]  {len(rows)} table rows" if rows else f"OK {os.path.basename(p)}  [{t['name']}]")
                     except Exception as e:
                         say(f"!! {os.path.basename(p)}: {e}")
-                if results: outs.append(templates.write_workbook(t, results, OUT, add_src))
+                if results: outs.extend(templates.write_workbook(t, results, OUT, add_src))
             else:
                 if key == "generic" and kind == "auto":
                     say("NOTE: some PDFs are of an unknown type — saved as plain text. Use the 'Teach a new PDF' tab to teach this type.")

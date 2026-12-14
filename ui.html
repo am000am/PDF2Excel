@@ -54,8 +54,8 @@ h3{font-size:14px;margin:14px 0 6px}.msg{color:var(--mut);font-size:13px}.ed{bac
  <div class="card"><h2>2. Options</h2>
   <div class="row"><label>Document type&nbsp;<select id="kind"></select></label>
    <label><input type="checkbox" id="srccol"> add a “Source file” column (for your own types)</label></div>
-  <div class="row"><label>Save Excel files in&nbsp;<input type="text" id="out" size="50"></label></div>
-  <button class="b" id="go" disabled>Convert to Excel</button>
+  <div class="row"><label>Save Excel &amp; JSON files in&nbsp;<input type="text" id="out" size="50"></label></div>
+  <button class="b" id="go" disabled>Convert to Excel &amp; JSON</button>
  </div>
  <div class="card" id="resc" style="display:none"><h2>Result</h2><div class="res" id="res"></div><p class="msg" id="where"></p><div id="log"></div></div>
 </section>
@@ -140,11 +140,13 @@ $('#go').onclick=async()=>{$('#go').disabled=true;$('#go').textContent='Converti
  try{const r=await api('/api/convert',{ids:files.map(f=>f.id),kind:$('#kind').value,out:$('#out').value,source_col:$('#srccol').checked});
   $('#resc').style.display='block';window._outs=r.outputs;$('#res').innerHTML=r.outputs.length?r.outputs.map((o,i)=>`<div class="row"><input type="text" id="sn${i}" value="${esc(o.name)}" size="38"><button class="b" onclick="saveAs(${i})">Save as… (choose folder &amp; name)</button><a href="${o.url}" download="${esc(o.name)}">⬇ quick download</a></div>`).join(''):'<span class="bad">Nothing was converted.</span>';
   $('#where').textContent='Also saved in: '+r.out;$('#log').textContent=r.log.join('\n')}catch(e){alert(e.message)}
- $('#go').textContent='Convert to Excel';$('#go').disabled=!files.length};
+ $('#go').textContent='Convert to Excel & JSON';$('#go').disabled=!files.length};
 
-async function saveAs(i){const o=window._outs[i];let name=($('#sn'+i).value.trim()||o.name);if(!/\.xlsx$/i.test(name))name+='.xlsx';
+async function saveAs(i){const o=window._outs[i];const isJson=/\.json$/i.test(o.name);let name=($('#sn'+i).value.trim()||o.name);
+ if(isJson){if(!/\.json$/i.test(name))name+='.json'}else{if(!/\.xlsx$/i.test(name))name+='.xlsx'}
  try{const blob=await (await fetch(o.url)).blob();
-  if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:name,types:[{description:'Excel file',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]});const w=await h.createWritable();await w.write(blob);await w.close();alert('Saved.')}
+  if(window.showSaveFilePicker){const types=isJson?[{description:'JSON file',accept:{'application/json':['.json']}}]:[{description:'Excel file',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}];
+   const h=await showSaveFilePicker({suggestedName:name,types});const w=await h.createWritable();await w.write(blob);await w.close();alert('Saved.')}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}}catch(e){if(e.name!=='AbortError')alert(e.message)}}
 /* ---------- Teach tab ---------- */
 const uid=()=>Math.random().toString(36).slice(2,9);

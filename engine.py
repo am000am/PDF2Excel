@@ -45,6 +45,11 @@ def load_config():
         pass
     return cfg
 
+def write_json_file(out_path, payload):
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2, default=str)
+    return out_path
+
 # ------------------------------------------------------------------ helpers
 NAVY = PatternFill("solid", fgColor="1F5F7A")
 BAND = PatternFill("solid", fgColor="E8F0F4")
@@ -156,11 +161,27 @@ def parse_mawani(path, pages):
 
 def write_mawani(recs, outdir, cfg):
     wb = Workbook(); ws = wb.active; ws.title = "Invoices"
-    ws.append(["#", "Bill Number", "Invoice Number", "Sdad Number", "Issue Date", "Biller Name",
-               "Consumer Name", "Importer Name", "Description", "Price After VAT (SAR)"])
+    headers = ["#", "Bill Number", "Invoice Number", "Sdad Number", "Issue Date", "Biller Name",
+               "Consumer Name", "Importer Name", "Description", "Price After VAT (SAR)"]
+    ws.append(headers)
+    json_rows = []
     for i, r in enumerate(recs, 1):
-        ws.append([i, r["bill"], r["inv"], r["sdad"], r["date"], cfg["mawani_biller_name"],
-                   cfg["mawani_consumer_name"], cfg["mawani_importer_name"], cfg["mawani_description"], r["amount"]])
+        row_vals = [i, r["bill"], r["inv"], r["sdad"], r["date"], cfg["mawani_biller_name"],
+                    cfg["mawani_consumer_name"], cfg["mawani_importer_name"], cfg["mawani_description"], r["amount"]]
+        ws.append(row_vals)
+        json_rows.append({
+            "index": i,
+            "bill_number": r["bill"],
+            "invoice_number": r["inv"],
+            "sdad_number": r["sdad"],
+            "issue_date": r["date"].strftime("%Y-%m-%d") if hasattr(r["date"], "strftime") else r["date"],
+            "biller_name": cfg["mawani_biller_name"],
+            "consumer_name": cfg["mawani_consumer_name"],
+            "importer_name": cfg["mawani_importer_name"],
+            "description": cfg["mawani_description"],
+            "price_after_vat_sar": r["amount"],
+            "containers": r.get("containers", []),
+        })
     n = ws.max_row
     ws.append([]); ws.append(["", "Total", "", "", "", "", "", "", "", f"=SUM(J2:J{n})"])
     style_header(ws)
@@ -172,7 +193,13 @@ def write_mawani(recs, outdir, cfg):
     ws.cell(n + 2, 10).number_format = MONEY_FMT
     set_widths(ws, [5, 22, 22, 18, 13, 24, 22, 48, 24, 20])
     ws.freeze_panes = "A2"; ws.auto_filter.ref = f"A1:J{n}"
-    out = os.path.join(outdir, "Mawani_Invoices.xlsx"); wb.save(out); return out
+    out = os.path.join(outdir, "Mawani_Invoices.xlsx"); wb.save(out)
+    json_out = write_json_file(os.path.join(outdir, "Mawani_Invoices.json"), {
+        "type": "mawani",
+        "total_amount": round(sum(r["amount"] for r in recs), 2),
+        "items": json_rows,
+    })
+    return [out, json_out]
 
 # ------------------------------------------------------------------ TAS
 def parse_tas(path, pages):
@@ -187,18 +214,25 @@ def write_tas(recs, outdir):
     wb = Workbook(); ws = wb.active; ws.title = "Appointments"
     ws.append(["Appointment No.", "Container No."])
     seen = set()
+    json_rows = []
     for r in recs:
         for a in r["appts"]:
             for c in (r["containers"] or [""]):
                 if (a, c) in seen: continue
                 seen.add((a, c)); ws.append([a, c])
+                json_rows.append({"appointment_no": a, "container_no": c})
     style_header(ws)
     for row in ws.iter_rows(min_row=2):
         for c in row: c.border = BOX; c.number_format = "@"
         if not row[1].value:
             for c in row: c.fill = PatternFill("solid", fgColor="FFF2CC")
     set_widths(ws, [26, 18]); ws.freeze_panes = "A2"
-    out = os.path.join(outdir, "Appointments_Containers.xlsx"); wb.save(out); return out
+    out = os.path.join(outdir, "Appointments_Containers.xlsx"); wb.save(out)
+    json_out = write_json_file(os.path.join(outdir, "Appointments_Containers.json"), {
+        "type": "tas",
+        "items": json_rows,
+    })
+    return [out, json_out]
 
 # ------------------------------------------------------------------ SOA
 DATE_RE = re.compile(r"^\s*(\d{2}-[A-Z]{3}-\d{4})\s")
@@ -243,9 +277,23 @@ def write_soa(rec, outdir, log):
     H = ["Doc Date", "Your Order Number", "Delivery Document", "Invoice Number", "Doc Type", "Due Date",
          "Trxn Amount", "Trxn Currncy", "Clearing Doc"]
     secs = rec["sections"]
+    json_sections = []
     for k, (name, rows, sub) in enumerate(secs):
         ws = wb.create_sheet(f"Ship To {name}"[:31]); ws.append(H)
-        for r in rows: ws.append(list(r))
+        sec_rows = []
+        for r in rows:
+            ws.append(list(r))
+            sec_rows.append({
+                "doc_date": r[0].strftime("%Y-%m-%d") if hasattr(r[0], "strftime") else r[0],
+                "your_order_number": r[1],
+                "delivery_document": r[2],
+                "invoice_number": r[3],
+                "doc_type": r[4],
+                "due_date": r[5].strftime("%Y-%m-%d") if hasattr(r[5], "strftime") else r[5],
+                "trxn_amount": r[6],
+                "trxn_currency": r[7],
+                "clearing_doc": r[8],
+            })
         n = ws.max_row
         calc = round(sum(r[6] for r in rows), 2)
         if sub is None: sub = calc
@@ -265,14 +313,30 @@ def write_soa(rec, outdir, log):
         ws.freeze_panes = "A2"; ws.auto_filter.ref = f"A1:I{n}"
         ok = abs(calc - sub) < 0.01
         log(f"   {ws.title}: {len(rows)} rows, sub-total {sub:,.2f} " + ("(matches the rows)" if ok else f"(WARNING: rows add up to {calc:,.2f})"))
+        json_sections.append({
+            "ship_to": name,
+            "subtotal": sub,
+            "calculated_total": calc,
+            "rows": sec_rows,
+        })
     for b in rec["bad"]:
         log(f"   WARNING: line not understood and skipped: {b.strip()[:80]}")
-    out = os.path.join(outdir, f"SOA_{rec['account'] or 'statement'}.xlsx"); wb.save(out); return out
+    base_name = f"SOA_{rec['account'] or 'statement'}"
+    out = os.path.join(outdir, f"{base_name}.xlsx"); wb.save(out)
+    json_out = write_json_file(os.path.join(outdir, f"{base_name}.json"), {
+        "type": "soa",
+        "account": rec.get("account", ""),
+        "closing_balance": rec.get("closing"),
+        "sections": json_sections,
+        "unparsed_lines": rec.get("bad", []),
+    })
+    return [out, json_out]
 
 # ------------------------------------------------------------------ generic
 def write_generic(paths, outdir, log):
     wb = Workbook(); ws = wb.active; ws.title = "All Pages"
     r = 1
+    json_pages = []
     for path in paths:
         with pdfplumber.open(path) as pdf:
             for pn, page in enumerate(pdf.pages, 1):
@@ -284,33 +348,60 @@ def write_generic(paths, outdir, log):
                 try: tables = page.extract_tables()
                 except Exception: pass
                 text = fix_arabic(page.extract_text(x_tolerance=1) or "")
+                page_record = {
+                    "file": os.path.basename(path),
+                    "page": pn,
+                    "mode": "text",
+                    "text": text,
+                    "tables": [],
+                    "lines": [],
+                }
                 if len(page.chars) < 5:
                     import ocr
+                    page_record["mode"] = "ocr"
                     try:
                         op = ocr.read_page(path, pn - 1)
                         for line in ocr.words_to_lines(op.words):
-                            for j, v in enumerate(ocr.line_cells(line), 1): ws.cell(r, j, v)
+                            cells = ocr.line_cells(line)
+                            page_record["lines"].append(cells)
+                            for j, v in enumerate(cells, 1): ws.cell(r, j, v)
                             r += 1
                     except Exception as ex:
+                        page_record["error"] = str(ex)
                         ws.cell(r, 1, f"[Could not read this scanned page: {ex}]"); r += 1
+                    json_pages.append(page_record)
                     continue
                 if tables:
+                    page_record["mode"] = "tables"
                     for tb in tables:
+                        cleaned_tb = []
                         for row in tb:
-                            for j, v in enumerate(row, 1):
-                                c = ws.cell(r, j, fix_arabic((v or "").replace("\n", " "))); c.border = BOX
+                            cleaned_row = [fix_arabic((v or "").replace("\n", " ")) for v in row]
+                            cleaned_tb.append(cleaned_row)
+                            for j, v in enumerate(cleaned_row, 1):
+                                c = ws.cell(r, j, v); c.border = BOX
                             r += 1
+                        page_record["tables"].append(cleaned_tb)
                         r += 1
                 elif text.strip():
+                    page_record["mode"] = "lines"
                     for line in text.split("\n"):
                         parts = re.split(r"\s{2,}", line.strip())
+                        page_record["lines"].append(parts)
                         for j, v in enumerate(parts, 1): ws.cell(r, j, v)
                         r += 1
                 else:
+                    page_record["mode"] = "empty"
                     ws.cell(r, 1, "[No readable text on this page — it is a scan/picture. OCR is not included in this program.]")
                     r += 1
+                json_pages.append(page_record)
     set_widths(ws, [28, 22, 22, 22, 18, 18, 18, 18, 18, 18])
-    out = os.path.join(outdir, "PDF_content.xlsx"); wb.save(out); return out
+    out = os.path.join(outdir, "PDF_content.xlsx"); wb.save(out)
+    json_out = write_json_file(os.path.join(outdir, "PDF_content.json"), {
+        "type": "generic",
+        "pages": json_pages,
+    })
+    return [out, json_out]
 
 # ------------------------------------------------------------------ driver
 def convert(files, kind="auto", outdir=".", log=print, progress=None):
@@ -343,7 +434,7 @@ def convert(files, kind="auto", outdir=".", log=print, progress=None):
         if progress: progress(i, total)
     outs = []
     if "mawani" in groups:
-        outs.append(write_mawani(groups["mawani"], outdir, cfg))
+        outs.extend(write_mawani(groups["mawani"], outdir, cfg))
         tot = sum(r["amount"] for r in groups["mawani"])
         log(f"-> Mawani: {len(groups['mawani'])} invoices, total {tot:,.2f}")
         seen = {}
@@ -351,13 +442,13 @@ def convert(files, kind="auto", outdir=".", log=print, progress=None):
         for b, v in seen.items():
             if len(v) > 1: log(f"   NOTE: bill {b} has {len(v)} invoices: {', '.join(v)}")
     if "tas" in groups:
-        outs.append(write_tas(groups["tas"], outdir))
+        outs.extend(write_tas(groups["tas"], outdir))
         log(f"-> TAS: {len(groups['tas'])} files")
     for rec in groups.get("soa", []):
         log(f"-> SOA account {rec['account']}")
-        outs.append(write_soa(rec, outdir, log))
+        outs.extend(write_soa(rec, outdir, log))
     if "generic" in groups:
-        outs.append(write_generic(groups["generic"], outdir, log))
+        outs.extend(write_generic(groups["generic"], outdir, log))
     return outs
 
 if __name__ == "__main__":
@@ -367,3 +458,5 @@ if __name__ == "__main__":
     ap.add_argument("-o", "--out", default=".")
     a = ap.parse_args()
     convert(a.files, a.type, a.out)
+
+    

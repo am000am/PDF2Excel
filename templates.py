@@ -403,6 +403,18 @@ def write_workbook(tpl, results, outdir, add_source=False):
     wb = Workbook(); ws = wb.active; ws.title = safe_name(tpl["name"])[:31]
     cols, tb = _columns(tpl)
     fields = tpl.get("fields", [])
+    json_records = []
+    for fname, doc, trows in results:
+        json_records.append({
+            "source_file": fname,
+            "fields": doc,
+            "table_rows": trows,
+        })
+    base_name = safe_name(tpl["name"])
+    json_out = os.path.join(outdir, base_name + ".json")
+    with open(json_out, "w", encoding="utf-8") as jf:
+        json.dump({"template": tpl["name"], "layout": tpl.get("layout", "rows"), "records": json_records}, jf, ensure_ascii=False, indent=2, default=str)
+
     if tpl.get("layout") == "blocks":                 # one block per PDF: Name | Value, then its table
         r = 1
         for fname, doc, trows in results:
@@ -432,7 +444,7 @@ def write_workbook(tpl, results, outdir, add_source=False):
                     r += 1
             r += 1
         for j, w in enumerate([30, 40, 18, 18, 18, 18], 1): ws.column_dimensions[get_column_letter(j)].width = w
-        out = os.path.join(outdir, safe_name(tpl["name"]) + ".xlsx"); wb.save(out); return out
+        out = os.path.join(outdir, base_name + ".xlsx"); wb.save(out); return [out, json_out]
     heads = (["Source file"] if add_source else []) + [c["name"] for c in cols]
     totals = ([False] if add_source else []) + [c["total"] for c in cols]
     ws.append(heads)
@@ -467,8 +479,8 @@ def write_workbook(tpl, results, outdir, add_source=False):
         width = max([len(str(h))] + [len(str(ws.cell(i, j).value or "")) for i in range(2, min(n, 200) + 1)])
         ws.column_dimensions[get_column_letter(j)].width = min(max(12, width + 3), 60)
     ws.freeze_panes = "A2"
-    out = os.path.join(outdir, safe_name(tpl["name"]) + ".xlsx"); wb.save(out)
-    return out
+    out = os.path.join(outdir, base_name + ".xlsx"); wb.save(out)
+    return [out, json_out]
 
 
 # ---------------------------------------------------------------- storage
