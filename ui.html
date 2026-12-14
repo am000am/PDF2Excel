@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF to Excel</title>
+<style>
+:root{--bg:#f4f7f9;--card:#fff;--ink:#1c2b33;--mut:#5d7280;--pri:#1f5f7a;--pri2:#174a5f;--line:#d5e0e6;--ok:#1d7a4d;--bad:#b3261e;--warn:#9a6b00}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:20px}
+header h1{font-size:19px;margin:0;font-weight:600}
+nav{display:flex;gap:4px;flex:1}nav button{background:transparent;border:0;color:#cfe3ec;padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+nav button.on{background:#fff;color:var(--pri);font-weight:600}
+#quit{background:transparent;border:1px solid #8fb5c5;color:#e3f0f5;padding:6px 12px;border-radius:6px;cursor:pointer}
+main{max-width:1250px;margin:18px auto;padding:0 16px}.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}p.hint{color:var(--mut);margin:4px 0 10px}
+button.b{background:var(--pri);color:#fff;border:0;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer}
+button.b:hover{background:var(--pri2)}button.b:disabled{opacity:.5;cursor:default}
+button.g{background:#fff;color:var(--pri);border:1px solid var(--pri);border-radius:7px;padding:7px 12px;font:inherit;cursor:pointer}
+button.x{background:none;border:0;color:var(--bad);cursor:pointer;font-size:16px}
+input[type=text],select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:0}
+.drop{border:2px dashed #9fb8c4;border-radius:10px;padding:26px;text-align:center;color:var(--mut);background:#fafcfd}
+.drop.over{background:#e6f2f7;border-color:var(--pri)}
+table.l{width:100%;border-collapse:collapse}table.l td,table.l th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:#e3eff5;color:var(--pri)}.badge.unk{background:#fff3d6;color:var(--warn)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#log{background:#10222b;color:#d7e8ef;border-radius:8px;padding:10px;max-height:240px;overflow:auto;white-space:pre-wrap;font:13px Consolas,monospace}
+.res a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;background:var(--ok);color:#fff;border-radius:7px;text-decoration:none}
+.teach{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+@media(max-width:1000px){.teach{grid-template-columns:1fr}}
+.stage{position:relative;display:inline-block;border:1px solid var(--line);background:#fff;max-width:100%;line-height:0}
+.stage img{max-width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair}
+.tools button{margin-right:6px}.tools button.on{background:var(--pri);color:#fff}
+.panel .it{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.panel .it span.n{font-weight:600}.panel .it span.v{color:var(--mut);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.form{background:#eef6fa;border:1px solid #b9d5e2;border-radius:8px;padding:10px;margin:10px 0}
+.pv{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin:6px 0;min-height:30px;direction:auto;word-break:break-word}
+.tt{overflow:auto;max-height:260px;border:1px solid var(--line);border-radius:8px}.tt table{border-collapse:collapse;font-size:13px}.tt td,.tt th{border:1px solid var(--line);padding:4px 7px;white-space:nowrap}
+.tt th{background:#e3eff5;position:sticky;top:0}
+h3{font-size:14px;margin:14px 0 6px}.msg{color:var(--mut);font-size:13px}.ed{background:#eef6fa;border:1px solid #b9d5e2;border-radius:8px;padding:8px;margin:4px 0 8px}.ed .row{margin:4px 0}.it .sel{outline:2px solid #e11d48}.ob{background:#fff;border:1px solid var(--line);border-radius:5px;cursor:pointer;padding:1px 7px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style></head><body>
+<header><h1>PDF to Excel</h1>
+<nav><button data-t="conv" class="on">Convert</button><button data-t="teach">Teach a new PDF</button><button data-t="types">My PDF types</button></nav>
+<button id="quit" title="Close the program">Quit</button></header>
+<main>
+
+<section id="conv" class="tab on">
+ <div class="card"><h2>1. Add the PDF files</h2>
+  <div class="drop" id="drop">Drag PDF files here, or <button class="g" id="pick">Choose files…</button>
+   <input type="file" id="fin" accept=".pdf,application/pdf" multiple hidden>
+   <p class="hint" style="margin:8px 0 0">The order in this list is the order in the Excel file.</p></div>
+  <table class="l" id="flist"></table>
+ </div>
+ <div class="card"><h2>2. Options</h2>
+  <div class="row"><label>Document type&nbsp;<select id="kind"></select></label>
+   <label><input type="checkbox" id="srccol"> add a “Source file” column (for your own types)</label></div>
+  <div class="row"><label>Save Excel files in&nbsp;<input type="text" id="out" size="50"></label></div>
+  <button class="b" id="go" disabled>Convert to Excel</button>
+ </div>
+ <div class="card" id="resc" style="display:none"><h2>Result</h2><div class="res" id="res"></div><p class="msg" id="where"></p><div id="log"></div></div>
+</section>
+
+<section id="teach" class="tab">
+ <div class="card"><h2>Teach the program a new kind of PDF</h2>
+  <p class="hint">Open one example PDF, draw a box around each value you want in Excel, give it a name, then save. Next time, PDFs of this kind are recognised and converted automatically.
+  Scanned pictures work too: the program turns them upright and reads them with OCR (slower, and a little less exact).</p>
+  <div class="row"><button class="g" id="tpick">1. Choose an example PDF…</button><input type="file" id="tfin" accept=".pdf,application/pdf" hidden><span id="tname" class="msg"></span></div>
+ </div>
+ <div class="teach" id="tarea" style="display:none">
+  <div>
+   <div class="card">
+    <div class="row tools"><b>2. Draw boxes:</b>
+     <button class="g on" data-tool="field">Value to extract</button>
+     <button class="g" data-tool="ident">Fixed text that identifies this PDF</button>
+     <button class="g" data-tool="table">Table of lines</button>
+     <span style="flex:1"></span>
+     <button class="g" id="prev">◀</button><span id="pgl">1 / 1</span><button class="g" id="next">▶</button></div>
+    <p class="hint" id="toolhint"></p>
+    <div class="stage" id="stage"><img id="pimg" alt=""><canvas id="cv"></canvas></div>
+    <div id="formbox"></div>
+   </div>
+  </div>
+  <div class="card panel">
+   <h2>3. Name, arrange &amp; save</h2>
+   <div class="row"><input type="text" id="tplname" placeholder="Name of this PDF type, e.g. Customs declaration" style="width:100%"></div>
+   <div id="editnote" class="msg"></div>
+   <h3>What you marked <span class="msg">(click ✎ to edit)</span></h3>
+   <div id="plist"></div>
+   <h3>Order of the columns in Excel</h3>
+   <div id="olist"></div>
+   <div class="row"><label>Layout&nbsp;<select id="layout"><option value="rows">One row per PDF (one row per table line)</option><option value="blocks">One block per PDF: name | value, table underneath</option></select></label></div>
+   <div class="row"><button class="g" id="test">Test on this example</button><button class="b" id="save">Save this PDF type</button></div>
+   <div id="saved" class="msg"></div>
+   <div id="testout"></div>
+  </div>
+ </div>
+</section>
+
+<section id="types" class="tab">
+ <div class="card"><h2>PDF types the program knows</h2>
+  <p class="hint">Built in: Mawani demurrage invoices · TAS appointment invoices · Statement of account (SOA). Types you taught are below.</p>
+  <table class="l" id="tlist"></table>
+  <div class="row"><button class="g" id="imp">Import a type file…</button><input type="file" id="impf" accept=".json" hidden>
+  <span class="msg">Types are saved in the “templates” folder next to the program; you can copy that folder to another PC.</span></div>
+ </div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+async function api(path,body,method){const o=body===undefined?{}:{method:method||'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+ const r=await fetch(path,o);const j=await r.json();if(j&&j.error)throw new Error(j.error);return j}
+setInterval(()=>fetch('/api/ping').catch(()=>{}),8000);fetch('/api/ping');
+$('#quit').onclick=async()=>{if(confirm('Close PDF to Excel?')){try{await api('/api/quit',{})}catch(e){}document.body.innerHTML='<p style="padding:40px;font:18px sans-serif">PDF to Excel is closed. You can close this tab.</p>'}};
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));if(b.dataset.t==='types')loadTypes();if(b.dataset.t==='conv')loadInfo()});
+
+/* ---------- Convert tab ---------- */
+let files=[]; // {id,name,pages,kind,label}
+async function loadInfo(){const i=await api('/api/info');if(!$('#out').value)$('#out').value=i.out;
+ const cur=$('#kind').value;const o=[['auto','Auto-detect (recommended)'],['mawani','Mawani demurrage invoices'],['tas','TAS appointment invoices'],['soa','Statement of account (SOA)'],['generic','Any other PDF (plain text)']];
+ i.templates.forEach(n=>o.push(['tpl:'+n,'Your type: '+n]));
+ $('#kind').innerHTML=o.map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('');if(cur)$('#kind').value=cur}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function upload(f){const r=await fetch('/api/upload',{method:'POST',headers:{'X-Filename':encodeURIComponent(f.name)},body:f});const j=await r.json();if(j.error)throw new Error(j.error);return j}
+async function addFiles(list){for(const f of list){if(!/\.pdf$/i.test(f.name))continue;
+  try{files.push(await upload(f));renderFiles()}catch(e){alert(f.name+': '+e.message)}}}
+function renderFiles(){$('#go').disabled=!files.length;
+ $('#flist').innerHTML=files.map((f,i)=>`<tr><td>${i+1}</td><td>${esc(f.name)}</td><td>${f.pages} p.</td>
+ <td><span class="badge ${f.kind==='generic'||f.kind==='scan'?'unk':''}">${esc(f.label)}</span></td>
+ <td style="white-space:nowrap"><button class="g" onclick="mv(${i},-1)">▲</button> <button class="g" onclick="mv(${i},1)">▼</button> <button class="x" onclick="rm(${i})">✕</button></td></tr>`).join('')+
+ (files.length?`<tr><td colspan=5><button class="g" onclick="sortN()">Sort by name</button> <button class="g" onclick="files=[];renderFiles()">Clear all</button></td></tr>`:'')}
+function mv(i,d){const j=i+d;if(j<0||j>=files.length)return;[files[i],files[j]]=[files[j],files[i]];renderFiles()}
+function rm(i){files.splice(i,1);renderFiles()}
+function sortN(){files.sort((a,b)=>a.name.localeCompare(b.name));renderFiles()}
+$('#pick').onclick=()=>$('#fin').click();$('#fin').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+$('#go').onclick=async()=>{$('#go').disabled=true;$('#go').textContent='Converting…';
+ try{const r=await api('/api/convert',{ids:files.map(f=>f.id),kind:$('#kind').value,out:$('#out').value,source_col:$('#srccol').checked});
+  $('#resc').style.display='block';window._outs=r.outputs;$('#res').innerHTML=r.outputs.length?r.outputs.map((o,i)=>`<div class="row"><input type="text" id="sn${i}" value="${esc(o.name)}" size="38"><button class="b" onclick="saveAs(${i})">Save as… (choose folder &amp; name)</button><a href="${o.url}" download="${esc(o.name)}">⬇ quick download</a></div>`).join(''):'<span class="bad">Nothing was converted.</span>';
+  $('#where').textContent='Also saved in: '+r.out;$('#log').textContent=r.log.join('\n')}catch(e){alert(e.message)}
+ $('#go').textContent='Convert to Excel';$('#go').disabled=!files.length};
+
+async function saveAs(i){const o=window._outs[i];let name=($('#sn'+i).value.trim()||o.name);if(!/\.xlsx$/i.test(name))name+='.xlsx';
+ try{const blob=await (await fetch(o.url)).blob();
+  if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:name,types:[{description:'Excel file',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]});const w=await h.createWritable();await w.write(blob);await w.close();alert('Saved.')}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}}catch(e){if(e.name!=='AbortError')alert(e.message)}}
+/* ---------- Teach tab ---------- */
+const uid=()=>Math.random().toString(36).slice(2,9);
+function newTpl(){return{name:'',fields:[],identifiers:[],table:null,order:[],layout:'rows'}}
+let T=null, tool='field', page=1, tpl=newTpl(), drag=null, pending=null, colsMode=false, pageInfo=null, editing=null, redraw=null, oldName=null, keepTpl=false, reuseCols=null;
+const hints={field:'Drag a box around ONE value (for example the invoice number). Then name it.',
+ ident:'Drag a box around text (or a logo) that is always the same on this kind of PDF, like the title. Add 2–3 of them in different places: they also let the program line the PDF up when it is shifted or scanned slightly differently. The program uses it to recognise the PDF type next time.',
+ table:'Drag a box around the whole table of lines (without the header row). Then click inside it to place the lines between columns.'};
+function ensureIds(t){t.identifiers=t.identifiers||[];t.fields=t.fields||[];t.fields.forEach(f=>f.id=f.id||uid());if(t.table)t.table.columns.forEach(c=>c.id=c.id||uid());
+ const ids=[...t.fields.map(f=>f.id),...(t.table?t.table.columns.map(c=>c.id):[])];
+ t.order=(t.order||[]).filter(i=>ids.includes(i));ids.forEach(i=>{if(!t.order.includes(i))t.order.push(i)});t.layout=t.layout||'rows'}
+function colById(id){let f=tpl.fields.find(x=>x.id===id);if(f)return{o:f,k:'value'};if(tpl.table){const c=tpl.table.columns.find(x=>x.id===id);if(c)return{o:c,k:'table column'}}return null}
+function uniqueName(n,self){const all=[...tpl.fields,...(tpl.table?tpl.table.columns:[])].filter(x=>x!==self).map(x=>x.name);let b=n,i=2;while(all.includes(n)){n=b+' '+i++}return n}
+function setTool(t){tool=t;colsMode=false;pending=null;redraw=null;$('#formbox').innerHTML='';$$('.tools [data-tool]').forEach(x=>x.classList.toggle('on',x.dataset.tool===t));$('#toolhint').textContent=hints[t];draw()}
+$$('.tools [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$('#toolhint').textContent=hints.field;
+$('#tpick').onclick=()=>$('#tfin').click();
+$('#tfin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#tname').textContent='Loading…';
+ try{T=await upload(f);if(!keepTpl){tpl=newTpl();oldName=null;$('#tplname').value='';$('#layout').value='rows'}keepTpl=false;editing=null;page=1;
+  $('#tname').textContent=T.name+' ('+T.pages+' pages)';$('#tarea').style.display='grid';renderItems();renderOrder();await loadPage()}catch(er){$('#tname').textContent='';alert(er.message)}};
+async function loadPage(){$('#pgl').textContent='Reading page… (scans take ~15 s)';pageInfo=await api(`/api/page?id=${T.id}&n=${page}`);const im=$('#pimg');im.onload=()=>{sizeCv();draw()};im.src=pageInfo.img;$('#pgl').textContent=page+' / '+T.pages}
+$('#prev').onclick=()=>{if(T&&page>1){page--;loadPage()}};$('#next').onclick=()=>{if(T&&page<T.pages){page++;loadPage()}};
+const cv=$('#cv');function sizeCv(){const im=$('#pimg');cv.width=im.clientWidth;cv.height=im.clientHeight}
+window.addEventListener('resize',()=>{if(T){sizeCv();draw()}});
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+cv.onmousedown=e=>{if(colsMode)return;drag={a:pos(e),b:pos(e)}};
+cv.onmousemove=e=>{if(drag){drag.b=pos(e);draw()}};
+function hit(p){const inr=(r)=>p[0]>=r[0]&&p[0]<=r[2]&&p[1]>=r[1]&&p[1]<=r[3];
+ for(const f of tpl.fields)if(f.page===page&&inr(f.rect))return{kind:'f',id:f.id};
+ for(let i=0;i<tpl.identifiers.length;i++){const x=tpl.identifiers[i];if(x.page===page&&inr(x.rect))return{kind:'i',idx:i}}
+ if(tpl.table&&tpl.table.page===page&&inr(tpl.table.rect))return{kind:'t'};return null}
+window.addEventListener('mouseup',async e=>{if(!drag)return;const a=drag.a,b=drag.b;drag=null;
+ const r=[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])].map(v=>Math.min(1,Math.max(0,v)));
+ if(r[2]-r[0]<.004||r[3]-r[1]<.004){draw();if(!redraw){const h=hit(a);if(h){editing=h;renderItems();draw()}}return}
+ if(redraw){await applyRedraw(r);return}
+ pending={rect:r,page};draw();
+ if(tool==='table'){startCols();return}
+ const x=await api('/api/extract',{id:T.id,page,rect:r,thumb:tool==='ident'});pending.text=x.text;pending.thumb=x.thumb;pending.tb=x.tb;showForm()});
+async function applyRedraw(r){const d=redraw;redraw=null;$('#formbox').innerHTML='';
+ if(d.kind==='f'){const f=tpl.fields.find(x=>x.id===d.id);f.rect=r;f.page=page}
+ else if(d.kind==='i'){const x=tpl.identifiers[d.idx];x.rect=r;x.page=page;const t=await api('/api/extract',{id:T.id,page,rect:r,thumb:!!x.thumb});x.text=x.thumb?'':(t.text||x.text);x.tb=t.tb||x.tb;if(x.thumb)x.thumb=t.thumb}
+ else if(d.kind==='t'){tpl.table.rect=r;tpl.table.page=page;const t=tpl.table,n=t.columns.length;const w=(r[2]-r[0])/n;t.columns.forEach((c,i)=>{c.x0=r[0]+w*i;c.x1=r[0]+w*(i+1)})}
+ renderItems();draw()}
+cv.onclick=e=>{if(!colsMode)return;const p=pos(e),r=tpl._tb.rect;if(p[0]<=r[0]||p[0]>=r[2])return;tpl._tb.cuts.push(+p[0].toFixed(4));tpl._tb.cuts.sort((a,b)=>a-b);colsForm();draw()};
+function showForm(){const isI=tool==='ident';const n=tpl.fields.length+1;
+ $('#formbox').innerHTML=`<div class="form"><b>${isI?'Fixed text found in the box':'Text found in the box'}:</b>${isI?`<textarea id="pvt" rows="2" style="width:100%" placeholder="No text here: it looks like a picture or logo, the program will remember how it looks. You can also type the text yourself.">${esc(pending.text||'')}</textarea>`:`<div class="pv">${esc(pending.text||'(nothing — the box may be empty)')}</div>`}
+ ${isI?'':`<div class="row"><input type="text" id="fname" placeholder="Name of this value" value="Value ${n}"> <select id="ftype"><option value="text">Text</option><option value="number">Number</option><option value="date">Date</option><option value="code">Code (letters+digits, e.g. invoice no.)</option></select>
+ <label><input type="checkbox" id="ftot"> add a total at the bottom</label></div>`}
+ <button class="b" id="fadd">${isI?'Add as identifier':'Add this value'}</button> <button class="g" id="fcan">Cancel</button></div>`;
+ $('#fcan').onclick=()=>{pending=null;$('#formbox').innerHTML='';draw()};
+ $('#fadd').onclick=()=>{if(isI){{const tx=($('#pvt').value||'').trim();tpl.identifiers.push(tx?{page:pending.page,rect:pending.rect,text:tx,tb:pending.tb}:{page:pending.page,rect:pending.rect,text:'',thumb:pending.thumb,tb:pending.tb})}}
+  else{const f={id:uid(),name:uniqueName($('#fname').value.trim()||('Value '+n)),page:pending.page,rect:pending.rect,type:$('#ftype').value,total:$('#ftot').checked};tpl.fields.push(f);tpl.order.push(f.id)}
+  pending=null;$('#formbox').innerHTML='';renderItems();renderOrder();draw()}}
+function startCols(){colsMode=true;const prev=reuseCols||[];tpl._tb={page:pending.page,rect:pending.rect,cuts:[],names:prev.map(c=>c.name),types:prev.map(c=>c.type),totals:prev.map(c=>!!c.total),ids:prev.map(c=>c.id)};colsForm()}
+function colsForm(){const tb=tpl._tb;const n=tb.cuts.length+1;
+ while(tb.names.length<n){tb.names.push('Column '+(tb.names.length+1));tb.types.push('text');tb.totals.push(false);tb.ids.push(uid())}
+ $('#formbox').innerHTML=`<div class="form"><b>Table:</b> click inside the box to add a dividing line between columns (${tb.cuts.length} so far → ${n} columns). Name each column:
+ ${tb.names.slice(0,n).map((nm,i)=>`<div class="row"><b>${i+1}.</b><input type="text" value="${esc(nm)}" oninput="tpl._tb.names[${i}]=this.value">
+  <select onchange="tpl._tb.types[${i}]=this.value"><option value="text"${tb.types[i]==='text'?' selected':''}>Text</option><option value="number"${tb.types[i]==='number'?' selected':''}>Number</option><option value="date"${tb.types[i]==='date'?' selected':''}>Date</option><option value="code"${tb.types[i]==='code'?' selected':''}>Code</option></select>
+  <label><input type="checkbox" ${tb.totals[i]?'checked':''} onchange="tpl._tb.totals[${i}]=this.checked"> total</label></div>`).join('')}
+ <div class="row"><label><input type="checkbox" id="tball"${tb.all?' checked':''}> the table continues on the next pages</label><label><input type="checkbox" id="tbmerge"${tb.merge?' checked':''}> join wrapped lines</label><label><input type="checkbox" id="tbrep"${tb.rep===false?'':' checked'}> repeat the single values on every line</label></div>
+ <button class="b" onclick="finishTable()">Add table</button> <button class="g" onclick="tpl._tb.cuts.pop();colsForm();draw()">Remove last line</button> <button class="g" onclick="cancelTable()">Cancel</button></div>`}
+function cancelTable(){colsMode=false;tpl._tb=null;pending=null;reuseCols=null;$('#formbox').innerHTML='';draw()}
+function finishTable(){const tb=tpl._tb,n=tb.cuts.length+1,r=tb.rect;const edges=[r[0],...tb.cuts,r[2]];
+ const old=tpl.table;
+ tpl.table={page:tb.page,rect:r,all_pages:$('#tball').checked,merge_wrapped:$('#tbmerge').checked,repeat_fields:$('#tbrep').checked,
+  columns:Array.from({length:n},(_,i)=>({id:tb.ids[i],name:tb.names[i]||('Column '+(i+1)),x0:edges[i],x1:edges[i+1],type:tb.types[i],total:tb.totals[i]}))};
+ if(old)old.columns.forEach(c=>{if(!tpl.table.columns.find(x=>x.id===c.id))tpl.order=tpl.order.filter(i=>i!==c.id)});
+ colsMode=false;tpl._tb=null;pending=null;reuseCols=null;$('#formbox').innerHTML='';ensureIds(tpl);editing={kind:'t'};renderItems();renderOrder();draw()}
+function typeSel(cur,js){return `<select onchange="${js}">${['text','number','date','code'].map(t=>`<option value="${t}"${cur===t?' selected':''}>${t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select>`}
+function itemRow(dot,name,meta,key,onedit,ondel,body){const sel=editing&&((editing.kind==='f'&&editing.id===key)||(editing.kind==='i'&&editing.idx===key)||(editing.kind==='t'&&key==='table'));
+ return `<div class="it"><span class="dot" style="background:${dot}"></span><span class="n">${esc(name)}</span><span class="v">${esc(meta)}</span><button class="ob" title="Edit" onclick="${onedit}">✎</button><button class="x" title="Delete" onclick="${ondel}">✕</button></div>${sel?`<div class="ed">${body}</div>`:''}`}
+function toggleEdit(kind,key){const same=editing&&editing.kind===kind&&(kind==='t'||editing.id===key||editing.idx===key);editing=same?null:(kind==='f'?{kind,id:key}:kind==='i'?{kind,idx:key}:{kind});renderItems()}
+function startRedraw(kind,key){redraw={kind,id:key,idx:key};const p=tpl.fields.find(x=>x.id===key);
+ if(kind==='f'||kind==='i'||kind==='t'){$('#formbox').innerHTML='<div class="form"><b>Now drag a new box on the page</b> <button class="g" onclick="redraw=null;$(\'#formbox\').innerHTML=\'\'">Cancel</button></div>';
+  const r=kind==='f'?p.page:kind==='i'?tpl.identifiers[key].page:tpl.table.page;if(r!==page&&T){page=r;loadPage()}}}
+function renderItems(){const L=[];
+ tpl.identifiers.forEach((x,i)=>L.push(itemRow('#1d7a4d','Identifier',x.thumb?'picture / logo':x.text,i,`toggleEdit('i',${i})`,`tpl.identifiers.splice(${i},1);editing=null;renderItems();draw()`,
+  `<div class="row">${x.thumb?'<span class="msg">Recognised by how this picture looks.</span>':`<input type="text" style="flex:1" value="${esc(x.text)}" oninput="tpl.identifiers[${i}].text=this.value">`}</div><div class="row"><button class="g" onclick="startRedraw('i',${i})">Redraw the box</button><span class="msg">page ${x.page}</span></div>`)));
+ tpl.fields.forEach(f=>L.push(itemRow('#1f5f7a',f.name,f.type+(f.total?' · total':'')+' · p.'+f.page,f.id,`toggleEdit('f','${f.id}')`,`delField('${f.id}')`,
+  `<div class="row"><input type="text" style="flex:1" value="${esc(f.name)}" oninput="fld('${f.id}').name=this.value;renderOrder()" onchange="fld('${f.id}').name=uniqueName(this.value.trim()||'Value',fld('${f.id}'));this.value=fld('${f.id}').name;renderOrder();renderItems()"></div>
+   <div class="row">${typeSel(f.type,`fld('${f.id}').type=this.value;renderItems()`)}<label><input type="checkbox" ${f.total?'checked':''} onchange="fld('${f.id}').total=this.checked;renderItems()"> total</label></div>
+   <div class="row"><button class="g" onclick="startRedraw('f','${f.id}')">Redraw the box</button></div>`)));
+ if(tpl.table){const t=tpl.table;L.push(itemRow('#d97706','Table',t.columns.map(c=>c.name).join(' | '),'table',`toggleEdit('t')`,`delTable()`,
+  t.columns.map((c,i)=>`<div class="row"><b>${i+1}.</b><input type="text" value="${esc(c.name)}" style="flex:1;min-width:90px" oninput="tpl.table.columns[${i}].name=this.value;renderOrder()" onchange="renderItems()">${typeSel(c.type,`tpl.table.columns[${i}].type=this.value`)}<label><input type="checkbox" ${c.total?'checked':''} onchange="tpl.table.columns[${i}].total=this.checked"> total</label></div>`).join('')+
+  `<div class="row"><label><input type="checkbox" ${t.all_pages?'checked':''} onchange="tpl.table.all_pages=this.checked"> continues on next pages</label><label><input type="checkbox" ${t.merge_wrapped?'checked':''} onchange="tpl.table.merge_wrapped=this.checked"> join wrapped lines</label><label><input type="checkbox" ${t.repeat_fields!==false?'checked':''} onchange="tpl.table.repeat_fields=this.checked"> repeat single values on every line</label></div>
+   <div class="row"><button class="g" onclick="startRedraw('t')">Move / resize the table box</button><button class="g" onclick="redoColumns()">Redraw box and column lines</button></div>`))}
+ $('#plist').innerHTML=L.length?L.join(''):'<p class="msg">Nothing marked yet.</p>';$('#testout').innerHTML='';draw()}
+function fld(id){return tpl.fields.find(x=>x.id===id)}
+function delField(id){if(!confirm('Delete this value?'))return;tpl.fields=tpl.fields.filter(f=>f.id!==id);tpl.order=tpl.order.filter(i=>i!==id);editing=null;renderItems();renderOrder()}
+function delTable(){if(!confirm('Delete the table?'))return;tpl.table.columns.forEach(c=>tpl.order=tpl.order.filter(i=>i!==c.id));tpl.table=null;editing=null;renderItems();renderOrder()}
+function redoColumns(){reuseCols=tpl.table.columns.map(c=>({...c}));tool='table';setTool('table');$('#toolhint').textContent='Drag a new box around the table, then click between the columns again (names are kept).'}
+function renderOrder(){const o=tpl.order.map((id,i)=>{const c=colById(id);if(!c)return '';return `<div class="it"><span class="n" style="min-width:22px">${i+1}.</span><span class="n ${c.o.hide?'msg':''}" style="font-weight:600">${esc(c.o.name)}</span><span class="v">${c.k}</span>
+  <label title="Show this column in Excel"><input type="checkbox" ${c.o.hide?'':'checked'} onchange="colById('${id}').o.hide=!this.checked;renderOrder()"> show</label>
+  <button class="ob" onclick="moveCol(${i},-1)">▲</button><button class="ob" onclick="moveCol(${i},1)">▼</button></div>`}).join('');
+ $('#olist').innerHTML=o||'<p class="msg">Columns will appear here.</p>';$('#testout').innerHTML=''}
+function moveCol(i,d){const j=i+d;if(j<0||j>=tpl.order.length)return;[tpl.order[i],tpl.order[j]]=[tpl.order[j],tpl.order[i]];renderOrder()}
+renderItems();renderOrder();
+function draw(){if(!T)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+ const box=(r,col,label,fill,thick)=>{c.strokeStyle=col;c.lineWidth=thick?4:2;c.fillStyle=fill||col+'22';c.fillRect(r[0]*W,r[1]*H,(r[2]-r[0])*W,(r[3]-r[1])*H);c.strokeRect(r[0]*W,r[1]*H,(r[2]-r[0])*W,(r[3]-r[1])*H);
+  if(label){c.font='bold 12px sans-serif';c.fillStyle=col;const y=Math.max(12,r[1]*H-3);c.fillText(label,r[0]*W+2,y)}};
+ tpl.identifiers.forEach((x,i)=>{if(x.page===page)box(x.rect,'#1d7a4d','identifier',null,editing&&editing.kind==='i'&&editing.idx===i)});
+ tpl.fields.forEach(x=>{if(x.page===page)box(x.rect,'#1f5f7a',x.name,null,editing&&editing.kind==='f'&&editing.id===x.id)});
+ const tb=tpl.table;if(tb&&tb.page===page){box(tb.rect,'#d97706','table',null,editing&&editing.kind==='t');c.strokeStyle='#d97706';tb.columns.slice(1).forEach(k=>{c.beginPath();c.moveTo(k.x0*W,tb.rect[1]*H);c.lineTo(k.x0*W,tb.rect[3]*H);c.stroke()})}
+ if(tpl._tb&&tpl._tb.page===page){const r=tpl._tb.rect;box(r,'#d97706','table');c.setLineDash([5,4]);tpl._tb.cuts.forEach(x=>{c.beginPath();c.moveTo(x*W,r[1]*H);c.lineTo(x*W,r[3]*H);c.stroke()});c.setLineDash([])}
+ else if(pending&&pending.page===page)box(pending.rect,'#e11d48');
+ if(drag){const a=drag.a,b=drag.b;box([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])],'#e11d48')}}
+function cleanTpl(){ensureIds(tpl);return JSON.parse(JSON.stringify({name:$('#tplname').value.trim(),fields:tpl.fields,identifiers:tpl.identifiers,table:tpl.table,order:tpl.order,layout:$('#layout').value,created:tpl.created}))}
+$('#layout').onchange=()=>{tpl.layout=$('#layout').value};
+$('#test').onclick=async()=>{if(!T){alert('Choose the example PDF first.');return}try{const t=cleanTpl();const r=await api('/api/test',{id:T.id,template:t});
+ let h='<h2 style="margin-top:12px">Result on this example</h2>';
+ if(t.fields.length)h+='<div class="tt"><table>'+t.order.map(id=>t.fields.find(f=>f.id===id)).filter(f=>f&&!f.hide).map(f=>`<tr><th>${esc(f.name)}</th><td>${esc(r.doc[f.name])}</td></tr>`).join('')+'</table></div>';
+ if(t.table&&t.table.columns.length)h+=`<p class="msg">${r.nrows} table lines</p><div class="tt"><table><tr>${t.table.columns.map(c=>`<th>${esc(c.name)}</th>`).join('')}</tr>${r.rows.map(x=>'<tr>'+x.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>').join('')}</table></div>`;
+ $('#testout').innerHTML=h}catch(e){alert(e.message)}};
+$('#save').onclick=async()=>{const t=cleanTpl();
+ if(!t.name){alert('Type a name for this PDF type first.');$('#tplname').focus();return}
+ if(!t.fields.length&&!(t.table&&t.table.columns.length)){alert('Mark at least one value or a table.');return}
+ if(!t.identifiers.length&&!confirm('You did not mark any "fixed text that identifies this PDF".\nWithout it the program cannot recognise this PDF type by itself (you would have to choose it by hand).\n\nSave anyway?'))return;
+ if(oldName&&oldName!==t.name&&!confirm('The name changed from “'+oldName+'” to “'+t.name+'”.\nThe old name will be replaced. Continue?'))return;
+ try{t.old_name=oldName;t.sample_id=T?T.id:null;await api('/api/templates',t);oldName=t.name;$('#editnote').textContent='Editing “'+t.name+'”';$('#saved').innerHTML='<span class="ok">Saved “'+esc(t.name)+'”. It will be recognised automatically from now on.</span>'}catch(e){alert(e.message)}};
+$('#tplname').oninput=()=>{tpl.name=$('#tplname').value};
+
+/* ---------- My types ---------- */
+async function loadTypes(){const L=await api('/api/templates');
+ $('#tlist').innerHTML=L.length?'<tr><th>Name</th><th>Values</th><th>Table</th><th>Identifiers</th><th>Saved</th><th></th></tr>'+L.map((t,i)=>`<tr><td><b>${esc(t.name)}</b></td><td>${t.fields.map(f=>esc(f.name)).join(', ')}</td><td>${t.table?t.table.columns.length+' columns':'—'}</td><td>${t.identifiers.length}</td><td>${esc(t.created||'')}</td>
+ <td style="white-space:nowrap"><button class="g" onclick="editT(${i})">Edit</button> <button class="g" onclick="expT(${i})">Export</button> <button class="x" onclick="delT(${i})" title="Delete">✕</button></td></tr>`).join(''):'<tr><td class="msg">You have not taught any PDF type yet. Use the “Teach a new PDF” tab.</td></tr>';window._T=L}
+async function editT(i){try{const r=await api('/api/templates/open',{name:window._T[i].name});tpl=r.template;ensureIds(tpl);oldName=tpl.name;editing=null;
+ $$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==='teach'));$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='teach'));
+ $('#tplname').value=tpl.name;$('#layout').value=tpl.layout;$('#editnote').textContent='Editing “'+tpl.name+'”';$('#saved').textContent='';
+ if(r.file){T=r.file;page=1;$('#tname').textContent=T.name+' ('+T.pages+' pages) — the example saved with this type';$('#tarea').style.display='grid';renderItems();renderOrder();await loadPage()}
+ else{T=null;keepTpl=true;$('#tarea').style.display='none';$('#tname').textContent='No example PDF is saved with this type. Choose one example PDF of this kind to continue editing.'}}catch(e){alert(e.message)}}
+async function delT(i){const n=window._T[i].name;if(confirm('Delete “'+n+'”?')){await api('/api/templates/delete',{name:n});loadTypes()}}
+async function expT(i){const r=await api('/api/templates/export',window._T[i]);location.href=r.url}
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const t=JSON.parse(await f.text());if(!t.name)throw new Error('Not a PDF type file');await api('/api/templates',t);loadTypes()}catch(er){alert(er.message)}};
+loadInfo();
+</script></body></html>

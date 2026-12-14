@@ -1,0 +1,26 @@
+# Alternative: builds PDF2Excel.exe on GitHub (no Windows PC needed). Push this folder to a GitHub repo,
+# open the Actions tab -> "Build Windows exe" -> Run workflow -> download the artifact "PDF2Excel".
+name: Build Windows exe
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tesseract bundle
+        shell: cmd
+        run: |
+          choco install tesseract -y
+          mkdir tesseract_bundle\tessdata
+          copy /y "C:\Program Files\Tesseract-OCR\tesseract.exe" tesseract_bundle\
+          copy /y "C:\Program Files\Tesseract-OCR\*.dll" tesseract_bundle\
+          xcopy /e /i /y "C:\Program Files\Tesseract-OCR\tessdata\configs" tesseract_bundle\tessdata\configs
+          curl -L -f -o tesseract_bundle\tessdata\eng.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/main/eng.traineddata
+          curl -L -f -o tesseract_bundle\tessdata\ara.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/main/ara.traineddata
+          curl -L -f -o tesseract_bundle\tessdata\osd.traineddata https://github.com/tesseract-ocr/tessdata_fast/raw/main/osd.traineddata
+      - run: pip install -r requirements.txt
+      - run: pyinstaller --noconfirm --clean --onefile --windowed --name PDF2Excel --add-data "ui.html;." --add-data "tesseract_bundle;tesseract" --collect-all pdfminer --collect-all pdfplumber --collect-all openpyxl --collect-all pypdfium2 --collect-all pypdfium2_raw app.py
+      - uses: actions/upload-artifact@v4
+        with: { name: PDF2Excel, path: dist/PDF2Excel.exe }
