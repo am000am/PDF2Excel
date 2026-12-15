@@ -1,6 +1,7 @@
 # Build files
 build/
 dist/
+tesseract_bundle/
 
 # Python cache
 __pycache__/

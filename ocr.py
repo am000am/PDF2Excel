@@ -7,6 +7,8 @@ import pdfplumber
 LANG = "eng+ara"
 _CACHE = {}
 _LOCK = threading.Lock()
+DOUBT = 0.6          # a value read with less agreement than this is marked "check me"
+HOOK = [None]        # the server sets this to show "reading page n" while OCR runs
 
 
 def _base():
@@ -88,32 +90,33 @@ class OcrPage:
 def read_page(pdf_path, n, dpi=200):
     key = (pdf_path, n)
     with _LOCK:
-        if key in _CACHE: return _CACHE[key]
+        if key in _CACHE:
+            return _CACHE[key]
         if not available():
             raise RuntimeError("This PDF is a scan (a picture) and the OCR program (Tesseract) was not found.")
+        if HOOK[0]:
+            try:
+                HOOK[0](pdf_path, n)
+            except Exception:
+                pass
         with pdfplumber.open(pdf_path) as pdf:
             img = pdf.pages[n].to_image(resolution=dpi).original.convert("RGB")
         with tempfile.TemporaryDirectory() as d:
-            p = os.path.join(d, "p.png"); img.save(p)
+            p = os.path.join(d, "p.png")
+            img.save(p)
             rot = detect_rotation(p, img)
-            if rot: img = img.rotate(-rot, expand=True)
+            if rot:
+                img = img.rotate(-rot, expand=True)
             try:
                 sk = _skew_angle(img)
-                if abs(sk) >= 0.5: img = img.rotate(sk, resample=Image.BICUBIC, fillcolor=(255, 255, 255))
+                if abs(sk) >= 0.5:
+                    img = img.rotate(sk, resample=Image.BICUBIC, fillcolor=(255, 255, 255))
             except Exception:
                 pass
-            gray = ImageOps.autocontrast(img.convert("L"), cutoff=1); gray.save(p)
+            gray = ImageOps.autocontrast(img.convert("L"), cutoff=1)
+            gray.save(p)
             out = _run([p, "stdout", "-l", LANG, "--psm", "6", "tsv"], timeout=600).stdout.decode("utf-8", "ignore")
-        words = []
-        for line in out.split("\n")[1:]:
-            c = line.split("\t")
-            if len(c) < 12 or not c[11].strip(): continue
-            try:
-                conf = float(c[10]); x, y, w, h = int(c[6]), int(c[7]), int(c[8]), int(c[9])
-            except ValueError:
-                continue
-            if conf < 0: continue
-            words.append(dict(x0=x, x1=x + w, top=y, bottom=y + h, text=c[11].strip(), conf=conf))
+        words = _parse_tsv(out)
         pg = OcrPage(img, words, rot)
         _CACHE[key] = pg
         return pg
@@ -191,18 +194,20 @@ def _valid(s, kind):
     return True
 
 
-def read_box(page, box, kind="text", arabic=False):
-    """Read one small box (pixels of the upright page picture) again, enlarged, several ways, and keep the answer most of them agree on.
-    kind: text / number / date / code. Numbers, dates and codes only allow the characters they can contain, which removes most OCR mistakes."""
+def read_box_ex(page, box, kind="text", arabic=False):
+    """Read one small box again, enlarged, several ways. Returns (text, agreement) where agreement is 0..1:
+    the share of the readings that gave the winning answer. Low agreement = the value should be checked by a person."""
     img = page.img; W, H = img.size
     x0, y0, x1, y1 = max(0, int(box[0]) - 5), max(0, int(box[1]) - 5), min(W, int(box[2]) + 5), min(H, int(box[3]) + 5)
-    if x1 - x0 < 3 or y1 - y0 < 3: return ""
+    if x1 - x0 < 3 or y1 - y0 < 3: return "", 0.0
     c = img.crop((x0, y0, x1, y1)).convert("L")
     h = c.height
     psm = "7" if h <= 80 else "6"
-    def big(f, cut):
+
+    def big(f, cut, m=Image.BICUBIC):
         f = max(1, min(f, 3600 // max(1, c.width)))
-        return ImageOps.expand(ImageOps.autocontrast(c.resize((c.width * f, c.height * f), Image.BICUBIC), cutoff=cut), border=24, fill=255)
+        return ImageOps.expand(ImageOps.autocontrast(c.resize((c.width * f, c.height * f), m), cutoff=cut), border=24, fill=255)
+
     wl = {"number": "0123456789.,-()", "date": "0123456789-/.:", "code": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/._"}.get(kind)
     extra = ["-c", "tessedit_char_whitelist=" + wl] if wl else []
     with tempfile.TemporaryDirectory() as d:
@@ -210,11 +215,7 @@ def read_box(page, box, kind="text", arabic=False):
         if arabic and not wl:                                  # Arabic text: one pass, words put back in reading order
             big(2, 1).save(p)
             out = _run([p, "stdout", "-l", LANG, "--psm", psm, "tsv"]).stdout.decode("utf-8", "ignore")
-            return " ".join(join_words(ln) for ln in words_to_lines(_parse_tsv(out)))
-        answers = []
-        def big(f, cut, m=Image.BICUBIC):
-            f = max(1, min(f, 3600 // max(1, c.width)))
-            return ImageOps.expand(ImageOps.autocontrast(c.resize((c.width * f, c.height * f), m), cutoff=cut), border=24, fill=255)
+            return " ".join(join_words(ln) for ln in words_to_lines(_parse_tsv(out))), 1.0
         sh = lambda im: im.filter(ImageFilter.UnsharpMask(2, 150, 3))
         thr = lambda im, t: im.point(lambda v: 0 if v < t else 255)
         # the same box read in many slightly different ways; the answer most of them agree on is kept
@@ -228,15 +229,28 @@ def read_box(page, box, kind="text", arabic=False):
             s = _clean_line(r.stdout.decode("utf-8", "ignore"))
             if wl: s = s.replace(" ", "")
             if s: answers.append(s)
-    if not answers: return ""
+        total = len(variants)
+    if not answers: return "", 0.0
     good = [s for s in answers if _valid(s, kind)]
-    answers = good or answers                     # answers that look like what the field should hold win
+    pool = good or answers                        # answers that look like what the field should hold win
     cnt = {}
-    for s in answers: cnt[s] = cnt.get(s, 0) + 1
+    for s in pool: cnt[s] = cnt.get(s, 0) + 1
     top = max(cnt.values())
-    return max((s for s in cnt if cnt[s] == top), key=len)
+    best = max((s for s in cnt if cnt[s] == top), key=len)
+    agree = top / total
+    if not good and kind in ("number", "date", "code"):
+        agree = min(agree, 0.3)                   # nothing looked like a valid number/date/code
+    return best, agree
+
+
+def read_box(page, box, kind="text", arabic=False):
+    return read_box_ex(page, box, kind, arabic)[0]
+
+
+def read_crop_ex(page, rect, kind="text", arabic=False):
+    W, H = page.img.size
+    return read_box_ex(page, (rect[0] * W, rect[1] * H, rect[2] * W, rect[3] * H), kind, arabic)
 
 
 def read_crop(page, rect, kind="text", arabic=False):
-    W, H = page.img.size
-    return read_box(page, (rect[0] * W, rect[1] * H, rect[2] * W, rect[3] * H), kind, arabic)
+    return read_crop_ex(page, rect, kind, arabic)[0]

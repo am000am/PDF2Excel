@@ -1,5 +1,6 @@
 """Local web app: run this (or PDF2Excel.exe) and the page opens in your browser. Nothing leaves your computer."""
-import os, sys, io, json, time, uuid, base64, shutil, tempfile, threading, webbrowser, urllib.parse
+import os, sys, io, json, time, uuid, base64, shutil, tempfile, threading, webbrowser, urllib.parse, subprocess, traceback
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pdfplumber
@@ -28,7 +29,9 @@ def data_dir():
 DATA = data_dir()
 WORK = tempfile.mkdtemp(prefix="pdf2excel_")
 OUT = os.path.join(os.path.expanduser("~"), "Documents", "PDF2Excel_output")
+LAST_RUN = [None]     # folder of the last conversion
 FILES = {}            # id -> dict(path,name,pages)
+JOBS = {}             # id -> conversion progress
 LAST_PING = [time.time()]
 SEEN_PING = [False]
 LOCK = threading.Lock()
@@ -40,6 +43,13 @@ def kind_label(k):
 
 def file_info(fid):
     return FILES[fid]
+
+
+def open_folder(p):
+    os.makedirs(p, exist_ok=True)
+    if os.name == "nt": os.startfile(p)
+    elif sys.platform == "darwin": subprocess.Popen(["open", p])
+    else: subprocess.Popen(["xdg-open", p])
 
 
 def is_scan_pdf(path):
@@ -82,6 +92,92 @@ def render_page(path, n, resolution=130):
                     img="data:image/png;base64," + base64.b64encode(buf.getvalue()).decode())
 
 
+# ------------------------------------------------------------------ conversion job (runs in its own thread)
+def do_convert(j, job):
+    global OUT
+    if j.get("out"): OUT = j["out"]
+    os.makedirs(OUT, exist_ok=True)
+    run_dir, run_name = OUT, ""
+    if j.get("subfolder", True):
+        stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S"); run_name = stamp; k = 1
+        while os.path.exists(os.path.join(OUT, run_name)):
+            k += 1; run_name = f"{stamp}_{k}"
+        run_dir = os.path.join(OUT, run_name)
+        os.makedirs(run_dir)
+    LAST_RUN[0] = run_dir
+
+    log = job["log"]; say = log.append
+    kind = j.get("kind", "auto"); add_src = bool(j.get("source_col"))
+    tpls = {t["name"]: t for t in templates.load_all(DATA)}
+    ids = j["ids"]; N = len(ids)
+    job["total"] = max(1, 2 * N); job["done"] = 0
+    ocr.HOOK[0] = lambda p, n: job.__setitem__("message", f"Reading scanned page {n + 1} of {os.path.basename(p)} (OCR, about 15 s per page)…")
+
+    groups = []        # ordered list of (key, [paths])
+    def add(key, p):
+        for k, lst in groups:
+            if k == key: lst.append(p); return
+        groups.append((key, [p]))
+
+    # step 1: find out what kind of PDF each file is
+    for i, fid in enumerate(ids, 1):
+        f = FILES[fid]
+        job["message"] = f"Checking file {i} of {N}: {f['name']}"
+        k = detect_file(f["path"], deep=True)[0] if kind == "auto" else kind
+        add(k, f["path"])
+        job["done"] += 1
+
+    # step 2: read and write
+    outs = []
+    for key, paths in groups:
+        if key.startswith("tpl:"):
+            t = tpls.get(key[4:])
+            if not t:
+                say(f"!! type '{key[4:]}' not found"); job["done"] += len(paths); continue
+            results = []
+            for p in paths:
+                name = os.path.basename(p)
+                job["message"] = f"Reading {name}"
+                try:
+                    fl = {}
+                    doc, rows = templates.extract(p, t, fl)
+                    results.append((name, doc, rows, fl))
+                    say(f"OK {name}  [{t['name']}]  {len(rows)} table rows" if rows else f"OK {name}  [{t['name']}]")
+                    nflag = len(fl.get("doc", {})) + sum(len(r) for r in fl.get("rows", []))
+                    if nflag:
+                        say(f"   CHECK: {nflag} value(s) in {name} were hard to read - they are yellow in the Excel file")
+                except Exception as e:
+                    say(f"!! {name}: {e}")
+                job["done"] += 1
+            job["message"] = "Writing Excel & JSON files…"
+            if results: outs.extend(templates.write_workbook(t, results, run_dir, add_src))
+        else:
+            if key == "generic" and kind == "auto":
+                say("NOTE: some PDFs are of an unknown type — saved as plain text. Use the 'Teach a new PDF' tab to teach this type.")
+            job["message"] = f"Converting {len(paths)} file(s) as: {kind_label(key)}"
+            base = job["done"]
+            outs.extend(engine.convert(paths, key, run_dir, say, lambda i, t, b=base: job.__setitem__("done", b + i)))
+            job["done"] = base + len(paths)
+
+    job["done"] = job["total"]
+    q = urllib.parse.quote
+    return {"log": log, "out": run_dir,
+            "outputs": [{"name": os.path.basename(o),
+                         "url": "/out?run=" + q(run_name) + "&name=" + q(os.path.basename(o))} for o in outs]}
+
+
+def run_job(job, j):
+    try:
+        job["result"] = do_convert(j, job)
+        job["status"] = "done"
+    except Exception as e:
+        traceback.print_exc()
+        job["error"] = str(e); job["status"] = "error"
+    finally:
+        ocr.HOOK[0] = None
+        ocr._CACHE.clear()          # free the memory of the scanned pages
+
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
@@ -114,8 +210,16 @@ class H(BaseHTTPRequestHandler):
             elif u.path == "/api/page":
                 f = file_info(q["id"][0]); n = int(q.get("n", ["1"])[0]) - 1
                 self.send_json(render_page(f["path"], n))
+            elif u.path == "/api/progress":
+                LAST_PING[0] = time.time(); SEEN_PING[0] = True
+                job = JOBS.get(q["id"][0])
+                if not job: raise ValueError("job not found")
+                r = {k: job.get(k) for k in ("status", "done", "total", "message", "error", "result")}
+                r["log"] = list(job["log"])
+                self.send_json(r)
             elif u.path == "/out":
-                name = os.path.basename(q["name"][0]); p = os.path.join(OUT, name)
+                name = os.path.basename(q["name"][0]); run = os.path.basename(q.get("run", [""])[0])
+                p = os.path.join(OUT, run, name)
                 b = open(p, "rb").read()
                 self.send_response(200)
                 ct = "application/json; charset=utf-8" if name.endswith(".json") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -148,9 +252,12 @@ class H(BaseHTTPRequestHandler):
                 self.send_json({"text": txt, "thumb": th, "tb": tb})
             elif u.path == "/api/test":
                 j = self.jbody(); f = file_info(j["id"])
-                doc, rows = templates.extract(f["path"], j["template"])
+                fl = {}
+                doc, rows = templates.extract(f["path"], j["template"], fl)
                 fmt = lambda v: v.strftime("%d-%m-%Y") if hasattr(v, "strftime") else v
-                self.send_json({"doc": {k: fmt(v) for k, v in doc.items()}, "rows": [[fmt(v) for v in r] for r in rows[:60]], "nrows": len(rows)})
+                self.send_json({"doc": {k: fmt(v) for k, v in doc.items()}, "rows": [[fmt(v) for v in r] for r in rows[:60]], "nrows": len(rows),
+                                "doubt_doc": list(fl.get("doc", {})),
+                                "doubt_rows": [sorted(int(k) for k in r) for r in fl.get("rows", [])[:60]]})
             elif u.path == "/api/templates":
                 j = self.jbody(); old = j.pop("old_name", None); sid = j.pop("sample_id", None)
                 templates.save(DATA, j)
@@ -186,52 +293,23 @@ class H(BaseHTTPRequestHandler):
                 json.dump(j, open(os.path.join(OUT, name), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
                 self.send_json({"url": "/out?name=" + urllib.parse.quote(name)})
             elif u.path == "/api/convert":
-                self.send_json(self.convert(self.jbody()))
+                j = self.jbody()
+                if any(x["status"] == "running" for x in JOBS.values()):
+                    raise ValueError("A conversion is already running. Please wait for it to finish.")
+                jid = uuid.uuid4().hex[:10]
+                job = dict(status="running", done=0, total=1, message="Starting…", log=[], result=None, error=None)
+                JOBS[jid] = job
+                threading.Thread(target=run_job, args=(job, j), daemon=True).start()
+                self.send_json({"job": jid})
+            elif u.path == "/api/open_folder":
+                open_folder(LAST_RUN[0] or OUT); self.send_json({"ok": True})
             elif u.path == "/api/quit":
                 self.send_json({"ok": True}); threading.Thread(target=shutdown, daemon=True).start()
             else:
                 self.send_error(404)
         except Exception as e:
-            import traceback; traceback.print_exc()
+            traceback.print_exc()
             self.send_json({"error": str(e)}, 500)
-
-    def convert(self, j):
-        global OUT
-        if j.get("out"): OUT = j["out"]
-        os.makedirs(OUT, exist_ok=True)
-        log = []; say = log.append
-        kind = j.get("kind", "auto"); add_src = bool(j.get("source_col"))
-        tpls = {t["name"]: t for t in templates.load_all(DATA)}
-        groups = []        # ordered list of (key, [paths])
-        def add(key, p):
-            for k, lst in groups:
-                if k == key: lst.append(p); return
-            groups.append((key, [p]))
-        for fid in j["ids"]:
-            f = FILES[fid]; p = f["path"]
-            if kind == "auto":
-                k, _ = detect_file(p, deep=True)
-            else:
-                k = kind
-            add(k, p)
-        outs = []
-        for key, paths in groups:
-            if key.startswith("tpl:"):
-                t = tpls.get(key[4:])
-                if not t: say(f"!! type '{key[4:]}' not found"); continue
-                results = []
-                for p in paths:
-                    try:
-                        doc, rows = templates.extract(p, t); results.append((os.path.basename(p), doc, rows))
-                        say(f"OK {os.path.basename(p)}  [{t['name']}]  {len(rows)} table rows" if rows else f"OK {os.path.basename(p)}  [{t['name']}]")
-                    except Exception as e:
-                        say(f"!! {os.path.basename(p)}: {e}")
-                if results: outs.extend(templates.write_workbook(t, results, OUT, add_src))
-            else:
-                if key == "generic" and kind == "auto":
-                    say("NOTE: some PDFs are of an unknown type — saved as plain text. Use the 'Teach a new PDF' tab to teach this type.")
-                outs.extend(engine.convert(paths, key, OUT, say))
-        return {"log": log, "outputs": [{"name": os.path.basename(o), "url": "/out?name=" + urllib.parse.quote(os.path.basename(o))} for o in outs], "out": OUT}
 
 
 SERVER = [None]
@@ -246,7 +324,7 @@ def shutdown():
 def watchdog():
     while True:
         time.sleep(5)
-        if SEEN_PING[0] and time.time() - LAST_PING[0] > 180:
+        if SEEN_PING[0] and time.time() - LAST_PING[0] > 600:      # 10 minutes without the page being open
             shutdown(); return
 
 

@@ -131,7 +131,7 @@ def detect(path, pages=None):
     t = "\n".join(pages)
     if not t.strip():
         return "generic"
-    if "Demurrage" in t or "Saudi Port Authority" in t and "Sdad" in t:
+    if "Demurrage" in t or ("Saudi Port Authority" in t and "Sdad" in t):
         return "mawani"
     if re.search(r"TAS\d{17}", t):
         return "tas"

@@ -38,6 +38,7 @@ table.l{width:100%;border-collapse:collapse}table.l td,table.l th{padding:6px 8p
 .tt{overflow:auto;max-height:260px;border:1px solid var(--line);border-radius:8px}.tt table{border-collapse:collapse;font-size:13px}.tt td,.tt th{border:1px solid var(--line);padding:4px 7px;white-space:nowrap}
 .tt th{background:#e3eff5;position:sticky;top:0}
 h3{font-size:14px;margin:14px 0 6px}.msg{color:var(--mut);font-size:13px}.ed{background:#eef6fa;border:1px solid #b9d5e2;border-radius:8px;padding:8px;margin:4px 0 8px}.ed .row{margin:4px 0}.it .sel{outline:2px solid #e11d48}.ob{background:#fff;border:1px solid var(--line);border-radius:5px;cursor:pointer;padding:1px 7px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.bar{background:#dbe7ed;border-radius:99px;height:14px;overflow:hidden;margin:6px 0}#barin{background:var(--pri);height:100%;width:0;transition:width .4s}
 </style></head><body>
 <header><h1>PDF to Excel</h1>
 <nav><button data-t="conv" class="on">Convert</button><button data-t="teach">Teach a new PDF</button><button data-t="types">My PDF types</button></nav>
@@ -55,9 +56,14 @@ h3{font-size:14px;margin:14px 0 6px}.msg{color:var(--mut);font-size:13px}.ed{bac
   <div class="row"><label>Document type&nbsp;<select id="kind"></select></label>
    <label><input type="checkbox" id="srccol"> add a “Source file” column (for your own types)</label></div>
   <div class="row"><label>Save Excel &amp; JSON files in&nbsp;<input type="text" id="out" size="50"></label></div>
+  <div class="row"><label><input type="checkbox" id="subf" checked> Put each conversion in its own folder (named by date and time)</label></div>
   <button class="b" id="go" disabled>Convert to Excel &amp; JSON</button>
  </div>
- <div class="card" id="resc" style="display:none"><h2>Result</h2><div class="res" id="res"></div><p class="msg" id="where"></p><div id="log"></div></div>
+ <div class="card" id="resc" style="display:none"><h2 id="rtitle">Result</h2>
+  <div id="prog" style="display:none"><div class="bar"><div id="barin"></div></div><p class="msg" id="pmsg"></p></div>
+  <div class="res" id="res"></div><p class="msg" id="where"></p>
+  <div class="row"><button class="g" id="openf" style="display:none">📂 Open output folder</button></div>
+  <div id="log"></div></div>
 </section>
 
 <section id="teach" class="tab">
@@ -136,11 +142,29 @@ $('#pick').onclick=()=>$('#fin').click();$('#fin').onchange=e=>{addFiles([...e.t
 const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
 ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
 dz.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
-$('#go').onclick=async()=>{$('#go').disabled=true;$('#go').textContent='Converting…';
- try{const r=await api('/api/convert',{ids:files.map(f=>f.id),kind:$('#kind').value,out:$('#out').value,source_col:$('#srccol').checked});
-  $('#resc').style.display='block';window._outs=r.outputs;$('#res').innerHTML=r.outputs.length?r.outputs.map((o,i)=>`<div class="row"><input type="text" id="sn${i}" value="${esc(o.name)}" size="38"><button class="b" onclick="saveAs(${i})">Save as… (choose folder &amp; name)</button><a href="${o.url}" download="${esc(o.name)}">⬇ quick download</a></div>`).join(''):'<span class="bad">Nothing was converted.</span>';
-  $('#where').textContent='Also saved in: '+r.out;$('#log').textContent=r.log.join('\n')}catch(e){alert(e.message)}
- $('#go').textContent='Convert to Excel & JSON';$('#go').disabled=!files.length};
+
+$('#go').onclick=async()=>{const btn=$('#go');btn.disabled=true;btn.textContent='Converting…';
+ $('#resc').style.display='block';$('#res').innerHTML='';$('#where').textContent='';$('#openf').style.display='none';$('#log').textContent='';
+ $('#prog').style.display='block';$('#rtitle').textContent='Working…';$('#barin').style.width='2%';$('#pmsg').textContent='Starting…';
+ try{
+  const {job}=await api('/api/convert',{ids:files.map(f=>f.id),kind:$('#kind').value,out:$('#out').value,source_col:$('#srccol').checked,subfolder:$('#subf').checked});
+  let r;
+  while(true){
+   await new Promise(s=>setTimeout(s,1000));
+   const p=await api('/api/progress?id='+job);
+   const pct=Math.max(2,Math.round(100*p.done/p.total));
+   $('#barin').style.width=pct+'%';$('#pmsg').textContent=p.message+'  —  '+pct+'%';
+   const lg=$('#log');lg.textContent=p.log.join('\n');lg.scrollTop=lg.scrollHeight;
+   if(p.status==='error')throw new Error(p.error);
+   if(p.status==='done'){r=p.result;break}
+  }
+  window._outs=r.outputs;$('#rtitle').textContent='Result';
+  $('#res').innerHTML=r.outputs.length?r.outputs.map((o,i)=>`<div class="row"><input type="text" id="sn${i}" value="${esc(o.name)}" size="38"><button class="b" onclick="saveAs(${i})">Save as… (choose folder &amp; name)</button><a href="${o.url}" download="${esc(o.name)}">⬇ quick download</a></div>`).join(''):'<span class="bad">Nothing was converted.</span>';
+  $('#where').textContent='Saved in: '+r.out;$('#openf').style.display='inline-block';
+  $('#log').textContent=r.log.join('\n');
+ }catch(e){alert(e.message);$('#rtitle').textContent='Result'}
+ $('#prog').style.display='none';btn.textContent='Convert to Excel & JSON';btn.disabled=!files.length};
+$('#openf').onclick=()=>api('/api/open_folder',{}).catch(e=>alert(e.message));
 
 async function saveAs(i){const o=window._outs[i];const isJson=/\.json$/i.test(o.name);let name=($('#sn'+i).value.trim()||o.name);
  if(isJson){if(!/\.json$/i.test(name))name+='.json'}else{if(!/\.xlsx$/i.test(name))name+='.xlsx'}
@@ -256,11 +280,15 @@ function draw(){if(!T)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;
  if(drag){const a=drag.a,b=drag.b;box([Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])],'#e11d48')}}
 function cleanTpl(){ensureIds(tpl);return JSON.parse(JSON.stringify({name:$('#tplname').value.trim(),fields:tpl.fields,identifiers:tpl.identifiers,table:tpl.table,order:tpl.order,layout:$('#layout').value,created:tpl.created}))}
 $('#layout').onchange=()=>{tpl.layout=$('#layout').value};
+
 $('#test').onclick=async()=>{if(!T){alert('Choose the example PDF first.');return}try{const t=cleanTpl();const r=await api('/api/test',{id:T.id,template:t});
+ const Y=' style="background:#ffeb84"';const dd=r.doubt_doc||[],dr=r.doubt_rows||[];
  let h='<h2 style="margin-top:12px">Result on this example</h2>';
- if(t.fields.length)h+='<div class="tt"><table>'+t.order.map(id=>t.fields.find(f=>f.id===id)).filter(f=>f&&!f.hide).map(f=>`<tr><th>${esc(f.name)}</th><td>${esc(r.doc[f.name])}</td></tr>`).join('')+'</table></div>';
- if(t.table&&t.table.columns.length)h+=`<p class="msg">${r.nrows} table lines</p><div class="tt"><table><tr>${t.table.columns.map(c=>`<th>${esc(c.name)}</th>`).join('')}</tr>${r.rows.map(x=>'<tr>'+x.map(v=>`<td>${esc(v)}</td>`).join('')+'</tr>').join('')}</table></div>`;
+ if(dd.length||dr.some(x=>x.length))h+='<p class="msg">Yellow = hard to read, check it against the PDF.</p>';
+ if(t.fields.length)h+='<div class="tt"><table>'+t.order.map(id=>t.fields.find(f=>f.id===id)).filter(f=>f&&!f.hide).map(f=>`<tr><th>${esc(f.name)}</th><td${dd.includes(f.name)?Y:''}>${esc(r.doc[f.name])}</td></tr>`).join('')+'</table></div>';
+ if(t.table&&t.table.columns.length)h+=`<p class="msg">${r.nrows} table lines</p><div class="tt"><table><tr>${t.table.columns.map(c=>`<th>${esc(c.name)}</th>`).join('')}</tr>${r.rows.map((x,ri)=>'<tr>'+x.map((v,ci)=>`<td${(dr[ri]||[]).includes(ci)?Y:''}>${esc(v)}</td>`).join('')+'</tr>').join('')}</table></div>`;
  $('#testout').innerHTML=h}catch(e){alert(e.message)}};
+
 $('#save').onclick=async()=>{const t=cleanTpl();
  if(!t.name){alert('Type a name for this PDF type first.');$('#tplname').focus();return}
  if(!t.fields.length&&!(t.table&&t.table.columns.length)){alert('Mark at least one value or a table.');return}

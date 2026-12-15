@@ -6,7 +6,7 @@ import pdfplumber
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
-
+from openpyxl.comments import Comment
 import difflib
 from engine import fix_arabic
 import ocr
@@ -16,6 +16,10 @@ BAND = PatternFill("solid", fgColor="E8F0F4")
 THIN = Side(style="thin", color="BBBBBB")
 BOX = Border(top=THIN, bottom=THIN, left=THIN, right=THIN)
 MONEY = "#,##0.00;-#,##0.00"
+YELLOW = PatternFill("solid", fgColor="FFEB84")
+def _mark(cell):
+    cell.fill = YELLOW
+    cell.comment = Comment("Uncertain reading - please check this value against the PDF.", "PDF2Excel")
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
 
@@ -59,15 +63,19 @@ def _ocr_words_in(page, x0, y0, x1, y1):
     return out
 
 
-def text_in_rect(page, rect, kind="text"):
+def text_in_rect(page, rect, kind="text", flag=None):
+    """Read the text in a box. If `flag` (a list) is given, an uncertain reading adds its agreement (0..1) to it."""
     W, H = float(page.width), float(page.height)
     if getattr(page, "is_ocr", False):
         ws = _ocr_words_in(page, rect[0] * W, rect[1] * H, rect[2] * W, rect[3] * H)
         base = clean(" ".join(ocr.join_words(ln) for ln in ocr.words_to_lines(ws)))
         try:
-            got = clean(ocr.read_crop(page, rect, kind, bool(ocr._AR.search(base))))     # read the box again, enlarged: much more accurate
+            got, ag = ocr.read_crop_ex(page, rect, kind, bool(ocr._AR.search(base)))     # read the box again, enlarged: much more accurate
+            got = clean(got)
         except Exception:
-            got = ""
+            got, ag = "", 0.0
+        if flag is not None and kind in ("number", "date", "code") and (not got or ag < ocr.DOUBT):
+            flag.append(ag if got else 0.0)
         return got or base
     sub = _chars_in(page, rect[0] * W, rect[1] * H, rect[2] * W, rect[3] * H)
     return clean(fix_arabic(sub.extract_text(x_tolerance=1) or ""))
@@ -99,7 +107,68 @@ def convert_value(text, kind):
     return text
 
 
-def read_table(page, tb):
+def read_table(page, tb, flags=None):
+    """Rows of cell texts. If `flags` (a list) is given, one dict per returned row is added: {column index: agreement} for uncertain cells."""
+    W, H = float(page.width), float(page.height)
+    r = tb["rect"]
+    is_o = getattr(page, "is_ocr", False)
+    if is_o:
+        words = _ocr_words_in(page, r[0] * W, r[1] * H, r[2] * W, r[3] * H)
+    else:
+        sub = _chars_in(page, r[0] * W, r[1] * H, r[2] * W, r[3] * H)
+        words = sub.extract_words(x_tolerance=1, keep_blank_chars=False)
+    if not words:
+        return []
+    for w in words:
+        w["cy"] = (w["top"] + w["bottom"]) / 2; w["cx"] = (w["x0"] + w["x1"]) / 2
+    hs = sorted(w["bottom"] - w["top"] for w in words)
+    tol = max(2.0, 0.7 * hs[len(hs) // 2])
+    words.sort(key=lambda w: w["cy"])
+    rows, cur = [], [words[0]]
+    for w in words[1:]:
+        if abs(w["cy"] - sum(x["cy"] for x in cur) / len(cur)) <= tol: cur.append(w)
+        else: rows.append(cur); cur = [w]
+    rows.append(cur)
+    cols = tb["columns"]
+    out = []                                   # list of [values, flagdict]
+    for row in rows:
+        cells = [[] for _ in cols]
+        for w in sorted(row, key=lambda w: w["x0"]):
+            fx = w["cx"] / W
+            for i, c in enumerate(cols):
+                if c["x0"] <= fx < c["x1"] or (i == len(cols) - 1 and fx >= c["x0"]):
+                    cells[i].append(w if is_o else w["text"]); break
+        fl = {}
+        if is_o:
+            vals = []
+            for i, (c, col) in enumerate(zip(cells, cols)):
+                v = clean(ocr.join_words(c))
+                if c and col.get("type") in ("number", "date"):
+                    try:
+                        v2, ag = ocr.read_box_ex(page, (min(w["x0"] for w in c), min(w["top"] for w in c), max(w["x1"] for w in c), max(w["bottom"] for w in c)), col["type"], False)
+                        v2 = clean(v2)
+                        if v2: v = v2
+                        if not v2 or ag < ocr.DOUBT: fl[i] = ag if v2 else 0.0
+                    except Exception:
+                        fl[i] = 0.0
+                vals.append(v)
+            out.append([vals, fl])
+        else:
+            out.append([[clean(fix_arabic(" ".join(c))) for c in cells], fl])
+    if tb.get("merge_wrapped"):
+        merged = []
+        for vals, fl in out:
+            if merged and not vals[0] and any(vals):
+                pv, pf = merged[-1]
+                merged[-1] = [[(a + " " + b).strip() for a, b in zip(pv, vals)], {**pf, **fl}]
+            else:
+                merged.append([vals, fl])
+        out = merged
+    out = [o for o in out if any(o[0])]
+    if flags is not None:
+        flags.extend(o[1] for o in out)
+    return [o[0] for o in out]
+
     W, H = float(page.width), float(page.height)
     r = tb["rect"]
     is_o = getattr(page, "is_ocr", False)
@@ -153,10 +222,13 @@ def read_table(page, tb):
         out = merged
     return [r for r in out if any(r)]
 
-
-def extract(path, tpl):
-    """-> (doc_values dict, table_rows list of lists)"""
+def extract(path, tpl, flags=None):
+    """-> (doc_values dict, table_rows list of lists).
+    If `flags` (a dict) is given it gets: flags["doc"] = {field name: agreement}, flags["rows"] = [ {column index: agreement}, ... ]
+    for every value that is uncertain and should be checked by a person."""
     doc, trows = {}, []
+    if flags is not None:
+        flags["doc"] = {}; flags["rows"] = []
     with Doc(path) as d:
         n = d.n
         _tfs = {}
@@ -167,7 +239,13 @@ def extract(path, tpl):
             pg = f.get("page", 1) - 1
             if pg >= n:
                 doc[f["name"]] = ""; continue
-            doc[f["name"]] = convert_value(text_in_rect(d.page(pg), _tr(f["rect"], tf_of(pg)), f.get("type", "text")), f.get("type", "text"))
+            kind = f.get("type", "text"); fl = []
+            val = convert_value(text_in_rect(d.page(pg), _tr(f["rect"], tf_of(pg)), kind, fl), kind)
+            doc[f["name"]] = val
+            if kind in ("number", "date") and isinstance(val, str):
+                fl.append(0.0)                          # expected a number/date but could not make one
+            if flags is not None and fl:
+                flags["doc"][f["name"]] = min(fl)
         tb = tpl.get("table")
         if tb and tb.get("columns"):
             start = tb.get("page", 1) - 1
@@ -175,10 +253,18 @@ def extract(path, tpl):
             tbx = _tr_table(tb, tf_of(start))
             for pg in pages:
                 if pg >= n: break
-                for r in read_table(d.page(pg), tbx):
-                    trows.append([convert_value(v, c.get("type", "text")) for v, c in zip(r, tb["columns"])])
+                fl = []
+                got = read_table(d.page(pg), tbx, fl)
+                for r, rf in zip(got, fl):
+                    row = []
+                    for i, (v, c) in enumerate(zip(r, tb["columns"])):
+                        t = c.get("type", "text"); cvv = convert_value(v, t)
+                        row.append(cvv)
+                        if t in ("number", "date") and isinstance(cvv, str) and v:
+                            rf[i] = 0.0
+                    trows.append(row)
+                    if flags is not None: flags["rows"].append(rf)
     return doc, trows
-
 
 def _page_pic(page):
     im = getattr(page, "_pic", None)
@@ -399,16 +485,25 @@ def _style_cell(c):
 
 
 def write_workbook(tpl, results, outdir, add_source=False):
-    """results: list of (filename, doc_values, table_rows)"""
+    """results: list of (filename, doc_values, table_rows) or (filename, doc_values, table_rows, flags).
+    Uncertain values are painted yellow with a comment."""
     wb = Workbook(); ws = wb.active; ws.title = safe_name(tpl["name"])[:31]
     cols, tb = _columns(tpl)
     fields = tpl.get("fields", [])
+    tall = tb["columns"] if tb else []
     json_records = []
-    for fname, doc, trows in results:
+    for item in results:
+        fname, doc, trows = item[:3]
+        fl = item[3] if len(item) > 3 else {}
+        fd = fl.get("doc", {}); rf = fl.get("rows", [])
         json_records.append({
             "source_file": fname,
             "fields": doc,
             "table_rows": trows,
+            "needs_check": {
+                "fields": list(fd),
+                "table_cells": [[i, tall[c]["name"]] for i, r in enumerate(rf) for c in r if c < len(tall)],
+            },
         })
     base_name = safe_name(tpl["name"])
     json_out = os.path.join(outdir, base_name + ".json")
@@ -417,14 +512,19 @@ def write_workbook(tpl, results, outdir, add_source=False):
 
     if tpl.get("layout") == "blocks":                 # one block per PDF: Name | Value, then its table
         r = 1
-        for fname, doc, trows in results:
+        for item in results:
+            fname, doc, trows = item[:3]
+            fl = item[3] if len(item) > 3 else {}
+            fd = fl.get("doc", {}); rf = fl.get("rows", [])
             ws.cell(r, 1, fname).font = Font(bold=True, color="FFFFFF")
             for j in range(1, 4): ws.cell(r, j).fill = NAVY
             r += 1
             for c in cols:
                 if c["kind"] != "f": continue
+                nm = fields[c["idx"]]["name"]
                 ws.cell(r, 1, c["name"]).font = Font(bold=True)
-                v = ws.cell(r, 2, doc.get(fields[c["idx"]]["name"], "")); _style_cell(v); ws.cell(r, 1).border = BOX
+                v = ws.cell(r, 2, doc.get(nm, "")); _style_cell(v); ws.cell(r, 1).border = BOX
+                if nm in fd: _mark(v)
                 r += 1
             tcols = [c for c in cols if c["kind"] == "t"]
             if tcols and trows:
@@ -433,8 +533,10 @@ def write_workbook(tpl, results, outdir, add_source=False):
                     h = ws.cell(r, j, c["name"]); h.font = Font(bold=True); h.fill = BAND; h.border = BOX
                 r += 1
                 first = r
-                for tr in trows:
-                    for j, c in enumerate(tcols, 1): _style_cell(ws.cell(r, j, tr[c["idx"]]))
+                for k, tr in enumerate(trows):
+                    for j, c in enumerate(tcols, 1):
+                        cell = ws.cell(r, j, tr[c["idx"]]); _style_cell(cell)
+                        if k < len(rf) and c["idx"] in rf[k]: _mark(cell)
                     r += 1
                 if any(c["total"] for c in tcols):
                     ws.cell(r, 1, "Total").font = Font(bold=True)
@@ -445,23 +547,37 @@ def write_workbook(tpl, results, outdir, add_source=False):
             r += 1
         for j, w in enumerate([30, 40, 18, 18, 18, 18], 1): ws.column_dimensions[get_column_letter(j)].width = w
         out = os.path.join(outdir, base_name + ".xlsx"); wb.save(out); return [out, json_out]
+
     heads = (["Source file"] if add_source else []) + [c["name"] for c in cols]
     totals = ([False] if add_source else []) + [c["total"] for c in cols]
     ws.append(heads)
     repeat = tb.get("repeat_fields", True) if tb else True
-    for fname, doc, trows in results:
-        def build(trow, first):
+    for item in results:
+        fname, doc, trows = item[:3]
+        fl = item[3] if len(item) > 3 else {}
+        fd = fl.get("doc", {}); rf = fl.get("rows", [])
+
+        def build(trow, first, rflags):
             row = [fname] if add_source else []
-            for c in cols:
+            off = len(row); mk = []
+            for k, c in enumerate(cols):
                 if c["kind"] == "f":
-                    row.append(doc.get(fields[c["idx"]]["name"], "") if (repeat or first) else "")
+                    nm = fields[c["idx"]]["name"]; show = repeat or first
+                    row.append(doc.get(nm, "") if show else "")
+                    if show and nm in fd: mk.append(off + k + 1)
                 else:
                     row.append(trow[c["idx"]] if trow else "")
-            return row
+                    if trow and c["idx"] in rflags: mk.append(off + k + 1)
+            return row, mk
+
+        def put(row, mk):
+            ws.append(row)
+            for colno in mk: _mark(ws.cell(ws.max_row, colno))
+
         if any(c["kind"] == "t" for c in cols) and trows:
-            for k, tr in enumerate(trows): ws.append(build(tr, k == 0))
+            for k, tr in enumerate(trows): put(*build(tr, k == 0, rf[k] if k < len(rf) else {}))
         else:
-            ws.append(build(None, True))
+            put(*build(None, True, {}))
     n = ws.max_row
     for c in ws[1]:
         c.font = Font(bold=True, color="FFFFFF"); c.fill = NAVY
@@ -481,8 +597,7 @@ def write_workbook(tpl, results, outdir, add_source=False):
     ws.freeze_panes = "A2"
     out = os.path.join(outdir, base_name + ".xlsx"); wb.save(out)
     return [out, json_out]
-
-
+    
 # ---------------------------------------------------------------- storage
 def template_dir(base):
     d = os.path.join(base, "templates"); os.makedirs(d, exist_ok=True); return d
