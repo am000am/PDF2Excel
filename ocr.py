@@ -1,14 +1,23 @@
-"""Reads scanned PDFs: finds which way each page is turned, rotates it upright, and reads the words (English + Arabic).
-Needs the Tesseract OCR program (the Windows build script puts it inside PDF2Excel.exe)."""
 import os, re, sys, shutil, subprocess, tempfile, threading
+from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageOps, ImageFilter
 import pdfplumber
 
 LANG = "eng+ara"
 _CACHE = {}
-_LOCK = threading.Lock()
+_LOCK = threading.Lock()          # protects _KLOCKS only
+_KLOCKS = {}                      # one lock per (pdf, page): different pages can be read at the same time
+_RENDER_LOCK = threading.Lock()   # pdfium is not thread-safe: only one page is drawn at a time
+PAR = [1]                         # number of pages being read in parallel right now
 DOUBT = 0.6          # a value read with less agreement than this is marked "check me"
 HOOK = [None]        # the server sets this to show "reading page n" while OCR runs
+DPI = [200]          # resolution used to draw scanned pages (300 = more exact, slower)
+
+
+def set_dpi(v):
+    if DPI[0] != v:
+        DPI[0] = v
+        _CACHE.clear()       # pages read at the old resolution must be read again
 
 
 def _base():
@@ -32,41 +41,52 @@ def available():
     return tesseract_path() is not None
 
 
-def _run(args, timeout=240):
+def _run(args, timeout=240, single=False):
+    """single=True: Tesseract uses one CPU core (used when many Tesseracts run at once)."""
     kw = {}
     if os.name == "nt":
         kw["creationflags"] = 0x08000000      # no black console window
+    if single:
+        kw["env"] = dict(os.environ, OMP_THREAD_LIMIT="1")
     return subprocess.run([tesseract_path()] + args, capture_output=True, timeout=timeout, **kw)
 
 
-def detect_rotation(img_path, img):
-    """Degrees clockwise the picture must be turned to stand upright (0/90/180/270)."""
-    r = _run([img_path, "stdout", "--psm", "0"])
-    m = re.search(r"Rotate:\s*(\d+)", r.stdout.decode("utf-8", "ignore"))
-    if m and "Orientation confidence" in r.stdout.decode("utf-8", "ignore"):
-        conf = float(re.search(r"Orientation confidence:\s*([\d.]+)", r.stdout.decode()).group(1))
-        if conf >= 2.0:
-            return int(m.group(1)) % 360
+def _key_lock(key):
+    with _LOCK:
+        return _KLOCKS.setdefault(key, threading.Lock())
+
+
+def detect_rotation(img_path, img, single=False):
+    """Degrees clockwise the picture must be turned to stand upright (0/90/180/270). img_path should be a SMALL picture."""
+    r = _run([img_path, "stdout", "--psm", "0"], single=single)
+    txt = r.stdout.decode("utf-8", "ignore") + r.stderr.decode("utf-8", "ignore")
+    m = re.search(r"Rotate:\s*(\d+)", txt)
+    c = re.search(r"Orientation confidence:\s*([\d.]+)", txt)
+    if m and c and float(c.group(1)) >= 2.0:
+        return int(m.group(1)) % 360
     # fallback: try the four directions on a small copy and keep the one with the best word confidence
     best, best_rot = -1, 0
-    small = img.copy(); small.thumbnail((1100, 1100))
+    small = img.copy(); small.thumbnail((900, 900))
     for rot in (0, 90, 180, 270):
         t = small.rotate(-rot, expand=True)
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "t.png"); t.save(p)
-            out = _run([p, "stdout", "-l", "eng", "--psm", "6", "tsv"]).stdout.decode("utf-8", "ignore")
+            out = _run([p, "stdout", "-l", "eng", "--psm", "6", "tsv"], single=single).stdout.decode("utf-8", "ignore")
         score = 0
         for line in out.split("\n")[1:]:
-            c = line.split("\t")
-            if len(c) >= 12 and c[11].strip() and float(c[10]) > 60 and re.search(r"[A-Za-z]{3,}", c[11]):
-                score += 1
+            cc = line.split("\t")
+            try:
+                if len(cc) >= 12 and cc[11].strip() and float(cc[10]) > 60 and re.search(r"[A-Za-z]{3,}", cc[11]):
+                    score += 1
+            except ValueError:
+                pass
         if score > best: best, best_rot = score, rot
     return best_rot
 
 
 def _skew_angle(img):
     """Small tilt of a scan in degrees (found by making the text lines as sharp as possible)."""
-    g = ImageOps.autocontrast(img.convert("L")); g.thumbnail((800, 800))
+    g = ImageOps.autocontrast(img.convert("L")); g.thumbnail((700, 700))
     bw = g.point(lambda v: 0 if v < 140 else 255)
     best, ba = -1, 0.0
     for k in range(-16, 17):
@@ -87,9 +107,12 @@ class OcrPage:
         self.width, self.height = float(img.width), float(img.height)
 
 
-def read_page(pdf_path, n, dpi=200):
+def read_page(pdf_path, n, dpi=None):
+    dpi = dpi or DPI[0]
     key = (pdf_path, n)
-    with _LOCK:
+    if key in _CACHE:
+        return _CACHE[key]
+    with _key_lock(key):
         if key in _CACHE:
             return _CACHE[key]
         if not available():
@@ -99,27 +122,58 @@ def read_page(pdf_path, n, dpi=200):
                 HOOK[0](pdf_path, n)
             except Exception:
                 pass
-        with pdfplumber.open(pdf_path) as pdf:
-            img = pdf.pages[n].to_image(resolution=dpi).original.convert("RGB")
+        single = PAR[0] > 1
+        with _RENDER_LOCK:
+            with pdfplumber.open(pdf_path) as pdf:
+                img = pdf.pages[n].to_image(resolution=dpi).original.convert("RGB")
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "p.png")
-            img.save(p)
-            rot = detect_rotation(p, img)
+            # 1) orientation is found on a SMALL copy (much faster, same answer)
+            small = img.copy()
+            small.thumbnail((1400, 1400))
+            small.save(p)
+            rot = detect_rotation(p, small, single)
             if rot:
                 img = img.rotate(-rot, expand=True)
+            # 2) small tilt
             try:
                 sk = _skew_angle(img)
                 if abs(sk) >= 0.5:
                     img = img.rotate(sk, resample=Image.BICUBIC, fillcolor=(255, 255, 255))
             except Exception:
                 pass
+            # 3) read the whole page once
             gray = ImageOps.autocontrast(img.convert("L"), cutoff=1)
             gray.save(p)
-            out = _run([p, "stdout", "-l", LANG, "--psm", "6", "tsv"], timeout=600).stdout.decode("utf-8", "ignore")
-        words = _parse_tsv(out)
-        pg = OcrPage(img, words, rot)
+            out = _run([p, "stdout", "-l", LANG, "--psm", "6", "tsv"], timeout=600, single=single).stdout.decode("utf-8", "ignore")
+        pg = OcrPage(img, _parse_tsv(out), rot)
         _CACHE[key] = pg
         return pg
+
+
+def prefetch(pdf_path, pages, workers=None):
+    """Read several scanned pages of one PDF at the same time (pages that already have text are skipped)."""
+    try:
+        with pdfplumber.open(pdf_path) as pdf:
+            todo = [n for n in pages if 0 <= n < len(pdf.pages) and len(pdf.pages[n].chars) < 5 and (pdf_path, n) not in _CACHE]
+    except Exception:
+        return
+    if len(todo) < 2 or not available():
+        return
+    workers = workers or max(2, min(4, (os.cpu_count() or 4) // 2))
+    workers = min(workers, len(todo))
+
+    def one(n):
+        try:
+            read_page(pdf_path, n)
+        except Exception:
+            pass
+    PAR[0] = workers
+    try:
+        with ThreadPoolExecutor(workers) as ex:
+            list(ex.map(one, todo))
+    finally:
+        PAR[0] = 1
 
 
 _AR = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
@@ -195,14 +249,14 @@ def _valid(s, kind):
 
 
 def read_box_ex(page, box, kind="text", arabic=False):
-    """Read one small box again, enlarged, several ways. Returns (text, agreement) where agreement is 0..1:
+    """Read one small box again, enlarged, several ways (in parallel). Returns (text, agreement) where agreement is 0..1:
     the share of the readings that gave the winning answer. Low agreement = the value should be checked by a person."""
     img = page.img; W, H = img.size
     x0, y0, x1, y1 = max(0, int(box[0]) - 5), max(0, int(box[1]) - 5), min(W, int(box[2]) + 5), min(H, int(box[3]) + 5)
     if x1 - x0 < 3 or y1 - y0 < 3: return "", 0.0
     c = img.crop((x0, y0, x1, y1)).convert("L")
     h = c.height
-    psm = "7" if h <= 80 else "6"
+    psm = "7" if h <= 80 * DPI[0] / 200 else "6"
 
     def big(f, cut, m=Image.BICUBIC):
         f = max(1, min(f, 3600 // max(1, c.width)))
@@ -210,26 +264,31 @@ def read_box_ex(page, box, kind="text", arabic=False):
 
     wl = {"number": "0123456789.,-()", "date": "0123456789-/.:", "code": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/._"}.get(kind)
     extra = ["-c", "tessedit_char_whitelist=" + wl] if wl else []
-    with tempfile.TemporaryDirectory() as d:
-        p = os.path.join(d, "c.png")
-        if arabic and not wl:                                  # Arabic text: one pass, words put back in reading order
+    if arabic and not wl:                                  # Arabic text: one pass, words put back in reading order
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "c.png")
             big(2, 1).save(p)
             out = _run([p, "stdout", "-l", LANG, "--psm", psm, "tsv"]).stdout.decode("utf-8", "ignore")
-            return " ".join(join_words(ln) for ln in words_to_lines(_parse_tsv(out))), 1.0
-        sh = lambda im: im.filter(ImageFilter.UnsharpMask(2, 150, 3))
-        thr = lambda im, t: im.point(lambda v: 0 if v < t else 255)
-        # the same box read in many slightly different ways; the answer most of them agree on is kept
-        variants = [lambda: ImageOps.expand(c, border=24, fill=255), lambda: big(2, 1), lambda: sh(big(2, 1)), lambda: big(3, 1), lambda: big(3, 1, Image.LANCZOS),
-                    lambda: sh(big(3, 1)), lambda: big(4, 1), lambda: sh(big(4, 1)), lambda: thr(big(2, 1), 150), lambda: thr(big(2, 1), 190), lambda: thr(big(3, 1), 190), lambda: thr(big(4, 1), 190)]
-        answers = []
-        for mk in variants:
-            z = mk()
-            z.save(p)
-            r = _run([p, "stdout", "-l", "eng", "--psm", psm] + extra)
-            s = _clean_line(r.stdout.decode("utf-8", "ignore"))
-            if wl: s = s.replace(" ", "")
-            if s: answers.append(s)
-        total = len(variants)
+        return " ".join(join_words(ln) for ln in words_to_lines(_parse_tsv(out))), 1.0
+
+    sh = lambda im: im.filter(ImageFilter.UnsharpMask(2, 150, 3))
+    thr = lambda im, t: im.point(lambda v: 0 if v < t else 255)
+    # the same box read in 5 slightly different ways; the answer most of them agree on is kept
+    variants = [lambda: big(2, 1), lambda: sh(big(3, 1)), lambda: big(4, 1),
+                lambda: thr(big(2, 1), 150), lambda: thr(big(3, 1), 190)]
+
+    def one(mk):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "c.png")
+            mk().save(p)
+            r = _run([p, "stdout", "-l", "eng", "--psm", psm] + extra, single=True)
+        s = _clean_line(r.stdout.decode("utf-8", "ignore"))
+        if wl: s = s.replace(" ", "")
+        return s
+
+    with ThreadPoolExecutor(len(variants)) as ex:
+        answers = [s for s in ex.map(one, variants) if s]
+    total = len(variants)
     if not answers: return "", 0.0
     good = [s for s in answers if _valid(s, kind)]
     pool = good or answers                        # answers that look like what the field should hold win
