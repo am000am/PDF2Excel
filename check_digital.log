@@ -1,0 +1,36 @@
+=== 0000.pdf ===
+Pages: 9
+Page 1 (221 chars):
+Delivery Management System
+Feasibility Study Report
+Supervised by: Dr. Shady, Eng. Rawan Team Member
+Name ID
+Abdalla Mohamed Aboelmkarem 42210144
+Adham Mohamed Elsayed 42210090
+Mohamed saeed elsawahly 42210023
+
+Page 2 (985 chars):
+Delivery Management System – Feasibility Study Report
+Chapter 1 – System Feasibility Study
+1.1 Project Overview
+The Delivery Management System (DMS) is designed to manage and
+automate delivery operations between customers, restaurants, and
+drivers. It allows real-time order tracking, automatic driver assignment,
+and digital payments to improve efficiency and user experience.
+1.2 Objectives
+• Autom
+
+Page 3 (906 chars):
+• Notifications and reports
+• Secure online payment
+1.5 Technical Feasibility
+Frontend: React.js / Flutter
+Backend: Node.js / Django
+Database: Firebase / MySQL
+Hosting: AWS / Render
+Payment Integration: Stripe / PayMob
+1.6 Operational Feasibility
+The system is intuitive and requires minimal training. It automates
+communication between restaurants, customers, and drivers, improving
+reliability and 
+

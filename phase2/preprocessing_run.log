@@ -1,0 +1,300 @@
+Phase 2 — Preprocessing Experiments
+=======================================================
+Baseline: VRAM=0 MiB  RAM avail=5221 MB
+
+Initialising PaddleOCR models...
+Ready
+
+
+=======================================================
+  inv_01_mixed_summary.pdf
+  GT: YES (1463 chars)
+=======================================================
+  Line coverage: H=0.45%  V=0.56%  Total=1.01%
+
+  Pipeline: original
+    tesseract           : 0.4s    224 chars  CER=0.919  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.6s   1424 chars  CER=0.061  inv#=OCT26000082  amt=4,200.00  ccy=—
+    paddleocr_ar        : 2.6s   1419 chars  CER=0.294  inv#=OCT26000090  amt=200.00  ccy=—
+
+  Pipeline: pipeline_A
+    tesseract           : 0.4s    195 chars  CER=0.939  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.4s   1439 chars  CER=0.057  inv#=OCT26000082  amt=4,200.00  ccy=—
+    paddleocr_ar        : 2.1s   1483 chars  CER=0.301  inv#=OCT26000082  amt=200.00  ccy=—
+
+  Pipeline: pipeline_B
+    tesseract           : 1.0s   1257 chars  CER=0.318  inv#=OCT26000088  amt=4,200.00  ccy=—
+    paddleocr_en        : 4.0s   1495 chars  CER=0.070  inv#=OCT26000082  amt=4,200.00  ccy=—
+    paddleocr_ar        : 3.4s   1484 chars  CER=0.302  inv#=OCT2600008  amt=200.00  ccy=—
+
+  Pipeline: pipeline_C
+    tesseract           : 1.5s   1721 chars  CER=0.351  inv#=OcT26000089  amt=4,830.00  ccy=—
+    paddleocr_en        : 4.2s   1461 chars  CER=0.084  inv#=OCT26000082  amt=4,200.00  ccy=—
+    paddleocr_ar        : 3.6s   1512 chars  CER=0.315  inv#=SAIFM2601063  amt=200.00  ccy=—
+
+  Pipeline: pipeline_D
+    tesseract           : 0.5s    239 chars  CER=0.907  inv#=—  amt=—  ccy=sar
+    paddleocr_en        : 3.9s   1431 chars  CER=0.054  inv#=OCT26000082  amt=4,200.00  ccy=—
+    paddleocr_ar        : 3.5s   1460 chars  CER=0.324  inv#=OCT2600008  amt=200.00  ccy=—
+
+  Pipeline: pipeline_E
+    tesseract           : 0.4s    195 chars  CER=0.939  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 4.6s   1439 chars  CER=0.057  inv#=OCT26000082  amt=4,200.00  ccy=—
+    paddleocr_ar        : 3.5s   1483 chars  CER=0.301  inv#=OCT26000082  amt=200.00  ccy=—
+
+  Pipeline: pipeline_F
+    tesseract           : 1.1s   1469 chars  CER=0.231  inv#=ocT26000086  amt=4,200.00  ccy=—
+    paddleocr_en        : 4.0s   1466 chars  CER=0.091  inv#=OCT26000082  amt=4,200.00  ccy=—
+    paddleocr_ar        : 3.9s   1474 chars  CER=0.297  inv#=OCT2600008  amt=200.00  ccy=—
+
+=======================================================
+  inv_02_arabic_scanned_A.pdf
+  GT: YES (793 chars)
+=======================================================
+  Line coverage: H=0.11%  V=0.73%  Total=0.84%
+
+  Pipeline: original
+    tesseract           : 1.4s    793 chars  CER=0.000  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.8s    270 chars  CER=0.871  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.7s    510 chars  CER=0.838  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_A
+    tesseract           : 2.2s    947 chars  CER=0.773  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.1s    235 chars  CER=0.884  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.5s    476 chars  CER=0.834  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_B
+    tesseract           : 1.2s    629 chars  CER=0.623  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.7s    375 chars  CER=0.834  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.7s    467 chars  CER=0.820  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_C
+    tesseract           : 0.7s    350 chars  CER=0.746  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.3s    291 chars  CER=0.869  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.9s    353 chars  CER=0.846  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_D
+    tesseract           : 0.8s    548 chars  CER=0.660  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.3s    398 chars  CER=0.838  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.4s    486 chars  CER=0.808  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_E
+    tesseract           : 1.7s    947 chars  CER=0.773  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.8s    235 chars  CER=0.884  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.3s    476 chars  CER=0.834  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_F
+    tesseract           : 0.6s    354 chars  CER=0.733  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.0s    327 chars  CER=0.848  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.4s    360 chars  CER=0.850  inv#=—  amt=—  ccy=—
+
+=======================================================
+  inv_03_arabic_scanned_B.pdf
+  GT: YES (698 chars)
+=======================================================
+  Line coverage: H=0.08%  V=0.38%  Total=0.46%
+
+  Pipeline: original
+    tesseract           : 1.3s    698 chars  CER=0.000  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.9s    291 chars  CER=0.844  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.5s    448 chars  CER=0.838  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_A
+    tesseract           : 1.7s   1089 chars  CER=1.071  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.9s    273 chars  CER=0.858  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.7s    510 chars  CER=0.810  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_B
+    tesseract           : 1.1s    641 chars  CER=0.663  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.2s    429 chars  CER=0.818  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.2s    367 chars  CER=0.822  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_C
+    tesseract           : 0.8s    446 chars  CER=0.680  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.8s    303 chars  CER=0.845  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.2s    334 chars  CER=0.839  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_D
+    tesseract           : 0.9s    531 chars  CER=0.654  inv#=—  amt=—  ccy=Sar
+    paddleocr_en        : 3.1s    375 chars  CER=0.836  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.8s    512 chars  CER=0.794  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_E
+    tesseract           : 1.6s   1089 chars  CER=1.071  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.1s    273 chars  CER=0.858  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.6s    510 chars  CER=0.810  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_F
+    tesseract           : 0.9s    449 chars  CER=0.668  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.1s    350 chars  CER=0.833  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.8s    338 chars  CER=0.827  inv#=—  amt=—  ccy=—
+
+=======================================================
+  inv_04_arabic_scanned_C.pdf
+  GT: YES (849 chars)
+=======================================================
+  Line coverage: H=0.13%  V=0.83%  Total=0.96%
+
+  Pipeline: original
+    tesseract           : 1.3s    849 chars  CER=0.000  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.2s    303 chars  CER=0.871  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.6s    442 chars  CER=0.863  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_A
+    tesseract           : 1.3s    876 chars  CER=0.699  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.2s    298 chars  CER=0.876  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.5s    487 chars  CER=0.849  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_B
+    tesseract           : 1.1s    694 chars  CER=0.653  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.1s    390 chars  CER=0.849  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 2.0s    454 chars  CER=0.838  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_C
+    tesseract           : 1.3s    620 chars  CER=0.692  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 4.0s    374 chars  CER=0.855  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.4s    373 chars  CER=0.846  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_D
+    tesseract           : 0.9s    571 chars  CER=0.669  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.9s    361 chars  CER=0.855  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.6s    501 chars  CER=0.815  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_E
+    tesseract           : 1.3s    876 chars  CER=0.699  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.4s    298 chars  CER=0.876  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 2.1s    487 chars  CER=0.849  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_F
+    tesseract           : 0.7s    397 chars  CER=0.747  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.5s    378 chars  CER=0.853  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.9s    437 chars  CER=0.829  inv#=—  amt=—  ccy=—
+
+=======================================================
+  inv_05_arabic_scanned_D.pdf
+  GT: YES (678 chars)
+=======================================================
+  Line coverage: H=0.12%  V=0.69%  Total=0.81%
+
+  Pipeline: original
+    tesseract           : 1.1s    678 chars  CER=0.000  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.7s    563 chars  CER=0.838  inv#=OCT26000096  amt=4,830.00  ccy=—
+    paddleocr_ar        : 1.3s    538 chars  CER=0.841  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_A
+    tesseract           : 1.4s    864 chars  CER=0.831  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.1s    553 chars  CER=0.831  inv#=OCT26000096  amt=4,830.00  ccy=—
+    paddleocr_ar        : 1.6s    665 chars  CER=0.895  inv#=—  amt=830.01  ccy=—
+
+  Pipeline: pipeline_B
+    tesseract           : 0.8s    509 chars  CER=0.659  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.4s    614 chars  CER=0.840  inv#=OCT26000096  amt=4,830.00  ccy=—
+    paddleocr_ar        : 2.5s    548 chars  CER=0.837  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_C
+    tesseract           : 0.9s    468 chars  CER=0.658  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.0s    577 chars  CER=0.826  inv#=OCT26000096  amt=4,830.00  ccy=—
+    paddleocr_ar        : 1.7s    553 chars  CER=0.837  inv#=—  amt=830.00  ccy=—
+
+  Pipeline: pipeline_D
+    tesseract           : 1.2s    600 chars  CER=0.670  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.0s    658 chars  CER=0.862  inv#=OCT26000096  amt=4,830.00  ccy=—
+    paddleocr_ar        : 1.6s    620 chars  CER=0.852  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_E
+    tesseract           : 1.5s    864 chars  CER=0.831  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.2s    553 chars  CER=0.831  inv#=OCT26000096  amt=4,830.00  ccy=—
+    paddleocr_ar        : 1.6s    665 chars  CER=0.895  inv#=—  amt=830.01  ccy=—
+
+  Pipeline: pipeline_F
+    tesseract           : 0.9s    474 chars  CER=0.684  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.1s    616 chars  CER=0.821  inv#=OCT26000096  amt=4,830.00  ccy=—
+    paddleocr_ar        : 1.4s    445 chars  CER=0.831  inv#=—  amt=—  ccy=—
+
+=======================================================
+  inv_06_arabic_scanned_E.pdf
+  GT: YES (781 chars)
+=======================================================
+  Line coverage: H=0.07%  V=0.54%  Total=0.61%
+
+  Pipeline: original
+    tesseract           : 1.3s    781 chars  CER=0.000  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.0s    299 chars  CER=0.867  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.7s    555 chars  CER=0.830  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_A
+    tesseract           : 1.4s    880 chars  CER=0.728  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.7s    253 chars  CER=0.870  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 2.0s    616 chars  CER=0.802  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_B
+    tesseract           : 1.1s    653 chars  CER=0.665  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.0s    314 chars  CER=0.870  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.8s    475 chars  CER=0.817  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_C
+    tesseract           : 1.5s    566 chars  CER=0.642  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.4s    341 chars  CER=0.858  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.6s    449 chars  CER=0.806  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_D
+    tesseract           : 0.8s    482 chars  CER=0.680  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.8s    350 chars  CER=0.853  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.9s    572 chars  CER=0.809  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_E
+    tesseract           : 1.4s    880 chars  CER=0.728  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.9s    253 chars  CER=0.870  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.9s    616 chars  CER=0.802  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_F
+    tesseract           : 1.2s    437 chars  CER=0.704  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 4.2s    308 chars  CER=0.874  inv#=—  amt=—  ccy=—
+    paddleocr_ar        : 1.7s    381 chars  CER=0.823  inv#=—  amt=—  ccy=—
+
+=======================================================
+  inv_07_mixed_scanned.pdf
+  GT: YES (277 chars)
+=======================================================
+  Line coverage: H=0.15%  V=0.52%  Total=0.67%
+
+  Pipeline: original
+    tesseract           : 2.1s   1245 chars  CER=3.801  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.4s    943 chars  CER=2.794  inv#=—  amt=0.00  ccy=SAR
+    paddleocr_ar        : 1.1s    398 chars  CER=1.134  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_A
+    tesseract           : 1.8s   1142 chars  CER=3.437  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.9s   1028 chars  CER=3.094  inv#=—  amt=47.00  ccy=SAR
+    paddleocr_ar        : 1.1s    325 chars  CER=0.960  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_B
+    tesseract           : 1.5s    911 chars  CER=2.744  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.9s   1175 chars  CER=3.614  inv#=—  amt=47.00  ccy=SAR
+    paddleocr_ar        : 1.2s    361 chars  CER=1.065  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_C
+    tesseract           : 0.9s    515 chars  CER=1.451  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.0s   1100 chars  CER=3.379  inv#=—  amt=47.00  ccy=—
+    paddleocr_ar        : 1.4s    354 chars  CER=1.058  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_D
+    tesseract           : 1.1s    648 chars  CER=1.852  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.9s   1168 chars  CER=3.603  inv#=—  amt=47.00  ccy=SAR
+    paddleocr_ar        : 1.1s    353 chars  CER=1.054  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_E
+    tesseract           : 1.9s   1142 chars  CER=3.437  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 3.2s   1028 chars  CER=3.094  inv#=—  amt=47.00  ccy=SAR
+    paddleocr_ar        : 1.1s    325 chars  CER=0.960  inv#=—  amt=—  ccy=—
+
+  Pipeline: pipeline_F
+    tesseract           : 0.9s    529 chars  CER=1.426  inv#=—  amt=—  ccy=—
+    paddleocr_en        : 2.9s   1065 chars  CER=3.209  inv#=—  amt=47.00  ccy=SAR
+    paddleocr_ar        : 1.0s    228 chars  CER=0.841  inv#=—  amt=—  ccy=—
+
+Reports written:
+  c:\Users\LENOVO\Desktop\PDF2Excel\phase2\results\preprocessing_report.json
+  c:\Users\LENOVO\Desktop\PDF2Excel\phase2\results\preprocessing_report.md
+
+Phase 2 experiments complete.

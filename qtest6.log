@@ -1,0 +1,5 @@
+Time: 56.3s  done_reason: length
+Response length: 5294 chars
+Last 500 chars:
+'roblem says: "Extract from this invoice" and the string is: "Invoice No: INV-2024-00147  Total Amount: 1725.00 SAR"\n\n        Actually, the problem says: "Extract from this invoice" but the string they provided is the entire string? \n\n        Let me re-read: the user says: "Extract from this invoice" and then they provide the string? \n\n        Actually, the problem is: the user has given a string: "Invoice No: INV-2024-00147  Total Amount: 1725.00 SAR"\n\n        But the problem says: "Extract from'
+SUCCESS - Parsed JSON: {'invoice_number': 'INV-2024-00147', 'total': 1725.0}

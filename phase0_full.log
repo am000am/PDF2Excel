@@ -1,0 +1,41 @@
+Phase 0 — Full hardware measurement
+=======================================================
+Python 3.11.9  |  Windows-10-10.0.26300-SP0
+  [global_baseline] VRAM 0/4096 MiB  RAM avail 3143/16167 MB
+RAM: 16167 MB total, 3143 MB available
+
+=======================================================
+Ollama: qwen3:4b
+=======================================================
+  [before_load] VRAM 0/4096 MiB  RAM avail 3141/16167 MB
+
+  Test: 512-token (num_ctx=512)
+  Prompt length: 2066 chars (~516 tokens)
+  [during_512] VRAM 2319/4096 MiB  RAM avail 1419/16167 MB
+  Time: 17.48s  VRAM delta: 2319 MiB  RAM delta: 1714.0 MB
+  Response: ''
+
+  Test: 2048-token (num_ctx=2048)
+  Prompt length: 8210 chars (~2052 tokens)
+  [during_2048] VRAM 2330/4096 MiB  RAM avail 1627/16167 MB
+  Time: 18.31s  VRAM delta: 2330 MiB  RAM delta: 1498.0 MB
+  Response: ''
+
+  Test: 4096-token (num_ctx=4096)
+  Prompt length: 16402 chars (~4100 tokens)
+  [during_4096] VRAM 2345/4096 MiB  RAM avail 1548/16167 MB
+  Time: 24.19s  VRAM delta: 2345 MiB  RAM delta: 1587.0 MB
+  Response: ''
+
+  Unloading qwen3:4b...
+  [after_unload] VRAM 0/4096 MiB  RAM avail 4335/16167 MB
+
+=======================================================
+PaddleOCR tests
+=======================================================
+  Paddle device: cpu  CUDA compiled: False
+
+  [english] 'Invoice No: INV-2024-00147  Date: 15-01-2024  Total: 1725.00'
+  Time: 1.72s  VRAM delta: 0 MiB  RAM delta: 162.0 MB
+  GPU confirmed: False
+  Extracted: [{'text': 'Invoice No: INV-2024-00147 Date: 15-01-2024 Total: 1725.00 SAR', 'confidence': 0.9739}]

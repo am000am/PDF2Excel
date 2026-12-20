@@ -1,0 +1,33 @@
+Testing with num_predict=400...
+Time: 26.9s  done_reason: length
+response:
+We are given a string: "Invoice No: INV-2024-00147  Total Amount: 1725.00 SAR"
+ We need to extract:
+   - invoice_number: which is the string after "Invoice No: " and before the space (but note there might be multiple spaces)
+   - total: which is the number (as a string or number? The problem says "total", and the example has a number with two decimals and currency)
+
+ However, the problem says: Return ONLY a JSON object with exactly these keys: invoice_number, total.
+
+ Steps:
+ 1. Split the string to find the invoice number and total amount.
+ 2. The invoice number is the string after "Invoice No: " and then we have a space and then the total part.
+
+ Let's break the string:
+   - The string: "Invoice No: INV-2024-00147  Total Amount: 1725.00 SAR"
+
+ We can do:
+   - Find the substring after "Invoice No: " -> that should be the invoice number string (which is "INV-2024-0:00147" but note the example has a space after the colon and then the number)
+
+ Actually, the example: 
+   "Invoice No: INV-2024-00147  Total Amount: 1725.00 SAR"
+
+ We can split by space and then look for the pattern.
+
+ Alternatively, we can use:
+   - invoice_number: from the string starting at the index after "Invoice No: " until the next space (but note there might be multiple spaces)
+
+ Let's try to extract:
+
+   We know the string has two parts: 
+        Part1: "Invoice No: INV-2024-00147"
+        Part2: "Total Amount: 172

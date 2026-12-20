@@ -1,0 +1,9 @@
+Engine available: True
+Image: (1662, 2359)
+OCR result: words=66  error=None
+Full text: 'the provisions of Regulation No.505/2013 This invoice originates from a bookkeeping system which is consistent with olc! Prepared by Amount in words: Payment per Amount/& Sales Sub Total 2026-11 98083'
+  word: 'the provisions of Regulation No.505/2013' conf=0.97 bbox=(297,307,337,730)
+  word: 'This invoice originates from a bookkeeping system which is consistent with' conf=0.98 bbox=(326,305,364,1037)
+  word: 'Payment per' conf=0.99 bbox=(747,307,774,437)
+  word: '2026-11 9808336g1' conf=0.88 bbox=(920,305,962,1017)
+  word: 'Description/jWl' conf=0.86 bbox=(950,305,982,504)

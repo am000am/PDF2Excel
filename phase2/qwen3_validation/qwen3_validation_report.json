@@ -1,0 +1,1120 @@
+{
+  "generated": "2026-12-17 14:56:45",
+  "model": "qwen3:4b",
+  "settings": {
+    "format": "json",
+    "think": false,
+    "num_predict": 400,
+    "num_ctx": 2048
+  },
+  "results": {
+    "inv_07": {
+      "v1_basic": [
+        {
+          "trial": 1,
+          "time_s": 16.0,
+          "done_reason": "stop",
+          "prompt_tokens_est": 237,
+          "parsed": {
+            "invoice_number": "2050006678",
+            "invoice_date": "22/11/2026",
+            "vendor_name": "SAIFMI2601063",
+            "total_amount": "47.00",
+            "vat_amount": "0.00",
+            "currency": "SAR"
+          },
+          "raw_response_chars": 174,
+          "vram_mib": 2328,
+          "gpu_util_pct": 44,
+          "score": {
+            "total_fields": 8,
+            "correct": 3,
+            "accuracy": 37.5,
+            "per_field": {
+              "invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": "2050006678",
+                "match": false
+              },
+              "invoice_date": {
+                "expected": "22/11/2026",
+                "got": "22/11/2026",
+                "match": true
+              },
+              "vendor_name": {
+                "expected": null,
+                "got": "SAIFMI2601063",
+                "match": "skip"
+              },
+              "total_amount": {
+                "expected": "47.00",
+                "got": "47.00",
+                "match": true
+              },
+              "vat_amount": {
+                "expected": "7.05",
+                "got": "0.00",
+                "match": false
+              },
+              "total_with_vat": {
+                "expected": "54.05",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": "SAR",
+                "got": "SAR",
+                "match": true
+              },
+              "vat_rate": {
+                "expected": "15%",
+                "got": null,
+                "match": false
+              },
+              "cr_number": {
+                "expected": "2050006678",
+                "got": null,
+                "match": false
+              }
+            }
+          },
+          "inter_trial_consistency": "—"
+        },
+        {
+          "trial": 2,
+          "time_s": 6.0,
+          "done_reason": "stop",
+          "prompt_tokens_est": 237,
+          "parsed": {
+            "invoice_number": "2050006678",
+            "invoice_date": "22/11/2026",
+            "vendor_name": "SAIFMI2601063",
+            "total_amount": "47.00",
+            "vat_amount": "0.00",
+            "currency": "SAR"
+          },
+          "raw_response_chars": 174,
+          "vram_mib": 2328,
+          "gpu_util_pct": 41,
+          "score": {
+            "total_fields": 8,
+            "correct": 3,
+            "accuracy": 37.5,
+            "per_field": {
+              "invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": "2050006678",
+                "match": false
+              },
+              "invoice_date": {
+                "expected": "22/11/2026",
+                "got": "22/11/2026",
+                "match": true
+              },
+              "vendor_name": {
+                "expected": null,
+                "got": "SAIFMI2601063",
+                "match": "skip"
+              },
+              "total_amount": {
+                "expected": "47.00",
+                "got": "47.00",
+                "match": true
+              },
+              "vat_amount": {
+                "expected": "7.05",
+                "got": "0.00",
+                "match": false
+              },
+              "total_with_vat": {
+                "expected": "54.05",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": "SAR",
+                "got": "SAR",
+                "match": true
+              },
+              "vat_rate": {
+                "expected": "15%",
+                "got": null,
+                "match": false
+              },
+              "cr_number": {
+                "expected": "2050006678",
+                "got": null,
+                "match": false
+              }
+            }
+          },
+          "inter_trial_consistency": "6/6"
+        }
+      ],
+      "v2_structured": [
+        {
+          "trial": 1,
+          "time_s": 8.4,
+          "done_reason": "stop",
+          "prompt_tokens_est": 406,
+          "parsed": {
+            "invoice_number": "SAIFMI2601063",
+            "invoice_date": "22/11/2026",
+            "vendor_name": "alimall",
+            "total_amount": "47.00",
+            "vat_amount": "0.00",
+            "total_with_vat": "47.00",
+            "currency": "SAR"
+          },
+          "raw_response_chars": 200,
+          "vram_mib": 2330,
+          "gpu_util_pct": 54,
+          "score": {
+            "total_fields": 8,
+            "correct": 3,
+            "accuracy": 37.5,
+            "per_field": {
+              "invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": "SAIFMI2601063",
+                "match": false
+              },
+              "invoice_date": {
+                "expected": "22/11/2026",
+                "got": "22/11/2026",
+                "match": true
+              },
+              "vendor_name": {
+                "expected": null,
+                "got": "alimall",
+                "match": "skip"
+              },
+              "total_amount": {
+                "expected": "47.00",
+                "got": "47.00",
+                "match": true
+              },
+              "vat_amount": {
+                "expected": "7.05",
+                "got": "0.00",
+                "match": false
+              },
+              "total_with_vat": {
+                "expected": "54.05",
+                "got": "47.00",
+                "match": false
+              },
+              "currency": {
+                "expected": "SAR",
+                "got": "SAR",
+                "match": true
+              },
+              "vat_rate": {
+                "expected": "15%",
+                "got": null,
+                "match": false
+              },
+              "cr_number": {
+                "expected": "2050006678",
+                "got": null,
+                "match": false
+              }
+            }
+          },
+          "inter_trial_consistency": "—"
+        },
+        {
+          "trial": 2,
+          "time_s": 6.4,
+          "done_reason": "stop",
+          "prompt_tokens_est": 406,
+          "parsed": {
+            "invoice_number": "SAIFMI2601063",
+            "invoice_date": "22/11/2026",
+            "vendor_name": "alimall",
+            "total_amount": "47.00",
+            "vat_amount": "0.00",
+            "total_with_vat": "47.00",
+            "currency": "SAR"
+          },
+          "raw_response_chars": 200,
+          "vram_mib": 2330,
+          "gpu_util_pct": 44,
+          "score": {
+            "total_fields": 8,
+            "correct": 3,
+            "accuracy": 37.5,
+            "per_field": {
+              "invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": "SAIFMI2601063",
+                "match": false
+              },
+              "invoice_date": {
+                "expected": "22/11/2026",
+                "got": "22/11/2026",
+                "match": true
+              },
+              "vendor_name": {
+                "expected": null,
+                "got": "alimall",
+                "match": "skip"
+              },
+              "total_amount": {
+                "expected": "47.00",
+                "got": "47.00",
+                "match": true
+              },
+              "vat_amount": {
+                "expected": "7.05",
+                "got": "0.00",
+                "match": false
+              },
+              "total_with_vat": {
+                "expected": "54.05",
+                "got": "47.00",
+                "match": false
+              },
+              "currency": {
+                "expected": "SAR",
+                "got": "SAR",
+                "match": true
+              },
+              "vat_rate": {
+                "expected": "15%",
+                "got": null,
+                "match": false
+              },
+              "cr_number": {
+                "expected": "2050006678",
+                "got": null,
+                "match": false
+              }
+            }
+          },
+          "inter_trial_consistency": "7/7"
+        }
+      ],
+      "v3_with_evidence": [
+        {
+          "trial": 1,
+          "time_s": 15.4,
+          "done_reason": "stop",
+          "prompt_tokens_est": 397,
+          "parsed": {
+            "invoice_number": {
+              "value": "SAIFMI2601063",
+              "evidence": "SAIFMI2601063",
+              "confidence": "high"
+            },
+            "invoice_date": {
+              "value": "22/11/2026",
+              "evidence": "22/11/2026",
+              "confidence": "high"
+            },
+            "total_amount": {
+              "value": "47.00",
+              "evidence": "47.00",
+              "confidence": "high"
+            },
+            "vat_amount": {
+              "value": "0.00",
+              "evidence": "0.00",
+              "confidence": "high"
+            },
+            "total_with_vat": {
+              "value": "47.00",
+              "evidence": "47.00",
+              "confidence": "high"
+            },
+            "currency": {
+              "value": "SAR",
+              "evidence": "SAR",
+              "confidence": "high"
+            }
+          },
+          "raw_response_chars": 602,
+          "vram_mib": 2330,
+          "gpu_util_pct": 45,
+          "score": {
+            "total_fields": 8,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": "{'value': 'SAIFMI2601063', 'evidence': 'SAIFMI2601063', 'confidence': 'high'}",
+                "match": false
+              },
+              "invoice_date": {
+                "expected": "22/11/2026",
+                "got": "{'value': '22/11/2026', 'evidence': '22/11/2026', 'confidence': 'high'}",
+                "match": false
+              },
+              "vendor_name": {
+                "expected": null,
+                "got": null,
+                "match": "skip"
+              },
+              "total_amount": {
+                "expected": "47.00",
+                "got": "{'value': '47.00', 'evidence': '47.00', 'confidence': 'high'}",
+                "match": false
+              },
+              "vat_amount": {
+                "expected": "7.05",
+                "got": "{'value': '0.00', 'evidence': '0.00', 'confidence': 'high'}",
+                "match": false
+              },
+              "total_with_vat": {
+                "expected": "54.05",
+                "got": "{'value': '47.00', 'evidence': '47.00', 'confidence': 'high'}",
+                "match": false
+              },
+              "currency": {
+                "expected": "SAR",
+                "got": "{'value': 'SAR', 'evidence': 'SAR', 'confidence': 'high'}",
+                "match": false
+              },
+              "vat_rate": {
+                "expected": "15%",
+                "got": null,
+                "match": false
+              },
+              "cr_number": {
+                "expected": "2050006678",
+                "got": null,
+                "match": false
+              }
+            }
+          },
+          "inter_trial_consistency": "—"
+        },
+        {
+          "trial": 2,
+          "time_s": 14.0,
+          "done_reason": "stop",
+          "prompt_tokens_est": 397,
+          "parsed": {
+            "invoice_number": {
+              "value": "SAIFMI2601063",
+              "evidence": "SAIFMI2601063",
+              "confidence": "high"
+            },
+            "invoice_date": {
+              "value": "22/11/2026",
+              "evidence": "22/11/2026",
+              "confidence": "high"
+            },
+            "total_amount": {
+              "value": "47.00",
+              "evidence": "47.00",
+              "confidence": "high"
+            },
+            "vat_amount": {
+              "value": "0.00",
+              "evidence": "0.00",
+              "confidence": "high"
+            },
+            "total_with_vat": {
+              "value": "47.00",
+              "evidence": "47.00",
+              "confidence": "high"
+            },
+            "currency": {
+              "value": "SAR",
+              "evidence": "SAR",
+              "confidence": "high"
+            }
+          },
+          "raw_response_chars": 602,
+          "vram_mib": 2330,
+          "gpu_util_pct": 44,
+          "score": {
+            "total_fields": 8,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": "{'value': 'SAIFMI2601063', 'evidence': 'SAIFMI2601063', 'confidence': 'high'}",
+                "match": false
+              },
+              "invoice_date": {
+                "expected": "22/11/2026",
+                "got": "{'value': '22/11/2026', 'evidence': '22/11/2026', 'confidence': 'high'}",
+                "match": false
+              },
+              "vendor_name": {
+                "expected": null,
+                "got": null,
+                "match": "skip"
+              },
+              "total_amount": {
+                "expected": "47.00",
+                "got": "{'value': '47.00', 'evidence': '47.00', 'confidence': 'high'}",
+                "match": false
+              },
+              "vat_amount": {
+                "expected": "7.05",
+                "got": "{'value': '0.00', 'evidence': '0.00', 'confidence': 'high'}",
+                "match": false
+              },
+              "total_with_vat": {
+                "expected": "54.05",
+                "got": "{'value': '47.00', 'evidence': '47.00', 'confidence': 'high'}",
+                "match": false
+              },
+              "currency": {
+                "expected": "SAR",
+                "got": "{'value': 'SAR', 'evidence': 'SAR', 'confidence': 'high'}",
+                "match": false
+              },
+              "vat_rate": {
+                "expected": "15%",
+                "got": null,
+                "match": false
+              },
+              "cr_number": {
+                "expected": "2050006678",
+                "got": null,
+                "match": false
+              }
+            }
+          },
+          "inter_trial_consistency": "6/6"
+        }
+      ],
+      "v4_arabic_aware": [
+        {
+          "trial": 1,
+          "time_s": 8.0,
+          "done_reason": "stop",
+          "prompt_tokens_est": 341,
+          "parsed": {
+            "invoice_number": "9808336g1",
+            "invoice_date": "22/11/2026",
+            "total_amount": "47.00",
+            "vat_amount": "0.00",
+            "total_with_vat": "47.00",
+            "currency": "SAR"
+          },
+          "raw_response_chars": 168,
+          "vram_mib": 2330,
+          "gpu_util_pct": 31,
+          "score": {
+            "total_fields": 8,
+            "correct": 3,
+            "accuracy": 37.5,
+            "per_field": {
+              "invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": "9808336g1",
+                "match": false
+              },
+              "invoice_date": {
+                "expected": "22/11/2026",
+                "got": "22/11/2026",
+                "match": true
+              },
+              "vendor_name": {
+                "expected": null,
+                "got": null,
+                "match": "skip"
+              },
+              "total_amount": {
+                "expected": "47.00",
+                "got": "47.00",
+                "match": true
+              },
+              "vat_amount": {
+                "expected": "7.05",
+                "got": "0.00",
+                "match": false
+              },
+              "total_with_vat": {
+                "expected": "54.05",
+                "got": "47.00",
+                "match": false
+              },
+              "currency": {
+                "expected": "SAR",
+                "got": "SAR",
+                "match": true
+              },
+              "vat_rate": {
+                "expected": "15%",
+                "got": null,
+                "match": false
+              },
+              "cr_number": {
+                "expected": "2050006678",
+                "got": null,
+                "match": false
+              }
+            }
+          },
+          "inter_trial_consistency": "—"
+        },
+        {
+          "trial": 2,
+          "time_s": 6.0,
+          "done_reason": "stop",
+          "prompt_tokens_est": 341,
+          "parsed": {
+            "invoice_number": "9808336g1",
+            "invoice_date": "22/11/2026",
+            "total_amount": "47.00",
+            "vat_amount": "0.00",
+            "total_with_vat": "47.00",
+            "currency": "SAR"
+          },
+          "raw_response_chars": 168,
+          "vram_mib": 2330,
+          "gpu_util_pct": 45,
+          "score": {
+            "total_fields": 8,
+            "correct": 3,
+            "accuracy": 37.5,
+            "per_field": {
+              "invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": "9808336g1",
+                "match": false
+              },
+              "invoice_date": {
+                "expected": "22/11/2026",
+                "got": "22/11/2026",
+                "match": true
+              },
+              "vendor_name": {
+                "expected": null,
+                "got": null,
+                "match": "skip"
+              },
+              "total_amount": {
+                "expected": "47.00",
+                "got": "47.00",
+                "match": true
+              },
+              "vat_amount": {
+                "expected": "7.05",
+                "got": "0.00",
+                "match": false
+              },
+              "total_with_vat": {
+                "expected": "54.05",
+                "got": "47.00",
+                "match": false
+              },
+              "currency": {
+                "expected": "SAR",
+                "got": "SAR",
+                "match": true
+              },
+              "vat_rate": {
+                "expected": "15%",
+                "got": null,
+                "match": false
+              },
+              "cr_number": {
+                "expected": "2050006678",
+                "got": null,
+                "match": false
+              }
+            }
+          },
+          "inter_trial_consistency": "6/6"
+        }
+      ]
+    },
+    "inv_01": {
+      "v1_basic": [
+        {
+          "trial": 1,
+          "time_s": 8.7,
+          "done_reason": "stop",
+          "prompt_tokens_est": 237,
+          "parsed": {
+            "invoice_number": "OCT26000082",
+            "invoice_date": "09DEC 2026",
+            "vendor_name": "ALSAIF RECEMNA",
+            "total_amount": "4,200.00",
+            "vat_amount": "630.00",
+            "currency": "USD"
+          },
+          "raw_response_chars": 181,
+          "vram_mib": 2330,
+          "gpu_util_pct": 44,
+          "score": {
+            "total_fields": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "first_invoice_number": {
+                "expected": "OCT26000082",
+                "got": null,
+                "match": false
+              },
+              "last_invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": null,
+                "match": false
+              },
+              "sample_total_amount": {
+                "expected": "4,200.00",
+                "got": null,
+                "match": false
+              },
+              "sample_vat_amount": {
+                "expected": "630.00",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": null,
+                "got": "USD",
+                "match": "skip"
+              }
+            }
+          },
+          "inter_trial_consistency": "—"
+        },
+        {
+          "trial": 2,
+          "time_s": 6.2,
+          "done_reason": "stop",
+          "prompt_tokens_est": 237,
+          "parsed": {
+            "invoice_number": "OCT26000082",
+            "invoice_date": "09DEC 2026",
+            "vendor_name": "ALSAIF RECEMNA",
+            "total_amount": "4,200.00",
+            "vat_amount": "630.00",
+            "currency": "USD"
+          },
+          "raw_response_chars": 181,
+          "vram_mib": 2330,
+          "gpu_util_pct": 39,
+          "score": {
+            "total_fields": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "first_invoice_number": {
+                "expected": "OCT26000082",
+                "got": null,
+                "match": false
+              },
+              "last_invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": null,
+                "match": false
+              },
+              "sample_total_amount": {
+                "expected": "4,200.00",
+                "got": null,
+                "match": false
+              },
+              "sample_vat_amount": {
+                "expected": "630.00",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": null,
+                "got": "USD",
+                "match": "skip"
+              }
+            }
+          },
+          "inter_trial_consistency": "6/6"
+        }
+      ],
+      "v2_structured": [
+        {
+          "trial": 1,
+          "time_s": 10.1,
+          "done_reason": "stop",
+          "prompt_tokens_est": 470,
+          "parsed": {
+            "invoice_number": null,
+            "invoice_date": "09DEC 2026",
+            "vendor_name": "ALSAIF",
+            "total_amount": null,
+            "vat_amount": null,
+            "total_with_vat": null,
+            "currency": null
+          },
+          "raw_response_chars": 195,
+          "vram_mib": 2330,
+          "gpu_util_pct": 27,
+          "score": {
+            "total_fields": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "first_invoice_number": {
+                "expected": "OCT26000082",
+                "got": null,
+                "match": false
+              },
+              "last_invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": null,
+                "match": false
+              },
+              "sample_total_amount": {
+                "expected": "4,200.00",
+                "got": null,
+                "match": false
+              },
+              "sample_vat_amount": {
+                "expected": "630.00",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": null,
+                "got": null,
+                "match": "skip"
+              }
+            }
+          },
+          "inter_trial_consistency": "—"
+        },
+        {
+          "trial": 2,
+          "time_s": 5.9,
+          "done_reason": "stop",
+          "prompt_tokens_est": 470,
+          "parsed": {
+            "invoice_number": null,
+            "invoice_date": "09DEC 2026",
+            "vendor_name": "ALSAIF",
+            "total_amount": null,
+            "vat_amount": null,
+            "total_with_vat": null,
+            "currency": null
+          },
+          "raw_response_chars": 195,
+          "vram_mib": 2330,
+          "gpu_util_pct": 22,
+          "score": {
+            "total_fields": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "first_invoice_number": {
+                "expected": "OCT26000082",
+                "got": null,
+                "match": false
+              },
+              "last_invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": null,
+                "match": false
+              },
+              "sample_total_amount": {
+                "expected": "4,200.00",
+                "got": null,
+                "match": false
+              },
+              "sample_vat_amount": {
+                "expected": "630.00",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": null,
+                "got": null,
+                "match": "skip"
+              }
+            }
+          },
+          "inter_trial_consistency": "7/7"
+        }
+      ],
+      "v3_with_evidence": [
+        {
+          "trial": 1,
+          "time_s": 17.5,
+          "done_reason": "stop",
+          "prompt_tokens_est": 517,
+          "parsed": {
+            "invoice_number": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "invoice_date": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "total_amount": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "vat_amount": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "total_with_vat": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "currency": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            }
+          },
+          "raw_response_chars": 528,
+          "vram_mib": 2330,
+          "gpu_util_pct": 26,
+          "score": {
+            "total_fields": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "first_invoice_number": {
+                "expected": "OCT26000082",
+                "got": null,
+                "match": false
+              },
+              "last_invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": null,
+                "match": false
+              },
+              "sample_total_amount": {
+                "expected": "4,200.00",
+                "got": null,
+                "match": false
+              },
+              "sample_vat_amount": {
+                "expected": "630.00",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": null,
+                "got": {
+                  "value": null,
+                  "evidence": "",
+                  "confidence": "low"
+                },
+                "match": "skip"
+              }
+            }
+          },
+          "inter_trial_consistency": "—"
+        },
+        {
+          "trial": 2,
+          "time_s": 11.4,
+          "done_reason": "stop",
+          "prompt_tokens_est": 517,
+          "parsed": {
+            "invoice_number": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "invoice_date": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "total_amount": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "vat_amount": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "total_with_vat": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            },
+            "currency": {
+              "value": null,
+              "evidence": "",
+              "confidence": "low"
+            }
+          },
+          "raw_response_chars": 528,
+          "vram_mib": 2330,
+          "gpu_util_pct": 35,
+          "score": {
+            "total_fields": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "first_invoice_number": {
+                "expected": "OCT26000082",
+                "got": null,
+                "match": false
+              },
+              "last_invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": null,
+                "match": false
+              },
+              "sample_total_amount": {
+                "expected": "4,200.00",
+                "got": null,
+                "match": false
+              },
+              "sample_vat_amount": {
+                "expected": "630.00",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": null,
+                "got": {
+                  "value": null,
+                  "evidence": "",
+                  "confidence": "low"
+                },
+                "match": "skip"
+              }
+            }
+          },
+          "inter_trial_consistency": "6/6"
+        }
+      ],
+      "v4_arabic_aware": [
+        {
+          "trial": 1,
+          "time_s": 12.0,
+          "done_reason": "stop",
+          "prompt_tokens_est": 462,
+          "parsed": {
+            "invoice_number": "OCT26000082",
+            "invoice_date": "09DEC 2026",
+            "total_amount": "4,200.00",
+            "vat_amount": "630.00",
+            "total_with_vat": "4,830.00",
+            "currency": "SAR"
+          },
+          "raw_response_chars": 178,
+          "vram_mib": 2330,
+          "gpu_util_pct": 47,
+          "score": {
+            "total_fields": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "first_invoice_number": {
+                "expected": "OCT26000082",
+                "got": null,
+                "match": false
+              },
+              "last_invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": null,
+                "match": false
+              },
+              "sample_total_amount": {
+                "expected": "4,200.00",
+                "got": null,
+                "match": false
+              },
+              "sample_vat_amount": {
+                "expected": "630.00",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": null,
+                "got": "SAR",
+                "match": "skip"
+              }
+            }
+          },
+          "inter_trial_consistency": "—"
+        },
+        {
+          "trial": 2,
+          "time_s": 7.3,
+          "done_reason": "stop",
+          "prompt_tokens_est": 462,
+          "parsed": {
+            "invoice_number": "OCT26000082",
+            "invoice_date": "09DEC 2026",
+            "total_amount": "4,200.00",
+            "vat_amount": "630.00",
+            "total_with_vat": "4,830.00",
+            "currency": "SAR"
+          },
+          "raw_response_chars": 178,
+          "vram_mib": 2330,
+          "gpu_util_pct": 48,
+          "score": {
+            "total_fields": 4,
+            "correct": 0,
+            "accuracy": 0.0,
+            "per_field": {
+              "first_invoice_number": {
+                "expected": "OCT26000082",
+                "got": null,
+                "match": false
+              },
+              "last_invoice_number": {
+                "expected": "SAIFM12601063",
+                "got": null,
+                "match": false
+              },
+              "sample_total_amount": {
+                "expected": "4,200.00",
+                "got": null,
+                "match": false
+              },
+              "sample_vat_amount": {
+                "expected": "630.00",
+                "got": null,
+                "match": false
+              },
+              "currency": {
+                "expected": null,
+                "got": "SAR",
+                "match": "skip"
+              }
+            }
+          },
+          "inter_trial_consistency": "6/6"
+        }
+      ]
+    }
+  },
+  "ground_truth": {
+    "inv_07": {
+      "invoice_number": "SAIFM12601063",
+      "invoice_date": "22/11/2026",
+      "vendor_name": null,
+      "total_amount": "47.00",
+      "vat_amount": "7.05",
+      "total_with_vat": "54.05",
+      "currency": "SAR",
+      "vat_rate": "15%",
+      "cr_number": "2050006678"
+    },
+    "inv_01": {
+      "first_invoice_number": "OCT26000082",
+      "last_invoice_number": "SAIFM12601063",
+      "sample_total_amount": "4,200.00",
+      "sample_vat_amount": "630.00",
+      "currency": null
+    }
+  }
+}

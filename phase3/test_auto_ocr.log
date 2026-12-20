@@ -1,0 +1,6 @@
+Engine: paddleocr_en  available: True
+Warm-up: 0 words
+Time: 4.33s  status=ok
+Page 1: type=scanned  blocks=0  chars=0
+Sample text: 
+First 3 blocks:

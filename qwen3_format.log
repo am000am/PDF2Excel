@@ -1,0 +1,11 @@
+Testing with format=json...
+Time: 11.9s  done: stop  len: 174
+Response: {
+  "invoice_number": "2050006678",
+  "invoice_date": "22/11/2026",
+  "vendor_name": "SAIFMI2601063",
+  "total_amount": "47.00",
+  "vat_amount": "0.00",
+  "currency": "SAR"
+}
+JSON OK: {'invoice_number': '2050006678', 'invoice_date': '22/11/2026', 'vendor_name': 'SAIFMI2601063', 'total_amount': '47.00', 'vat_amount': '0.00', 'currency': 'SAR'}

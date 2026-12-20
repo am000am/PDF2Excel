@@ -1,0 +1,83 @@
+Phase 2 — Generating visual review package
+=======================================================
+
+  inv_02_arabic_scanned_A.pdf (4 pages) — reviewing page 1
+    Rendering page 1...
+    Image: 1659×2353 px
+    OCR: Tesseract... 793 chars
+    OCR: PaddleOCR en... 592 chars
+    OCR: PaddleOCR ar... 776 chars
+    Saved: inv_02_arabic_scanned_A_p01_original.png
+    Saved composite: inv_02_arabic_scanned_A_p01_REVIEW.png
+
+  inv_03_arabic_scanned_B.pdf (4 pages) — reviewing page 1
+    Rendering page 1...
+    Image: 1662×2359 px
+    OCR: Tesseract... 698 chars
+    OCR: PaddleOCR en... 655 chars
+    OCR: PaddleOCR ar... 707 chars
+    Saved: inv_03_arabic_scanned_B_p01_original.png
+    Saved composite: inv_03_arabic_scanned_B_p01_REVIEW.png
+
+  inv_04_arabic_scanned_C.pdf (6 pages) — reviewing page 1
+    Rendering page 1...
+    Image: 1659×2359 px
+    OCR: Tesseract... 849 chars
+    OCR: PaddleOCR en... 660 chars
+    OCR: PaddleOCR ar... 666 chars
+    Saved: inv_04_arabic_scanned_C_p01_original.png
+    Saved composite: inv_04_arabic_scanned_C_p01_REVIEW.png
+
+  inv_05_arabic_scanned_D.pdf (6 pages) — reviewing page 1
+    Rendering page 1...
+    Image: 1656×2356 px
+    OCR: Tesseract... 678 chars
+    OCR: PaddleOCR en... 1046 chars
+    OCR: PaddleOCR ar... 804 chars
+    Saved: inv_05_arabic_scanned_D_p01_original.png
+    Saved composite: inv_05_arabic_scanned_D_p01_REVIEW.png
+
+  inv_06_arabic_scanned_E.pdf (6 pages) — reviewing page 1
+    Rendering page 1...
+    Image: 1659×2353 px
+    OCR: Tesseract... 781 chars
+    OCR: PaddleOCR en... 656 chars
+    OCR: PaddleOCR ar... 842 chars
+    Saved: inv_06_arabic_scanned_E_p01_original.png
+    Saved composite: inv_06_arabic_scanned_E_p01_REVIEW.png
+
+Visual review package complete.
+Directory: c:\Users\LENOVO\Desktop\PDF2Excel\phase2\visual_review
+Files generated:
+  inv_02_arabic_scanned_A_p01_REVIEW.png (545KB)
+  inv_02_arabic_scanned_A_p01_original.png (634KB)
+  inv_02_arabic_scanned_A_p01_paddleocr_ar_review.txt (1KB)
+  inv_02_arabic_scanned_A_p01_paddleocr_en_review.txt (1KB)
+  inv_02_arabic_scanned_A_p01_tesseract_review.txt (1KB)
+  inv_03_arabic_scanned_B_p01_REVIEW.png (551KB)
+  inv_03_arabic_scanned_B_p01_original.png (670KB)
+  inv_03_arabic_scanned_B_p01_paddleocr_ar_review.txt (1KB)
+  inv_03_arabic_scanned_B_p01_paddleocr_en_review.txt (1KB)
+  inv_03_arabic_scanned_B_p01_tesseract_review.txt (1KB)
+  inv_04_arabic_scanned_C_p01_REVIEW.png (546KB)
+  inv_04_arabic_scanned_C_p01_original.png (641KB)
+  inv_04_arabic_scanned_C_p01_paddleocr_ar_review.txt (1KB)
+  inv_04_arabic_scanned_C_p01_paddleocr_en_review.txt (1KB)
+  inv_04_arabic_scanned_C_p01_tesseract_review.txt (1KB)
+  inv_05_arabic_scanned_D_p01_REVIEW.png (572KB)
+  inv_05_arabic_scanned_D_p01_original.png (620KB)
+  inv_05_arabic_scanned_D_p01_paddleocr_ar_review.txt (1KB)
+  inv_05_arabic_scanned_D_p01_paddleocr_en_review.txt (1KB)
+  inv_05_arabic_scanned_D_p01_tesseract_review.txt (1KB)
+  inv_06_arabic_scanned_E_p01_REVIEW.png (538KB)
+  inv_06_arabic_scanned_E_p01_original.png (623KB)
+  inv_06_arabic_scanned_E_p01_paddleocr_ar_review.txt (1KB)
+  inv_06_arabic_scanned_E_p01_paddleocr_en_review.txt (1KB)
+  inv_06_arabic_scanned_E_p01_tesseract_review.txt (1KB)
+  review_package_summary.json (1KB)
+
+To annotate:
+  1. Open each *_REVIEW.png image.
+  2. Compare page image against OCR panels.
+  3. Edit the matching *_tesseract_review.txt with correct text.
+  4. Save as phase2/ground_truth/<stem>_p01_gt.txt

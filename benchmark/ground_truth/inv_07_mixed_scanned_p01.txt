@@ -1,0 +1,13 @@
+Invoice Number SAIFM12601063
+Invoice Date 22/11/2026
+VAT Number 300406619600003
+CR Number 2050006678
+Customer Name CUS-0625
+Address 300411269900003
+Total Amount 47.00
+VAT Amount 7.05
+Total with VAT 54.05
+Currency SAR
+VAT Percentage 15%
+Printed On 11/28/2026
+Payment per 2026-11

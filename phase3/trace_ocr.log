@@ -1,0 +1,5 @@
+Available: ['tesseract_eng_ara', 'paddleocr_en', 'paddleocr_ar']
+Best engine for mixed: <pdf_processor.ocr_engines.paddleocr_engine.PaddleOcrEngine object at 0x0000019B479FEE90>
+Image: (1662, 2359)
+OCR words: 66  error: None
+First word: OcrWord(text='the provisions of Regulation No.505/2013', x0=297.0, y0=307.0, x1=337.0, y1=730.0, confidence=0.9703667759895325)

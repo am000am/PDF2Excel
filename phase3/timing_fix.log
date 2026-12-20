@@ -1,0 +1,6 @@
+Testing inv_02 timing after rotation fix...
+Time: 4.66s  pages=4  status=ok
+  p1: scanned  1.197s  img=True
+  p2: scanned  0.785s  img=True
+  p3: scanned  1.415s  img=True
+  p4: scanned  1.261s  img=True

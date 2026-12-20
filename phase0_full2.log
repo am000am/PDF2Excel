@@ -1,0 +1,73 @@
+Phase 0 — Full hardware measurement
+=======================================================
+Python 3.11.9  |  Windows-10-10.0.26300-SP0
+  [global_baseline] VRAM 0/4096 MiB  RAM avail 4216/16167 MB
+RAM: 16167 MB total, 4216 MB available
+
+=======================================================
+Ollama: qwen3:4b
+=======================================================
+  [before_load] VRAM 0/4096 MiB  RAM avail 4214/16167 MB
+
+  Test: 512-token (num_ctx=512)
+  Prompt length: 2066 chars (~516 tokens)
+  [during_512] VRAM 2327/4096 MiB  RAM avail 2066/16167 MB
+  Time: 14.15s  VRAM delta: 2327 MiB  RAM delta: 2149.0 MB
+  Response: ''
+
+  Test: 2048-token (num_ctx=2048)
+  Prompt length: 8210 chars (~2052 tokens)
+  [during_2048] VRAM 2330/4096 MiB  RAM avail 1921/16167 MB
+  Time: 18.82s  VRAM delta: 2330 MiB  RAM delta: 2293.0 MB
+  Response: ''
+
+  Test: 4096-token (num_ctx=4096)
+  Prompt length: 16402 chars (~4100 tokens)
+  [during_4096] VRAM 2345/4096 MiB  RAM avail 1919/16167 MB
+  Time: 23.81s  VRAM delta: 2345 MiB  RAM delta: 2299.0 MB
+  Response: ''
+
+  Unloading qwen3:4b...
+  [after_unload] VRAM 0/4096 MiB  RAM avail 4719/16167 MB
+
+=======================================================
+PaddleOCR tests
+=======================================================
+  Paddle device: cpu  CUDA compiled: False
+
+  [english] 'Invoice No: INV-2024-00147  Date: 15-01-2024  Total: 1725.00'
+  Time: 1.33s  VRAM delta: 0 MiB  RAM delta: 186.0 MB
+  GPU confirmed: False
+  Extracted: [{'text': 'Invoice No: INV-2024-00147 Date: 15-01-2024 Total: 1725.00 SAR', 'confidence': 0.9739}]
+
+  [arabic] 'رقم الفاتورة: INV-2024-00147  التاريخ: 15-01-2024  الإجمالي:'
+download https://paddleocr.bj.bcebos.com/PP-OCRv3/multilingual/Multilingual_PP-OCRv3_det_infer.tar to C:\Users\LENOVO/.paddleocr/whl\det\ml\Multilingual_PP-OCRv3_det_infer\Multilingual_PP-OCRv3_det_infer.tar
+download https://paddleocr.bj.bcebos.com/PP-OCRv4/multilingual/arabic_PP-OCRv4_rec_infer.tar to C:\Users\LENOVO/.paddleocr/whl\rec\arabic\arabic_PP-OCRv4_rec_infer\arabic_PP-OCRv4_rec_infer.tar
+  Time: 43.99s  VRAM delta: 0 MiB  RAM delta: 230.0 MB
+  GPU confirmed: False
+  Extracted: [{'text': '٥٥٥٥٥٥٥٥٥٥٥', 'confidence': 0.8766}, {'text': '٧N', 'confidence': 0.7053}, {'text': '2024-0014', 'confidence': 0.8151}, {'text': '٥٥٥٥٥٥٥', 'confidence': 0.9464}, {'text': '15-01', 'confidence': 0.9572}, {'text': '22', 'confidence': 0.5866}, {'text': '٥٥٥٥٥٥٥٥', 'confidence': 0.8885}, {'text': '٥7250', 'confidence': 0.6461}]
+
+  [mixed] 'Invoice رقم الفاتورة No: INV-2024-00147  Total الإجمالي: 172'
+  Time: 0.77s  VRAM delta: 0 MiB  RAM delta: 78.0 MB
+  GPU confirmed: False
+  Extracted: [{'text': 'Inwoice', 'confidence': 0.8528}, {'text': ' ٥٥٥٥٥٥٥٥٥٥', 'confidence': 0.736}, {'text': 'N', 'confidence': 0.9604}, {'text': '024-00147', 'confidence': 0.8441}, {'text': '٥٥٥٥٥٥٥٥a', 'confidence': 0.8129}, {'text': '1725.00', 'confidence': 0.8922}, {'text': 'S', 'confidence': 0.9149}]
+
+  All PaddleOCR tests passed: True
+
+=======================================================
+Writing ai_config.json
+=======================================================
+
+=======================================================
+PHASE 0 SUMMARY
+=======================================================
+  GPU VRAM total:          4096 MiB
+  Ollama model:            qwen3:4b
+  Max context tokens:      4096
+  Ollama on GPU:           True
+  OCR primary:             paddleocr
+  PaddleOCR functional:    True
+  PaddleOCR on GPU:        False
+  GPU serialization:       False
+  Config written to:       c:\Users\LENOVO\Desktop\PDF2Excel\ai_config.json
+=======================================================

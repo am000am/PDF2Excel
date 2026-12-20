@@ -1,0 +1,55 @@
+# Invoice: inv_04_arabic_scanned_C.pdf  Page: 1
+# Engine: paddleocr_en
+# TO ANNOTATE: compare against the page image and correct below
+
+[0.58] m
+[0.89] #
+[0.55] Prerpeedy
+[0.56] beer
+[0.61] 300000000003
+[0.64] 3
+[0.58] shhhnaet
+[0.61] Tpee
+[0.71] Trps
+[0.75] Pree
+[0.63] Rate
+[0.66] 1000
+[0.55] yane
+[0.60] Trnns.
+[0.60] rgg
+[0.54] Peer
+[0.74] connt
+[0.96] 0000
+[0.94] 000
+[0.67] morg
+[0.57] omorg
+[0.84] Reeeeeeey
+[0.94] 1/1
+[0.86] 0000
+[0.98] 000
+[0.62] Peay
+[0.61] yane
+[0.63] 0CC00000000
+[0.61] 1126
+[0.73] 123322
+[0.66] eehees
+[0.96] 0000
+[0.79] 00'0
+[0.57] APd
+[0.60] Penuet
+[0.64] Aannut
+[0.95] 0000
+[0.97] 000
+[0.53] Tooel
+[0.63] 42000
+[0.55] 42000
+[0.54] %xx
+[0.68] %5%
+[0.51] saggaenne
+[0.66] 633000
+[0.59] 33000
+[0.64] 300000000000003
+[0.68] 4333000
+[0.65] 433300
+[0.67] Be
+[0.52] 1226

@@ -1,0 +1,14 @@
+Input text (1424 chars):
+ALSAIF RECEMNA 09DEC 2026 Gl ll ias Number Total amount Tax Amount Total Amount With Tax OCT26000082 4,200.00 630.00 4,830.00 OCT26000083 4,200.00 630.00 4,830.00 OCT26000084 4,200.00 630.00 4,830.00 OCT26000085 4,200.00 630.00 4,830.00 OCT26000086 4,200.00 630.00 4,830.00 OCT26000087 4,200.00 630.0
+
+Input2 (943 chars):
+the provisions of Regulation No.505/2013 This invoice originates from a bookkeeping system which is consistent with Payment per 2026-11 9808336g1 Description/jWl Address/olgisll VAT Number/ll Invoice Date/l  Invoice Number/ Amount in words: CR Number/sl Printed On Prepared by olc! Amount/& Sales Sub
+
+
+--- Qwen3 extraction: inv_01 summary sheet ---
+  num_predict=800: 55.5s  done=length  json=NO (2004 chars)
+  num_predict=1500: 88.7s  done=length  json=NO (4143 chars)
+
+--- Qwen3 extraction: inv_07 mixed SAIFM invoice ---
+  num_predict=800: 42.4s  done=length  json=NO (2428 chars)
+  num_predict=1500: 78.0s  done=length  json=NO (4469 chars)

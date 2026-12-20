@@ -1,0 +1,547 @@
+{
+  "passed": 108,
+  "failed": 0,
+  "total": 108,
+  "tests": [
+    {
+      "test": "Same file → same doc_id",
+      "status": "PASS",
+      "detail": "id=d79da7f7"
+    },
+    {
+      "test": "doc_id is 8 characters",
+      "status": "PASS",
+      "detail": "len=8"
+    },
+    {
+      "test": "Different files → different doc_ids",
+      "status": "PASS",
+      "detail": "d79da7f7 vs d825c0ef"
+    },
+    {
+      "test": "Block ID format",
+      "status": "PASS",
+      "detail": "got: abcd1234-p003-b0047"
+    },
+    {
+      "test": "BBox normalises x0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BBox normalises y0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "BBox round-trips to pixels",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Missing file → DocStatus.ERROR",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Missing file → error message present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Missing file → 0 pages",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Corrupt PDF → DocStatus.ERROR",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Corrupt PDF → error message present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Password PDF → DocStatus.ERROR",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Empty file → DocStatus.ERROR",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_01: processes without crash",
+      "status": "PASS",
+      "detail": "status=ok"
+    },
+    {
+      "test": "inv_01: correct page count",
+      "status": "PASS",
+      "detail": "got=1"
+    },
+    {
+      "test": "inv_01: all pages present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_01: pages in order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_01: all pages have doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_01: page type detected",
+      "status": "PASS",
+      "detail": "types={'scanned'}"
+    },
+    {
+      "test": "inv_01: images saved for scanned pages",
+      "status": "PASS",
+      "detail": "1/1 scanned pages have images"
+    },
+    {
+      "test": "inv_01: page dimensions recorded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_01: doc_id stable across runs",
+      "status": "PASS",
+      "detail": "id=d79da7f7"
+    },
+    {
+      "test": "inv_02: processes without crash",
+      "status": "PASS",
+      "detail": "status=ok"
+    },
+    {
+      "test": "inv_02: correct page count",
+      "status": "PASS",
+      "detail": "got=4"
+    },
+    {
+      "test": "inv_02: all pages present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_02: pages in order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_02: all pages have doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_02: page type detected",
+      "status": "PASS",
+      "detail": "types={'scanned'}"
+    },
+    {
+      "test": "inv_02: images saved for scanned pages",
+      "status": "PASS",
+      "detail": "4/4 scanned pages have images"
+    },
+    {
+      "test": "inv_02: page dimensions recorded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_02: doc_id stable across runs",
+      "status": "PASS",
+      "detail": "id=d825c0ef"
+    },
+    {
+      "test": "inv_03: processes without crash",
+      "status": "PASS",
+      "detail": "status=ok"
+    },
+    {
+      "test": "inv_03: correct page count",
+      "status": "PASS",
+      "detail": "got=4"
+    },
+    {
+      "test": "inv_03: all pages present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_03: pages in order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_03: all pages have doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_03: page type detected",
+      "status": "PASS",
+      "detail": "types={'scanned'}"
+    },
+    {
+      "test": "inv_03: images saved for scanned pages",
+      "status": "PASS",
+      "detail": "4/4 scanned pages have images"
+    },
+    {
+      "test": "inv_03: page dimensions recorded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_03: doc_id stable across runs",
+      "status": "PASS",
+      "detail": "id=0f581ec1"
+    },
+    {
+      "test": "inv_04: processes without crash",
+      "status": "PASS",
+      "detail": "status=ok"
+    },
+    {
+      "test": "inv_04: correct page count",
+      "status": "PASS",
+      "detail": "got=6"
+    },
+    {
+      "test": "inv_04: all pages present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_04: pages in order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_04: all pages have doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_04: page type detected",
+      "status": "PASS",
+      "detail": "types={'scanned'}"
+    },
+    {
+      "test": "inv_04: images saved for scanned pages",
+      "status": "PASS",
+      "detail": "6/6 scanned pages have images"
+    },
+    {
+      "test": "inv_04: page dimensions recorded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_04: doc_id stable across runs",
+      "status": "PASS",
+      "detail": "id=6667d471"
+    },
+    {
+      "test": "inv_05: processes without crash",
+      "status": "PASS",
+      "detail": "status=ok"
+    },
+    {
+      "test": "inv_05: correct page count",
+      "status": "PASS",
+      "detail": "got=6"
+    },
+    {
+      "test": "inv_05: all pages present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_05: pages in order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_05: all pages have doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_05: page type detected",
+      "status": "PASS",
+      "detail": "types={'scanned'}"
+    },
+    {
+      "test": "inv_05: images saved for scanned pages",
+      "status": "PASS",
+      "detail": "6/6 scanned pages have images"
+    },
+    {
+      "test": "inv_05: page dimensions recorded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_05: doc_id stable across runs",
+      "status": "PASS",
+      "detail": "id=5161c2fd"
+    },
+    {
+      "test": "inv_06: processes without crash",
+      "status": "PASS",
+      "detail": "status=ok"
+    },
+    {
+      "test": "inv_06: correct page count",
+      "status": "PASS",
+      "detail": "got=6"
+    },
+    {
+      "test": "inv_06: all pages present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_06: pages in order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_06: all pages have doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_06: page type detected",
+      "status": "PASS",
+      "detail": "types={'scanned'}"
+    },
+    {
+      "test": "inv_06: images saved for scanned pages",
+      "status": "PASS",
+      "detail": "6/6 scanned pages have images"
+    },
+    {
+      "test": "inv_06: page dimensions recorded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_06: doc_id stable across runs",
+      "status": "PASS",
+      "detail": "id=c8a6e297"
+    },
+    {
+      "test": "inv_07: processes without crash",
+      "status": "PASS",
+      "detail": "status=ok"
+    },
+    {
+      "test": "inv_07: correct page count",
+      "status": "PASS",
+      "detail": "got=4"
+    },
+    {
+      "test": "inv_07: all pages present",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_07: pages in order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_07: all pages have doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_07: page type detected",
+      "status": "PASS",
+      "detail": "types={'scanned'}"
+    },
+    {
+      "test": "inv_07: images saved for scanned pages",
+      "status": "PASS",
+      "detail": "4/4 scanned pages have images"
+    },
+    {
+      "test": "inv_07: page dimensions recorded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_07: doc_id stable across runs",
+      "status": "PASS",
+      "detail": "id=c89e9104"
+    },
+    {
+      "test": "OcrEngineRegistry has engines",
+      "status": "PASS",
+      "detail": "available=['tesseract_eng_ara', 'paddleocr_en', 'paddleocr_ar']"
+    },
+    {
+      "test": "engine=None: no OCR text in scanned pages",
+      "status": "PASS",
+      "detail": "scanned pages=4"
+    },
+    {
+      "test": "engine=None: images still rendered",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "engine=auto: processes without crash",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "engine=auto: OCR text present on scanned page",
+      "status": "PASS",
+      "detail": "chars=1027"
+    },
+    {
+      "test": "engine=auto: text blocks have bounding boxes",
+      "status": "PASS",
+      "detail": "blocks=73"
+    },
+    {
+      "test": "engine=auto: block IDs are stable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_04: all 6 pages present",
+      "status": "PASS",
+      "detail": "got=6"
+    },
+    {
+      "test": "inv_04: page numbers 1–6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_04: all pages same doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_04: page IDs unique",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_04: all_text method works without crash",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_05: all 6 pages present",
+      "status": "PASS",
+      "detail": "got=6"
+    },
+    {
+      "test": "inv_05: page numbers 1–6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_05: all pages same doc_id",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_05: page IDs unique",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "inv_05: all_text method works without crash",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "All bounding boxes valid normalised fractions",
+      "status": "PASS",
+      "detail": "243 blocks checked"
+    },
+    {
+      "test": "Bounding boxes serialise to dict",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "to_dict() returns dict",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "to_dict() is JSON-serialisable",
+      "status": "PASS",
+      "detail": "2163 chars"
+    },
+    {
+      "test": "summary() contains required keys",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "PageResult has page_id property",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "PageResult has has_text property",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Result JSON saved to disk",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "app.py unmodified",
+      "status": "PASS",
+      "detail": "expected=9EAF164EA8EC565A81D5900294A98E46  actual=9EAF164EA8EC565A81D5900294A98E46"
+    },
+    {
+      "test": "server.py unmodified",
+      "status": "PASS",
+      "detail": "expected=75B514435CEFC2A0B8FD956634AB798F  actual=75B514435CEFC2A0B8FD956634AB798F"
+    },
+    {
+      "test": "engine.py unmodified",
+      "status": "PASS",
+      "detail": "expected=FE792DFC5A81343F39AA0E937F47EA97  actual=FE792DFC5A81343F39AA0E937F47EA97"
+    },
+    {
+      "test": "ocr.py unmodified",
+      "status": "PASS",
+      "detail": "expected=7D61B8A4FCC611A2827ABD58E2816CD1  actual=7D61B8A4FCC611A2827ABD58E2816CD1"
+    },
+    {
+      "test": "templates.py unmodified",
+      "status": "PASS",
+      "detail": "expected=8D50249C322380F6178841EF5C281DF7  actual=8D50249C322380F6178841EF5C281DF7"
+    },
+    {
+      "test": "ui.html unmodified",
+      "status": "PASS",
+      "detail": "expected=0F304027B2FA67332F7E8773997E1C3E  actual=0F304027B2FA67332F7E8773997E1C3E"
+    }
+  ]
+}

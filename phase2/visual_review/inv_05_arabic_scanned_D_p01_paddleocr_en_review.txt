@@ -1,0 +1,73 @@
+# Invoice: inv_05_arabic_scanned_D.pdf  Page: 1
+# Engine: paddleocr_en
+# TO ANNOTATE: compare against the page image and correct below
+
+[0.95] Irecived original invoice & waybills completly
+[0.89] 10/22/2026
+[0.96] Printed on28/11/2608:33:16
+[0.90] Bill Date
+[0.97] 300406619600003
+[0.99] Total+
+[0.97] 4,830.00
+[0.90] 4,830.000
+[0.98] Tax
+[1.00] Tax
+[0.53] wall
+[0.98] 630.00
+[0.96] 630.000
+[1.00] Signature
+[0.91] Tax%
+[0.99] 15%
+[0.95] 4,200.00
+[0.95] 4,200.000
+[0.99] Total
+[0.70] y
+[1.00] Amount
+[0.99] Deduct.
+[0.73] Slgaill
+[0.99] 0.000
+[0.99] OCT26000096
+[0.99] 0.00
+[1.00] 10/31/2026
+[1.00] Charges
+[0.92] Add.
+[0.52] Slloyl
+[1.00] 123321
+[0.97] 0.00
+[0.98] 0.000
+[0.96] Received by
+[1.00] Value
+[0.99] Delay
+[0.50] EE
+[0.92] 0.000
+[1.00] 0.00
+[0.99] 1/1
+[0.99] Count
+[0.99] Delay
+[0.96] 0.000
+[0.61] Jac
+[0.97] 0.004,200.00
+[0.94] 4,200.000
+[0.99] Value
+[1.00] Trans.
+[0.52] i
+[0.99] Rate
+[0.99] 1.000
+[0.96] 4,200.000
+[0.97] Checked by
+[0.99] Price
+[0.55] dealya
+[0.98] Trips
+[1.00] 300411269900003
+[0.99] CUS-0625
+[0.99] Shipment
+[0.99] 8914
+[0.99] Type
+[0.51] geu aglgiyia y
+[0.99] Dealer
+[0.97] Prepared by
+[0.98] Total
+[0.96] Delivery Area
+[0.84] gi
+[0.98] #
+[0.80] #

@@ -1,0 +1,150 @@
+Phase 1 — OCR Benchmark
+============================================================
+RAM: 2542/16167 MB available
+VRAM: 0/4096 MiB  GPU util: 0%
+Invoices directory: c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\invoices
+Invoice files found: 7
+
+Pre-initialising PaddleOCR models...
+PaddleOCR ready
+
+
+============================================================
+  inv_01_mixed_summary.pdf
+  Tags: arabic, mixed, digital
+  Notes: 1-page summary sheet, vendor AlSaif, invoice list with numbers/amounts
+============================================================
+
+  Page 1/1
+    [pdfplumber] extracting... done (0.0s, 0 chars)
+    -> GT placeholder created: c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\ground_truth\inv_01_mixed_summary_p01.txt
+    [tesseract eng+ara] ... done (0.43s, 224 chars, RAM+18MB)
+    [paddleocr en] ... done (4.42s, 1424 chars, RAM+575MB)
+    [paddleocr ar] ... done (2.36s, 1419 chars, RAM+99MB)
+    Scoring against GT (0 chars)...
+      tesseract           : CER=1.000  WER=1.000
+      paddleocr_en        : CER=1.000  WER=1.000
+      paddleocr_ar        : CER=1.000  WER=1.000
+
+============================================================
+  inv_02_arabic_scanned_A.pdf
+  Tags: arabic, scanned
+  Notes: 4-page scanned Arabic invoice, AlSaif transport
+============================================================
+
+  Page 1/4
+    [tesseract eng+ara] ... done (1.23s, 793 chars, RAM+-48MB)
+    -> GT placeholder created (Tesseract): c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\ground_truth\inv_02_arabic_scanned_A_p01.txt
+    [paddleocr en] ... done (2.73s, 270 chars, RAM+237MB)
+    [paddleocr ar] ... done (1.34s, 510 chars, RAM+1058MB)
+    Scoring against GT (793 chars)...
+      tesseract           : CER=0.000  WER=0.000
+      paddleocr_en        : CER=0.871  WER=0.996
+      paddleocr_ar        : CER=0.838  WER=0.993
+
+============================================================
+  inv_03_arabic_scanned_B.pdf
+  Tags: arabic, scanned
+  Notes: 4-page scanned Arabic invoice, AlSaif transport
+============================================================
+
+  Page 1/4
+    [tesseract eng+ara] ... done (1.69s, 698 chars, RAM+-493MB)
+    -> GT placeholder created (Tesseract): c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\ground_truth\inv_03_arabic_scanned_B_p01.txt
+    [paddleocr en] ... done (2.69s, 291 chars, RAM+26MB)
+    [paddleocr ar] ... done (1.48s, 448 chars, RAM+39MB)
+    Scoring against GT (698 chars)...
+      tesseract           : CER=0.000  WER=0.000
+      paddleocr_en        : CER=0.844  WER=0.982
+      paddleocr_ar        : CER=0.838  WER=0.982
+
+============================================================
+  inv_04_arabic_scanned_C.pdf
+  Tags: arabic, scanned, multipage
+  Notes: 6-page scanned Arabic invoice, AlSaif transport
+============================================================
+
+  Page 1/6
+    [tesseract eng+ara] ... done (1.46s, 849 chars, RAM+-73MB)
+    -> GT placeholder created (Tesseract): c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\ground_truth\inv_04_arabic_scanned_C_p01.txt
+    [paddleocr en] ... done (2.98s, 303 chars, RAM+24MB)
+    [paddleocr ar] ... done (1.42s, 442 chars, RAM+41MB)
+    Scoring against GT (849 chars)...
+      tesseract           : CER=0.000  WER=0.000
+      paddleocr_en        : CER=0.871  WER=0.996
+      paddleocr_ar        : CER=0.863  WER=0.993
+
+============================================================
+  inv_05_arabic_scanned_D.pdf
+  Tags: arabic, scanned, multipage
+  Notes: 6-page scanned Arabic invoice, AlSaif transport
+============================================================
+
+  Page 1/6
+    [tesseract eng+ara] ... done (1.17s, 678 chars, RAM+-24MB)
+    -> GT placeholder created (Tesseract): c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\ground_truth\inv_05_arabic_scanned_D_p01.txt
+    [paddleocr en] ... done (2.87s, 563 chars, RAM+-22MB)
+    [paddleocr ar] ... done (1.37s, 538 chars, RAM+-29MB)
+    Scoring against GT (678 chars)...
+      tesseract           : CER=0.000  WER=0.000
+      paddleocr_en        : CER=0.838  WER=0.991
+      paddleocr_ar        : CER=0.841  WER=0.996
+
+============================================================
+  inv_06_arabic_scanned_E.pdf
+  Tags: arabic, scanned
+  Notes: 6-page scanned Arabic invoice, AlSaif transport
+============================================================
+
+  Page 1/6
+    [tesseract eng+ara] ... done (1.34s, 781 chars, RAM+-26MB)
+    -> GT placeholder created (Tesseract): c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\ground_truth\inv_06_arabic_scanned_E_p01.txt
+    [paddleocr en] ... done (2.8s, 299 chars, RAM+-56MB)
+    [paddleocr ar] ... done (1.75s, 555 chars, RAM+-76MB)
+    Scoring against GT (781 chars)...
+      tesseract           : CER=0.000  WER=0.000
+      paddleocr_en        : CER=0.867  WER=0.993
+      paddleocr_ar        : CER=0.830  WER=0.993
+
+============================================================
+  inv_07_mixed_scanned.pdf
+  Tags: arabic, mixed, scanned
+  Notes: 4-page scanned Arabic/mixed invoice, SAIFM company
+============================================================
+
+  Page 1/4
+    [tesseract eng+ara] ... done (1.89s, 1245 chars, RAM+-38MB)
+    -> GT placeholder created (Tesseract): c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\ground_truth\inv_07_mixed_scanned_p01.txt
+    [paddleocr en] ... done (2.81s, 943 chars, RAM+94MB)
+    [paddleocr ar] ... done (0.95s, 398 chars, RAM+0MB)
+    Scoring against GT (1245 chars)...
+      tesseract           : CER=0.000  WER=0.000
+      paddleocr_en        : CER=0.833  WER=0.995
+      paddleocr_ar        : CER=0.885  WER=0.998
+
+============================================================
+Qwen3:4B inference timing test
+============================================================
+Sample text length: 88 chars
+    num_predict=  500: 46.8s  done=length  json=NO  vram=2326MiB  gpu=50%
+    num_predict= 1000: 51.1s  done=length  json=NO  vram=2326MiB  gpu=45%
+    num_predict= 1500: 79.7s  done=length  json=NO  vram=2326MiB  gpu=44%
+
+============================================================
+Concurrent workload measurement
+============================================================
+
+  [Concurrent resource test]
+    PaddleOCR alone: 0.5s  RAM+59MB  VRAM=2326MiB  GPU=0%
+
+Reports written:
+  c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\benchmark_report.json
+  c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\benchmark_report.md
+
+============================================================
+GROUND TRUTH INSTRUCTIONS
+============================================================
+GT placeholder files created in: c:\Users\LENOVO\Desktop\PDF2Excel\benchmark\ground_truth
+Edit each .txt file — remove comment lines, paste correct text.
+Then re-run this script to get CER/WER scores.
+============================================================

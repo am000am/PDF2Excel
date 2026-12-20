@@ -1,0 +1,6 @@
+Available: ['tesseract_eng_ara', 'paddleocr_en', 'paddleocr_ar']
+status=ok  page_type=scanned
+blocks=0  full_text=0
+error=None
+image_path=c:\Users\LENOVO\Desktop\PDF2Excel\phase3\test_output\final_debug\c89e9104_p001.png
+image exists=True

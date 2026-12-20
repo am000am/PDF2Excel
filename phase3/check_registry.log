@@ -1,0 +1,4 @@
+Registry ID from pdf_processor: 2898826335936
+Available via pdf_processor path: ['tesseract_eng_ara', 'paddleocr_en', 'paddleocr_ar']
+Registry ID in processor module: 2898826220928
+Same? False

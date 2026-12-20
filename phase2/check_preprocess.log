@@ -1,0 +1,2 @@
+Preprocessing library loaded OK
+Available pipelines: ['original', 'pipeline_A', 'pipeline_B', 'pipeline_C', 'pipeline_D', 'pipeline_E', 'pipeline_F']

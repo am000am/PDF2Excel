@@ -1,0 +1,172 @@
+
+───────────────────────────────────────────────────────
+  Group 1: Schema and ID generation
+───────────────────────────────────────────────────────
+  [PASS] ✓ Same file → same doc_id  — id=d79da7f7
+  [PASS] ✓ doc_id is 8 characters  — len=8
+  [PASS] ✓ Different files → different doc_ids  — d79da7f7 vs d825c0ef
+  [PASS] ✓ Block ID format  — got: abcd1234-p003-b0047
+  [PASS] ✓ BBox normalises x0
+  [PASS] ✓ BBox normalises y0
+  [PASS] ✓ BBox round-trips to pixels
+
+───────────────────────────────────────────────────────
+  Group 2: Error handling
+───────────────────────────────────────────────────────
+  [PASS] ✓ Missing file → DocStatus.ERROR
+  [PASS] ✓ Missing file → error message present
+  [PASS] ✓ Missing file → 0 pages
+  [PASS] ✓ Corrupt PDF → DocStatus.ERROR
+  [PASS] ✓ Corrupt PDF → error message present
+  [PASS] ✓ Password PDF → DocStatus.ERROR
+  [PASS] ✓ Empty file → DocStatus.ERROR
+
+───────────────────────────────────────────────────────
+  Group 3: Page classification on real invoices
+───────────────────────────────────────────────────────
+  [PASS] ✓ inv_01: processes without crash  — status=ok
+  [PASS] ✓ inv_01: correct page count  — got=1
+  [PASS] ✓ inv_01: all pages present
+  [PASS] ✓ inv_01: pages in order
+  [PASS] ✓ inv_01: all pages have doc_id
+  [PASS] ✓ inv_01: page type detected  — types={'scanned'}
+  [PASS] ✓ inv_01: images saved for scanned pages  — 1/1 scanned pages have images
+  [PASS] ✓ inv_01: page dimensions recorded
+  [PASS] ✓ inv_01: doc_id stable across runs  — id=d79da7f7
+    ⏱  1.59s  |  pages=1  scanned=1  doc_id=d79da7f7
+  [PASS] ✓ inv_02: processes without crash  — status=ok
+  [PASS] ✓ inv_02: correct page count  — got=4
+  [PASS] ✓ inv_02: all pages present
+  [PASS] ✓ inv_02: pages in order
+  [PASS] ✓ inv_02: all pages have doc_id
+  [PASS] ✓ inv_02: page type detected  — types={'scanned'}
+  [PASS] ✓ inv_02: images saved for scanned pages  — 4/4 scanned pages have images
+  [PASS] ✓ inv_02: page dimensions recorded
+  [PASS] ✓ inv_02: doc_id stable across runs  — id=d825c0ef
+    ⏱  4.63s  |  pages=4  scanned=4  doc_id=d825c0ef
+  [PASS] ✓ inv_03: processes without crash  — status=ok
+  [PASS] ✓ inv_03: correct page count  — got=4
+  [PASS] ✓ inv_03: all pages present
+  [PASS] ✓ inv_03: pages in order
+  [PASS] ✓ inv_03: all pages have doc_id
+  [PASS] ✓ inv_03: page type detected  — types={'scanned'}
+  [PASS] ✓ inv_03: images saved for scanned pages  — 4/4 scanned pages have images
+  [PASS] ✓ inv_03: page dimensions recorded
+  [PASS] ✓ inv_03: doc_id stable across runs  — id=0f581ec1
+    ⏱  4.54s  |  pages=4  scanned=4  doc_id=0f581ec1
+  [PASS] ✓ inv_04: processes without crash  — status=ok
+  [PASS] ✓ inv_04: correct page count  — got=6
+  [PASS] ✓ inv_04: all pages present
+  [PASS] ✓ inv_04: pages in order
+  [PASS] ✓ inv_04: all pages have doc_id
+  [PASS] ✓ inv_04: page type detected  — types={'scanned'}
+  [PASS] ✓ inv_04: images saved for scanned pages  — 6/6 scanned pages have images
+  [PASS] ✓ inv_04: page dimensions recorded
+  [PASS] ✓ inv_04: doc_id stable across runs  — id=6667d471
+    ⏱  5.95s  |  pages=6  scanned=6  doc_id=6667d471
+  [PASS] ✓ inv_05: processes without crash  — status=ok
+  [PASS] ✓ inv_05: correct page count  — got=6
+  [PASS] ✓ inv_05: all pages present
+  [PASS] ✓ inv_05: pages in order
+  [PASS] ✓ inv_05: all pages have doc_id
+  [PASS] ✓ inv_05: page type detected  — types={'scanned'}
+  [PASS] ✓ inv_05: images saved for scanned pages  — 6/6 scanned pages have images
+  [PASS] ✓ inv_05: page dimensions recorded
+  [PASS] ✓ inv_05: doc_id stable across runs  — id=5161c2fd
+    ⏱  6.37s  |  pages=6  scanned=6  doc_id=5161c2fd
+  [PASS] ✓ inv_06: processes without crash  — status=ok
+  [PASS] ✓ inv_06: correct page count  — got=6
+  [PASS] ✓ inv_06: all pages present
+  [PASS] ✓ inv_06: pages in order
+  [PASS] ✓ inv_06: all pages have doc_id
+  [PASS] ✓ inv_06: page type detected  — types={'scanned'}
+  [PASS] ✓ inv_06: images saved for scanned pages  — 6/6 scanned pages have images
+  [PASS] ✓ inv_06: page dimensions recorded
+  [PASS] ✓ inv_06: doc_id stable across runs  — id=c8a6e297
+    ⏱  5.69s  |  pages=6  scanned=6  doc_id=c8a6e297
+  [PASS] ✓ inv_07: processes without crash  — status=ok
+  [PASS] ✓ inv_07: correct page count  — got=4
+  [PASS] ✓ inv_07: all pages present
+  [PASS] ✓ inv_07: pages in order
+  [PASS] ✓ inv_07: all pages have doc_id
+  [PASS] ✓ inv_07: page type detected  — types={'scanned'}
+  [PASS] ✓ inv_07: images saved for scanned pages  — 4/4 scanned pages have images
+  [PASS] ✓ inv_07: page dimensions recorded
+  [PASS] ✓ inv_07: doc_id stable across runs  — id=c89e9104
+    ⏱  4.2s  |  pages=4  scanned=4  doc_id=c89e9104
+
+───────────────────────────────────────────────────────
+  Group 4: OCR engine independence
+───────────────────────────────────────────────────────
+  [PASS] ✓ OcrEngineRegistry has engines  — available=['tesseract_eng_ara', 'paddleocr_en', 'paddleocr_ar']
+  [PASS] ✓ engine=None: no OCR text in scanned pages  — scanned pages=4
+  [PASS] ✓ engine=None: images still rendered
+  [PASS] ✓ engine=auto: processes without crash
+  [FAIL] ✗ engine=auto: OCR text present on scanned page  — chars=0
+  [FAIL] ✗ engine=auto: text blocks have bounding boxes  — blocks=0
+  [FAIL] ✗ engine=auto: block IDs are stable
+    ⏱  engine=auto: 4.55s  RAM+14MB  blocks=0
+
+───────────────────────────────────────────────────────
+  Group 5: Multi-page document continuity
+───────────────────────────────────────────────────────
+  [PASS] ✓ inv_04: all 6 pages present  — got=6
+  [PASS] ✓ inv_04: page numbers 1–6
+  [PASS] ✓ inv_04: all pages same doc_id
+  [PASS] ✓ inv_04: page IDs unique
+  [PASS] ✓ inv_04: all_text method works without crash
+  [PASS] ✓ inv_05: all 6 pages present  — got=6
+  [PASS] ✓ inv_05: page numbers 1–6
+  [PASS] ✓ inv_05: all pages same doc_id
+  [PASS] ✓ inv_05: page IDs unique
+  [PASS] ✓ inv_05: all_text method works without crash
+
+───────────────────────────────────────────────────────
+  Group 6: Bounding-box preservation
+───────────────────────────────────────────────────────
+  [PASS] ✓ All bounding boxes valid normalised fractions  — 0 blocks checked
+  [PASS] ✓ Bounding boxes serialise to dict
+
+───────────────────────────────────────────────────────
+  Group 7: Serialisation to dict/JSON
+───────────────────────────────────────────────────────
+  [PASS] ✓ to_dict() returns dict
+  [PASS] ✓ to_dict() is JSON-serialisable  — 2164 chars
+  [PASS] ✓ summary() contains required keys
+  [PASS] ✓ PageResult has page_id property
+  [PASS] ✓ PageResult has has_text property
+  [PASS] ✓ Result JSON saved to disk
+
+───────────────────────────────────────────────────────
+  Group 8: Processing time per invoice (no OCR)
+───────────────────────────────────────────────────────
+
+  Invoice  Pages  Time(s)   s/page   Images saved  
+  ───────────────────────────────────────────────────────
+  inv_01        1      1.59 1.59                  1
+  inv_02        4      4.63 1.157                 4
+  inv_03        4      4.54 1.135                 4
+  inv_04        6      5.95 0.992                 6
+  inv_05        6      6.37 1.062                 6
+  inv_06        6      5.69 0.948                 6
+  inv_07        4       4.2 1.05                  4
+
+───────────────────────────────────────────────────────
+  Group 9: Application file integrity check
+───────────────────────────────────────────────────────
+  [PASS] ✓ app.py unmodified  — expected=9EAF164EA8EC565A81D5900294A98E46  actual=9EAF164EA8EC565A81D5900294A98E46
+  [PASS] ✓ server.py unmodified  — expected=75B514435CEFC2A0B8FD956634AB798F  actual=75B514435CEFC2A0B8FD956634AB798F
+  [PASS] ✓ engine.py unmodified  — expected=FE792DFC5A81343F39AA0E937F47EA97  actual=FE792DFC5A81343F39AA0E937F47EA97
+  [PASS] ✓ ocr.py unmodified  — expected=7D61B8A4FCC611A2827ABD58E2816CD1  actual=7D61B8A4FCC611A2827ABD58E2816CD1
+  [PASS] ✓ templates.py unmodified  — expected=8D50249C322380F6178841EF5C281DF7  actual=8D50249C322380F6178841EF5C281DF7
+  [PASS] ✓ ui.html unmodified  — expected=0F304027B2FA67332F7E8773997E1C3E  actual=0F304027B2FA67332F7E8773997E1C3E
+
+═══════════════════════════════════════════════════════
+  TEST SUMMARY
+═══════════════════════════════════════════════════════
+  Passed: 105
+  Failed: 3
+  Total:  108
+═══════════════════════════════════════════════════════
+
+  Results saved: c:\Users\LENOVO\Desktop\PDF2Excel\phase3\test_output\test_results.json

@@ -1,0 +1,569 @@
+{
+  "benchmark_date": "2026-12-17 14:26:37",
+  "invoices": [
+    {
+      "file": "inv_01_mixed_summary.pdf",
+      "tags": [
+        "arabic",
+        "mixed",
+        "digital"
+      ],
+      "notes": "1-page summary sheet, vendor AlSaif, invoice list with numbers/amounts",
+      "pages": 1,
+      "is_digital": true,
+      "pages_tested": [
+        {
+          "page": 1,
+          "engines": {
+            "pdfplumber": {
+              "text": "",
+              "time_s": 0.0,
+              "char_count": 0,
+              "error": null
+            },
+            "tesseract": {
+              "text": "شركة ابناء سليمان حمد السيف للنقل البرى\r\n‎١‏\r\n‏كشف بتسليم الفواتير الى شركة:التكامل :الزائده |\r\n|\r\nظ\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\n|\r\nظ\r\n|\r\nظ\r\n|\r\n|\r\n|\r\n‎_sairmizeososs, [ago] SSCS‏ |\r\n‎١‏ / عبد الله عباس ‎(Jule / | Up‏ خنبث\r\n7 1ح",
+              "time_s": 0.43,
+              "char_count": 224,
+              "ram_delta_mb": 18.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 1.0,
+              "wer": 1.0
+            },
+            "paddleocr_en": {
+              "text": "ALSAIF RECEMNA 09DEC 2026 Gl ll ias Number Total amount Tax Amount Total Amount With Tax OCT26000082 4,200.00 630.00 4,830.00 OCT26000083 4,200.00 630.00 4,830.00 OCT26000084 4,200.00 630.00 4,830.00 OCT26000085 4,200.00 630.00 4,830.00 OCT26000086 4,200.00 630.00 4,830.00 OCT26000087 4,200.00 630.00 4,830.00 OCT26000088 4,200.00 630.00 4,830.00 OCT26000089 4,200.00 630.00 4,830.00 OCT26000090 4,200.00 630.00 4,830.00 OCT26000091 4,200.00 630.00 4,830.00 OCT26000092 4,200.00 630.00 4,830.00 OCT26000093 4,200.00 630.00 4,830.00 OCT26000094 4,200.00 630.00 4,830.00 OCT26000095 4,200.00 630.00 4,830.00 OCT26000096 4,200.00 630.00 4,830.00 OCT26000097 4,200.00 630.00 4,830.00 OCT26000098 4,200.00 630.00 4,830.00 OCT26000099 4,200.00 630.00 4,830.00 OCT26000100 4,200.00 630.00 4,830.00 OCT26000101 4,200.00 630.00 4,830.00 OCT26000102 4,200.00 630.00 4,830.00 OCT26000103 4,200.00 630.00 4,830.00 OCT26000104 4,200.00 630.00 4,830.00 OCT26000105 4,200.00 630.00 4,830.00 OCT26000106 4,200.00 630.00 4,830.00 OCT26000107 4,200.00 630.00 4,830.00 OCT26000109 4,200.00 630.00 4,830.00 OCT26000110 4,200.00 630.00 4,830.00 OCT26000111 4,200.00 630.00 4,830.00 OCT26000112 4,200.00 630.00 4,830.00 OCT26000113 4,200.00 630.00 4,830.00 OCT26000114 4,200.00 630.00 4,830.00 OCT26000115 4,200.00 630.00 4,830.00 OCT26000116 5,000.00 750.00 5,750.00 NOV26000018 4,200.00 630.00 4,830.00 SAIFMI2601063 47.00 7.05 54.05 9 Dec.L2b",
+              "time_s": 4.42,
+              "char_count": 1424,
+              "ram_delta_mb": 575.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 1.0,
+              "wer": 1.0
+            },
+            "paddleocr_ar": {
+              "text": "ل٨ا ىربلا لقنلل فيسلا دمح ناميلس ءانا ةكرش 026 لماكتلا ةكرش ىلا هدئارلا ريتاوفلا ميلست فشك Numbe Toa mount Tax Amount Tota Amoun Ta T26000082 200.00,4 630.00 830.00,4 O0T2600008 200.00,4 630.0 830.00,4 CT26000084 200.00,4 630.00 830.00,4 CT26000085 200.00,4 30.00 830.00,4 0T26000086 200.00,4 630.00 830.00,4 0T26000087 200.00,4 630.00 830.00,4 0CT26000088 200.00,4 630.00 830.00,4 OT2600008 200.00,4 630.00 830.00,4 OCT26000090 200.00,4 630.00 830.00,4 0T26000091 200.00,4 330.00 830.00,4 T26000092 200.00,4 630.00 830.00,4 T26000093 200.00,4 630.00 830.00,4 T26000094 200.00,4 630.00 830.00,4 T2600009 200.00, 630.00 830.00,4 0T26000096 200.00,4 630.00 830.00,4 0T26000097 200.00,4 630.00 830.00,4 T2600009 200.00,4 630.00 830.00,4 T26000099 200.00,4 630.00 830.00,4 O2600010 200.00,4 630.00 830.00,4 0CT2600010 200.00,4 630.00 830.00,4 0CT2600010 200.00,4 630.00 830.00,4 0T26000103 200.00,4 630.00 830.00,4 0T26000104 200.00, 630.00 830.00,4 OCT26000105 200.00, 630.00 830.00,4 OCT26000106 200.00,4 630.00 830.00,4 0CT26000107 200.0,4 630.00 830.00,4 T26000109 20000,4 630.00 830.00,4 0T26000110 4200.00 630.00 830.00,4 CT26000111 200.00,4 630.00 830.00,4 0T2600011 200.00,4 630.00 830.00,4 026000113 200.00,4 630.00 830.00,4 T26000114 200.00,4 630.00 830.00,4 CT26000115 200.00,4 630.00 830.00,4 T26000116 000.00,5 750.00 750.00,5 NO26000018 200.00,4 630.00 830.00,4 SAIFMI2601063 47.00 05 54.05 سابع هللا دبع  D  ",
+              "time_s": 2.36,
+              "char_count": 1419,
+              "ram_delta_mb": 99.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 1.0,
+              "wer": 1.0
+            }
+          }
+        }
+      ],
+      "engine_totals": {
+        "tesseract": {
+          "total_time_s": 0.43,
+          "avg_time_s_per_page": 0.43,
+          "avg_cer": 1.0,
+          "avg_wer": 1.0,
+          "pages_scored": 1
+        },
+        "paddleocr_en": {
+          "total_time_s": 4.42,
+          "avg_time_s_per_page": 4.42,
+          "avg_cer": 1.0,
+          "avg_wer": 1.0,
+          "pages_scored": 1
+        },
+        "paddleocr_ar": {
+          "total_time_s": 2.36,
+          "avg_time_s_per_page": 2.36,
+          "avg_cer": 1.0,
+          "avg_wer": 1.0,
+          "pages_scored": 1
+        }
+      }
+    },
+    {
+      "file": "inv_02_arabic_scanned_A.pdf",
+      "tags": [
+        "arabic",
+        "scanned"
+      ],
+      "notes": "4-page scanned Arabic invoice, AlSaif transport",
+      "pages": 4,
+      "is_digital": false,
+      "pages_tested": [
+        {
+          "page": 1,
+          "engines": {
+            "tesseract": {
+              "text": "5 2 ‏ج‎ 3 ١\r\n02 2-13 5 |i ‏ظ‎\r\n‎= 7 q 1 = - 12 4 |\r\n: Tle 12 2-3\r\nbE q 4 a | $4\r\n1 1 6 =, 3 2\r\nee tis 3 2S\r\n0 3 344 61\r\nee Sa\r\n3 & 3 434 2\r\n6 3 1\r\n1\r\nseg 4st le ]5 ae:\r\n488 349 |= |2a\\ 743\r\n| 95 ‏ل 23 2 ف‎ a> 4 3\r\n| 338 ‏فخ‎ |* [a 3 7\r\n= 2 8 3 |\r\n‏ا‎ 25 be 5 = ‏لي‎\r\n‎: 8 ‘i =\r\n4 86 3 Bs\r\n‏ظ‎ 90 8 SF\r\n| = 5 8 |\r\n‏ظ‎ 5,\r\n| 4\r\n9 9\r\n‏ظ‎ 5 56 |\r\n| 4 |E>ls | *\r\n3\r\n5 3 2 alee §\r\n10 534 2 4 322 8 >\r\nie 1 ‏اه ا ل مطل‎ 0 BL =\r\n: 1 J 3 3 Sires, 8 5 =\r\n‏ام‎ 2 2 33 1 8\r\n: 1 |6< eae ee, 4\r\n2 © 0 4 ob PIs ERNE HSS)\r\n| SiS 2 3 gs\r\noe 5 i 0\r\nN ‏لح‎\r\n‎5 3 4 wat iB\r\n6 1 52\r\n3 BE\r\nJ ac\r\n2 2 ws 8 5\r\nBe: q 4 5 18/8\r\n| oan j ‘cd + +\r\n28 q x\r\n1 3 ‏ج 13 حٍِ‎ 5\r\n445 4 2 34\r\n‏ظ‎ 348 e g|8 3 5 53\r\n448 2 Lda fe = a\r\na8 8 7 a3\r\n& 8 1 5\r\n= 8 3 ‏ل نيح سيك‎ 5 -5\r\nNs 3\r\n5 8 ‏د‎ |e Ig 3\r\n8 oO wy ‏ا‎ 2 5\r\n2 qa |2 ]5 5",
+              "time_s": 1.23,
+              "char_count": 793,
+              "ram_delta_mb": -48.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.0,
+              "wer": 0.0
+            },
+            "paddleocr_en": {
+              "text": "# g Prerpreey Deeer 300000000003 3.9 3 shhhnner Type Trns Chhekeey Ier Pree 1000 Raee 00 Trenns. yae connt 0000 Peley morg Fmorg Reeeeeeeey 0000 000 yane Peer 100126 0000 000 1123322 Aad 0000 00'0 oenuet Toor 4200 saagenre 300000 83000 P 30000000000003 4330 Bee 10022226",
+              "time_s": 2.73,
+              "char_count": 270,
+              "ram_delta_mb": 237.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8707,
+              "wer": 0.9964
+            },
+            "paddleocr_ar": {
+              "text": "يدوس لايب نوات وةتمشاش وفرل ةبزا ريضا ف ٧٦٤١ يراجتلا لجسلا قر ناوخغلا ضايرلا ىل ةدج ءانيم أ ةهجلا  تسل نارسض ةيض دف قرفئ نف دا جر صضلا ةجيرا نم عربسا دبهةروتئا ط فارضلا زوبي  ةروتئا نم دادس دفض ضيف دتس ملتا ىط ضرحأ جردلا اتنيم g paredad٨ رجالتلا  شل ميف ةحرل رجالا تطرلا ةقشا ن  ةتيحلا تامدخل دثارلا لماكتلا ةكرش 9- 0006600 لوالا ديف   psy 0000 0 00 ةيبيرف ةروتاف تلالطل  pa هةروتافلا هقر 80000L /٤١0/ ٤٤ يرضلا ليجستلا قر neS ةيرضلا نماك ةقارسل تاراعشلا و ةروفشا لصا  8 9Z/8 0000699000 8٤0 ةيرخلا نحشلا ةيرات  ",
+              "time_s": 1.34,
+              "char_count": 510,
+              "ram_delta_mb": 1058.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8381,
+              "wer": 0.9927
+            }
+          }
+        }
+      ],
+      "engine_totals": {
+        "tesseract": {
+          "total_time_s": 1.23,
+          "avg_time_s_per_page": 1.23,
+          "avg_cer": 0.0,
+          "avg_wer": 0.0,
+          "pages_scored": 1
+        },
+        "paddleocr_en": {
+          "total_time_s": 2.73,
+          "avg_time_s_per_page": 2.73,
+          "avg_cer": 0.8707,
+          "avg_wer": 0.9964,
+          "pages_scored": 1
+        },
+        "paddleocr_ar": {
+          "total_time_s": 1.34,
+          "avg_time_s_per_page": 1.34,
+          "avg_cer": 0.8381,
+          "avg_wer": 0.9927,
+          "pages_scored": 1
+        }
+      }
+    },
+    {
+      "file": "inv_03_arabic_scanned_B.pdf",
+      "tags": [
+        "arabic",
+        "scanned"
+      ],
+      "notes": "4-page scanned Arabic invoice, AlSaif transport",
+      "pages": 4,
+      "is_digital": false,
+      "pages_tested": [
+        {
+          "page": 1,
+          "engines": {
+            "tesseract": {
+              "text": "2 > ie\r\n® ‏العا‎ |b ERI b\r\nme 5 5 5 2 2 < 8 5\r\n55 ad 2 2 = 1 Fa 1\r\n| 1 : $44 BF\r\n8 5 3 |: 4 4 4 53\r\n4 5 ‏م‎ 5 ae | 4 ‏م‎\r\n‎6 5 1 1 5 =\r\n134\r\n44 ‏مه‎ 444 oy 2 5-0\r\noO che? ‏ا‎ 43\r\nees 34 jf lee 3 i 13\r\n425 ig | |2° 5 ‏لكر‎\r\n‎9 oS 88 |* [5 3 |\r\nco ‏م‎ ee\r\n4 8 onal be 85\r\n03 8 ‏دك‎\r\n‎1 5 g 3\r\n١ 4 8 6\r\n‏د‎\r\n‎4\r\n‎» |,o(/8|8\r\n4 |e>|- | *\r\n3\r\n4 = Inele\r\naa 2 ‏]د‎\r\n‎| ei 34 4 44] ‏ه<‎ 5 0 8 5\r\n232 44 |83\\° peas 3\r\ng85 = leah ey\r\n‏ظ‎ S88 a |88 oe\r\n‏الف 58 ظ‎ 2\r\n‏ظ‎ ean 4 7/8\r\n6 1 Bale\r\n‏ظ‎ 1\r\n‏د ا‎ 9 0\r\n| - > Ime 15 | 8\r\n9 =\r\nue RL yf\r\n2 2 3\r\n348 ae ie eS\r\n| 498 a 4s lel 33 :°\r\n1 8 ‏هو‎ = 3 ae\r\ng 3 ‏ا‎ |e +3\r\n2 8 ce\r\nee 9\r\n5 3 4 2 8 2 0\r\n2 5 18 |g :\r\n=z 5 |= (8 3\r\n3 4 |p is 3\r\n| ٠. ‏د‎\r\n‏ظ‎\r\n‎« ‏ل‎",
+              "time_s": 1.69,
+              "char_count": 698,
+              "ram_delta_mb": -493.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.0,
+              "wer": 0.0
+            },
+            "paddleocr_en": {
+              "text": "# SMy mp Prrrreedy Deeeer 300000000000003 34 3 shhnnnee Trns Chhheeeey pe ate 154 40o Trnns 0000 000 Peler connt mrg Fmorg Reeeeeeeey 1I1 0000 000 Peley yane 10126 ehhhee 123321 0000 Aa Annnut 0000 000 4000 A200 Trorl %x %5 sggenre g 33000 33000 Tex 300000000000 433300 433000 Tex Blee 10226",
+              "time_s": 2.69,
+              "char_count": 291,
+              "ram_delta_mb": 26.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8439,
+              "wer": 0.9825
+            },
+            "paddleocr_ar": {
+              "text": "ضايرلا لا ةدج انيما ٧٦٤ يرظضلا ليجشتا قر يراجتلا لجسلا هقار ئاوغلا روتفلا تفم دادس دفح فيف دت معلتأ ع صرج معركا تم صضلا عجيرت نم عوبسل دب ةروتنل لط فضارضحلا زوجيK  رجاتلا  شا ةميم ةحرلا رجلا تحرلا ةتحشلا عرز   ةتيحلا تامدخل ةدئارلا لملكلا ةكرش 90- 0006  ولا ديف  g psy 000 0 0 ةيبيرض ةروتاف تلطملا قةروتافلا خيرلت نارشا رما قر ةروتافلا قر 0 لطلا 000L /0٤0/ يلامجلا  تاموصخلا تاظفاضلا ٤٤ 0 يرضل ليجتلا قر 0000 00 nnetS    808 p 000099000 نحشلا ةيرات",
+              "time_s": 1.48,
+              "char_count": 448,
+              "ram_delta_mb": 39.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8377,
+              "wer": 0.9825
+            }
+          }
+        }
+      ],
+      "engine_totals": {
+        "tesseract": {
+          "total_time_s": 1.69,
+          "avg_time_s_per_page": 1.69,
+          "avg_cer": 0.0,
+          "avg_wer": 0.0,
+          "pages_scored": 1
+        },
+        "paddleocr_en": {
+          "total_time_s": 2.69,
+          "avg_time_s_per_page": 2.69,
+          "avg_cer": 0.8439,
+          "avg_wer": 0.9825,
+          "pages_scored": 1
+        },
+        "paddleocr_ar": {
+          "total_time_s": 1.48,
+          "avg_time_s_per_page": 1.48,
+          "avg_cer": 0.8377,
+          "avg_wer": 0.9825,
+          "pages_scored": 1
+        }
+      }
+    },
+    {
+      "file": "inv_04_arabic_scanned_C.pdf",
+      "tags": [
+        "arabic",
+        "scanned",
+        "multipage"
+      ],
+      "notes": "6-page scanned Arabic invoice, AlSaif transport",
+      "pages": 6,
+      "is_digital": false,
+      "pages_tested": [
+        {
+          "page": 1,
+          "engines": {
+            "tesseract": {
+              "text": "3] |-| »| »ا\r\n‎alk 4‏ 3 352-22 زاك\r\n‎gz ge a: 0 0 5 5 >‏\r\n‎a‏ 4.3 = 5 6 4 5 <\r\n‎a 54 2°35 ae‏ !\r\n55-1 4 3 3\r\nم 0 1 5\r\n‎Ey‏ 3 4 6 |\r\n‎Soe asf, [eit] 1? 3 3‏ |\r\n: 3 4 1 \"| به 2 ‎“os 25 ow‏ |\r\n2 31 د 3 68[ | 34 598 |\r\n‎ees 4 Le 5 3 *‏ 8 ف 35 |\r\n] 4 5[ 4| 28 332 |\r\n‎Span 8 = = 4‏ |\r\n‎Ba‏ كا لفك 8 7\r\n‎of‏ 8 . 3 ظ\r\n‎j % (8 |g 2‏ ظ\r\n‎Fs a 3 0‏\r\nد\r\n* | >*]| <دخ| 4 |\r\n3 ج311 2 د % |\r\n‎a4 88 ngccormee 2‏ 32 3 4\r\n‎Oy a sou OL =‏ ~= 1 ظ\r\n‎pie 24 =‏ 2 د 5 3 ‎١‏\r\n‎a 3 44/82 \\° ee 8‏ : :\r\n‎J | 2 < 0 =‏ 5\r\n‎oi n cee ee ma‏ اج في هه\r\n‎x 8/8 ate eters‏ لو لك 2\r\n‎oOo © 7 cole lobe baie oan oO]‏ .\r\n‎a |85‏ 888\r\n‎Be > as‏\r\n‎aS = = ]8‏\r\n85 3\r\n‎=e alsa‏ =\r\n‎els‏ 8 3 =\r\n‎F IS]‏ 4 2\r\n‎fig 5 12 5.‏\r\n53 85 31 )= 8 448\r\n5 3 0 5 1\r\n‎|e ]8|5 4: a‏ 4 11\r\n‎fe 8 8‏ 5 236\r\n‎am gs x 3‏ 4\r\n‎Ie 3 = 5‏ 8 |7 =\r\n‎id al 38‏ 5 5\r\n5 5 5 28\r\n‎o 8 - 2 3 2‏\r\n; 8] 2 3°\r\n‎oO 3‏ : =\r\n|",
+              "time_s": 1.46,
+              "char_count": 849,
+              "ram_delta_mb": -73.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.0,
+              "wer": 0.0
+            },
+            "paddleocr_en": {
+              "text": "m # Prerpeedy beer 300000000003 3 shhhnaet Tpee Trps Pree Rate 1000 yane Trnns. rgg Peer connt 0000 000 morg omorg Reeeeeeey 1/1 0000 000 Peay yane 0CC00000000 1126 123322 eehees 0000 00'0 APd Penuet Aannut 0000 000 Tooel 42000 42000 %xx %5% saggaenne 633000 33000 300000000000003 4333000 433300 Be 1226",
+              "time_s": 2.98,
+              "char_count": 303,
+              "ram_delta_mb": 24.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8714,
+              "wer": 0.9963
+            },
+            "paddleocr_ar": {
+              "text": "يدوس لوي نوفت و ةقاتاش وفلا ةيرا رفر ف ٨E ضايرا لا ةدج ءانيم يبيرضل ليجستلا ق يراجتلا لجسلا ق هجلا لولا دف تسل نارص ةيش ف رفئ دف دلاس ير نضا جيرك م عريل دب قرف ل فارحلا زربيK  روتنئا نم داس دف فيف دشس ملتأ ط صرحأ مركا تيم g pledard رجاتلا  ةئيدحلا تامل ةدفارلا لكتا ةكرش 9- 00000  psy٨ 000 ةيبيرض ةروتاف تاطلا قةروتافلا قر 60000930 /٤١0/ z٤٤ يبيرضلا يجشا قر 00   X etS تماكةةرسلا تاراعتشأا روةروتائا لصا تمتس بيرنط 680/8  000699000 نحشلا ةيرا",
+              "time_s": 1.42,
+              "char_count": 442,
+              "ram_delta_mb": 41.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8627,
+              "wer": 0.9927
+            }
+          }
+        }
+      ],
+      "engine_totals": {
+        "tesseract": {
+          "total_time_s": 1.46,
+          "avg_time_s_per_page": 1.46,
+          "avg_cer": 0.0,
+          "avg_wer": 0.0,
+          "pages_scored": 1
+        },
+        "paddleocr_en": {
+          "total_time_s": 2.98,
+          "avg_time_s_per_page": 2.98,
+          "avg_cer": 0.8714,
+          "avg_wer": 0.9963,
+          "pages_scored": 1
+        },
+        "paddleocr_ar": {
+          "total_time_s": 1.42,
+          "avg_time_s_per_page": 1.42,
+          "avg_cer": 0.8627,
+          "avg_wer": 0.9927,
+          "pages_scored": 1
+        }
+      }
+    },
+    {
+      "file": "inv_05_arabic_scanned_D.pdf",
+      "tags": [
+        "arabic",
+        "scanned",
+        "multipage"
+      ],
+      "notes": "6-page scanned Arabic invoice, AlSaif transport",
+      "pages": 6,
+      "is_digital": false,
+      "pages_tested": [
+        {
+          "page": 1,
+          "engines": {
+            "tesseract": {
+              "text": "rf\r\n2 a] 9 2 BY\r\n| g 8| 2] ‏م‎ go\r\n| a & 8 65| © 8 9\r\n| 2 ‏ع أ ع‎ a\r\na | alge 3 35\r\n5 | 5| * 8 8 ©\r\n0 = 5 ‏يما‎ © E\r\n78 3 =| i aK gre\r\n| 3 3 2/3 BEL\r\n| Be 8 E ae\r\n| 3 _ Fy «i!\r\n| 5 = Se\r\n| 2 5 = } 1 ‏ا‎\r\n‎6 o> 3 =\r\nok Rae z\r\ngf58| | 8\r\nee 88\r\n| ® iSivipee ie ecnewat oo Poy\r\nioe ‏لون‎ ice gy\r\n| as 1S Eee 29] 6 La 5 if\r\n: 2/52 | £6 eee ‏كع‎\r\n‎| a |\r\n| a] ‏اح‎ > <١ 2\r\n‏ذ |55 ة|ة ظ‎\r\n| fo) > 1\r\n| fe 8 3\r\n‏ع‎ a] & 2 |\r\n| Tog 0 5 x8 55 5\r\n| = 5 = 3 Be oc Ee\r\n©» | F $3| El ge 8 7 8\r\n| eb 6 e[®3] »| 26 8 8 ‏ثم‎\r\n‎| om 6 3 ‘| = “| $4. F & Oy B\r\nge 3\r\n3 3 d ١\r\n١ ‏ع 2 نا‎ c 7\r\n| fT Fra | 2 EE af\r\n5 rd hi < : ‏اح‎ FL ge wi\r\nfs f 1 3) 4 OF EE 33\r\n‏طاح 2 | ظ‎ Set\r\n| i| 8 ELEEE @\r\nERE",
+              "time_s": 1.17,
+              "char_count": 678,
+              "ram_delta_mb": -24.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.0,
+              "wer": 0.0
+            },
+            "paddleocr_en": {
+              "text": "Irecived original invoice & waybills completly 10/22/2026 Printed on28/11/2608:33:16 Bill Date 300406619600003 Total+ 4,830.00 4,830.000 Tax Tax wall 630.00 630.000 Signature Tax% 15% 4,200.00 4,200.000 Total y Amount Deduct. Slgaill 0.000 OCT26000096 0.00 10/31/2026 Charges Add. Slloyl 123321 0.00 0.000 Received by Value Delay EE 0.000 0.00 1/1 Count Delay 0.000 Jac 0.004,200.00 4,200.000 Value Trans. i Rate 1.000 4,200.000 Checked by Price dealya Trips 300411269900003 CUS-0625 Shipment 8914 Type geu aglgiyia y Dealer Prepared by Total Delivery Area gi # #",
+              "time_s": 2.87,
+              "char_count": 563,
+              "ram_delta_mb": -22.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8383,
+              "wer": 0.9914
+            },
+            "paddleocr_ar": {
+              "text": "recived original invoice 8 waybills complet Bill Date نحشلا خيرات Pd28/128:3316 لماك ةا تارعلا لصالا اقشلا  لصالا تملتس 0040661960000 Signature يبيرضلا ليجستلا مقر Tax% T200009 10/312026 123321 .00 يالمعلا ءارشلا رمأ مقر ةروتافلا مقر ةيبيرض ةروتاف تالطعل لقنلا ةميق ةدحولا 104200. Checked by ةثيدحلا لماكتلاماكتلماكتلا ةكرش رجألا للا ةحشلا عو 0041126990000 لا ه  ك ايم صإلا خياروتعاعوتع رتا خيار ضوتاع تعلا زوجيال CUS-0625 يدوعسعس لا ونا نماو ةنافالثو ناثو ن رياطقف Dealer Total رجاتلا Delivery Area  لا ضايرلا ىلإ دج ءانيم1  ةهجلا ناونعل",
+              "time_s": 1.37,
+              "char_count": 538,
+              "ram_delta_mb": -29.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8414,
+              "wer": 0.9957
+            }
+          }
+        }
+      ],
+      "engine_totals": {
+        "tesseract": {
+          "total_time_s": 1.17,
+          "avg_time_s_per_page": 1.17,
+          "avg_cer": 0.0,
+          "avg_wer": 0.0,
+          "pages_scored": 1
+        },
+        "paddleocr_en": {
+          "total_time_s": 2.87,
+          "avg_time_s_per_page": 2.87,
+          "avg_cer": 0.8383,
+          "avg_wer": 0.9914,
+          "pages_scored": 1
+        },
+        "paddleocr_ar": {
+          "total_time_s": 1.37,
+          "avg_time_s_per_page": 1.37,
+          "avg_cer": 0.8414,
+          "avg_wer": 0.9957,
+          "pages_scored": 1
+        }
+      }
+    },
+    {
+      "file": "inv_06_arabic_scanned_E.pdf",
+      "tags": [
+        "arabic",
+        "scanned"
+      ],
+      "notes": "6-page scanned Arabic invoice, AlSaif transport",
+      "pages": 6,
+      "is_digital": false,
+      "pages_tested": [
+        {
+          "page": 1,
+          "engines": {
+            "tesseract": {
+              "text": "= [= || 13\r\n| ‏اه ا‎ ee Te ‏]اس‎ oO + 4,\r\n‏زرك‎ | 41 3 3 & 1\r\n5 574 = < = at\r\n= 8 Ge} 5 ‏د‎ > Rom\r\n4 ‏ا إلى‎ = | 5 4415 »\r\n= 44 a > 74 <b ie\r\n١ 3 ١\r\n! | S44 ]3\r\n6 5 4 3\r\n3 233\r\nage 44 (3, le f ; 43\r\n283 33 |S |B i 743\r\n928 32 |] [24 > 4. | 2\r\n| 1 8 EES Is 55\r\n9 x 4\r\n. 35 : 3.9\r\n| ١ =\r\n| 0 4 9 ‏لق‎\r\n‎ْ ay\r\n‏ا ظ‎\r\n5 855\r\n| 4\r\n| 1 Flee\r\n| 3 32 25 ]6\r\n| 0 ig = dd oe : 03\r\nqe Zz A128 retain: O\r\nEi 5 31 ‏5ه < | دد‎ Tae “S 3\r\n= 2 ee 5\r\n0 = 8 8 5 as 3 ‏ا‎\r\n‎| Bag 4 |35\r\ngar 1 5\r\nN ‏د‎\r\n‎5 1 |se/8\r\n‏ظ‎ 2 33\r\n| 3 |8<\r\n| 1 s I= ]5 ‏8ة|‎\r\n‎ِْ 152 1 - « | »\r\n| 245 4\r\n| 314\r\na4 ‏أ‎ x\r\nae ws 1 |5 85 ]8 = 8 7\r\n| ain 2 3 42\r\n3 0 3 5\r\n| 5 ‏ع 9 و8‎ | 8 oan\r\n| 88 74 + 18 |] 8 4 8\r\n| = 6 4 gfe | * a;\r\n| =a aye 2 2\r\n1 © © =\r\n| a3 > |2 Ig 5\r\n| O° ® ia {8 3\r\n| 5 ‏ل ا‎\r\n‏ا‎\r\n‏ا‎\r\n‎|\r\n‎—— ‏ا‎ eee",
+              "time_s": 1.34,
+              "char_count": 781,
+              "ram_delta_mb": -26.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.0,
+              "wer": 0.0
+            },
+            "paddleocr_en": {
+              "text": "# mr Prrrreeey Toorl Deeer mer 300000000000 3 shhhnet TpPe Trns Chpheeeey Pree 42000 1000 ee 22000 000000 rrnns. Peley connt 0000 mrg org Reeeeeeeey 0000 000 Peley yae N0000008 1111126 113322 0000 000 AP 0000 00'0 Tool 4200o %xx saagenre pmgm 330000 63000 Ta 30000000000003 43300 433000 rx Be 111126",
+              "time_s": 2.8,
+              "char_count": 299,
+              "ram_delta_mb": -56.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8672,
+              "wer": 0.9925
+            },
+            "paddleocr_ar": {
+              "text": "يدوس لاي فثات وةتتاش وفقلا ةيرا رضا ف يراجتا لجسلا قر ناونغلا  ضايرلا ل ةدج هانصا ٧٦٤٧١ ةهجلا  لولا ديف  تسل نرصي طيش ف رئا ف داس ج  صما جيرت نم عربسلا دب ةرتنئ ط فارقحلا زرجي  روتانلا هنم دادم دح ضيف دشم ملاتسا لع ضرحأ مجركا تئيم رجالا   تش ةم ةحرل  رجلا عحرل ةتحشل جرن  ةتيحلا تامخل ةدئارلا لكلا ةكرت 90- 00006600٤  psy٨ 00 00 ةيبيرض ةروتاف ت اتلا ةروتافئا خيرلات هارشا رما هقر  p الا ON٨8000 يامجلا تامرصخل تافضلا  0 0 Z٤٤ يبيرضل ليجستلا قر t 000 XeL e لماك ةتةرسلا تارعشإلا وةروتشلا لنصأا تمغشس     بي رغحل :80 9Z//8:  0000699000 8٤0 8٤0 نحشلا ةيرات  ",
+              "time_s": 1.75,
+              "char_count": 555,
+              "ram_delta_mb": -76.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8299,
+              "wer": 0.9925
+            }
+          }
+        }
+      ],
+      "engine_totals": {
+        "tesseract": {
+          "total_time_s": 1.34,
+          "avg_time_s_per_page": 1.34,
+          "avg_cer": 0.0,
+          "avg_wer": 0.0,
+          "pages_scored": 1
+        },
+        "paddleocr_en": {
+          "total_time_s": 2.8,
+          "avg_time_s_per_page": 2.8,
+          "avg_cer": 0.8672,
+          "avg_wer": 0.9925,
+          "pages_scored": 1
+        },
+        "paddleocr_ar": {
+          "total_time_s": 1.75,
+          "avg_time_s_per_page": 1.75,
+          "avg_cer": 0.8299,
+          "avg_wer": 0.9925,
+          "pages_scored": 1
+        }
+      }
+    },
+    {
+      "file": "inv_07_mixed_scanned.pdf",
+      "tags": [
+        "arabic",
+        "mixed",
+        "scanned"
+      ],
+      "notes": "4-page scanned Arabic/mixed invoice, SAIFM company",
+      "pages": 4,
+      "is_digital": false,
+      "pages_tested": [
+        {
+          "page": 1,
+          "engines": {
+            "tesseract": {
+              "text": "|\r\n3s Pa 8 3 y ES 2 52 2 ّ\r\n9 Be is 3 PF 1 5 genes\r\n53 a [5 5 ee EF 2 coef? 8\r\n‏م86‎ zx |< 5 E¢ ee ~ pe! 2\r\n5 5 iS Wea 2\r\n29 = ]5 & 5 64 ‏5م‎\r\n‎9 8 ‏وعد‎ & Re\r\n28 * 8 3 nl = beg\r\nBt i i 9 .\r\nEe 3 3 ‏ع‎ Eee\r\n22 ‏المع سيو‎ 3 2 =e ‏ظ‎\r\n‎53 ‏عم ده‎ | ai 8 &\r\no 8 earners [2 8 EF 8 wey SERRE ‏ظ د‎\r\n| Se sear | 8 te 8 2 1 525525 8 |\r\nSS ‏كه عدار‎ 2 |S ‏]ع8‎ 8 8 EE -S8ss& |\r\n| 32 ‏ديم‎ 2 | 3 =) 8 Btc ERSS 8\r\nS2 ‏م 5 للدم 2 ماس‎ 5 2828 8\r\n| ae 7 EES] iy 3 & SE 5 5 2 & |\r\n3 5 8 E na fs 8 5 |\r\n8 = a 3 Fa = 8 55 |\r\n3 = 3007 bet 5\r\n| ES 3 8 a 78 6 = |\r\n5 9 | g be £ |\r\n2 gs oft & z RE ‏ع‎\r\n‎g 28 ‏ا & قات‎\r\n3 3 < ¢ ae a |\r\n8 $ é Be ٠.\r\n3 0 8 :\r\n2 aes 4 cE\r\n=. Zia S : ‏ع‎ ٠\r\n= a eg\r\n> = £ Es\r\n8 < Le 5 :\r\nbg 3 fs =\r\n: 5 = :\r\nig es 6. |\r\nae ie be 8\r\n3 5 be rs\r\n‏د 0 ع8‎ .\r\nes ‏ال ات ع‎ ze Ss\r\n8 ‏ع‎ 3857 595 2 5 8\r\nhe sk 5 8 2 5 ‏1ع‎ 28\r\n0 = - 8 52553\r\nAE 3500 6+ 8 2\r\n‏ا‎ Pais 5 8 Ee ~s\r\n| 3 e &s bE EE\r\n3 8 = 35\r\nRep &\r\npa] Om Ee ‏ع‎ &\r\n‏اع‎ | | © 3 5 BE =\r\nSS) 5| 5 0 a\r\nr 4 5| 8| *\r\nZ| a} a] ¢\r\nOO} <| 2| ‏و جخ‎\r\nFs -\r\nz| | ° ‏لذ‎ 1 5\r\n52| ‏ته‎ S 8 x RS 3 ‏ع‎ 2\r\n2 = 03 5 ّ er 8 i 2\r\n5 = 15 EE > ‏ع‎\r\n‎3 get 8 Se ee\r\n| G 1 3 3 5 ae 3\r\n| ‏أو‎ © 3 5\r\nP| 9 : ie\r\nBl elc| | Ie 5\r\n3S £ ~ wo 86\r\n3 ‏ع ا‎ (= &\r\ne 8\r\nS| 1 3 ِ\r\na\r\n5\r\n‏ات‎ : 8\r\n| 8 ‏ع‎ 5\r\nE -",
+              "time_s": 1.89,
+              "char_count": 1245,
+              "ram_delta_mb": -38.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.0,
+              "wer": 0.0
+            },
+            "paddleocr_en": {
+              "text": "the provisions of Regulation No.505/2013 This invoice originates from a bookkeeping system which is consistent with Payment per 2026-11 9808336g1 Description/jWl Address/olgisll VAT Number/ll Invoice Date/l  Invoice Number/ Amount in words: CR Number/sl Printed On Prepared by olc! Amount/& Sales Sub Total **Fifty Four and 5/100 saudi riyals only Total Discount/ 12/22/2026 2050006678 300406619600003 22/11/2026 SAIFMI2601063 11/28/20261:50:22 PM 0.00 Total Charges/VAT%/ Checked by aeljo 0.00 wnol 15% alimall aw Received by VAT/aunolgho Tax Invoice/ Quantity/ Unit price/ 7.05 sgswlJbJl Currency/alosl CR Number/l.l , PONum Address/gi VAT Number/ Sender Name/Jwll w Customer Name/Jl aw Invoice account/Jal 1.00 Email Address/g Contract No Signature &ogill 0.00SAR 47.00 IBAN NO Beneficiary Name Beneficiary Bank Bank details Total/&ala Amount/gloll 123321 300411269900003 CUS-0625 wnlg gw all asgJhgosgcbo 47.00 SA7445000000353071111001 SAS",
+              "time_s": 2.81,
+              "char_count": 943,
+              "ram_delta_mb": 94.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8328,
+              "wer": 0.9953
+            },
+            "paddleocr_ar": {
+              "text": "Printed On  mرا يراجتلا لجسلا مRر is invoice /aitةروتافللاا يرات  /m erةرلا مقر /غمليملا  لا مقرلا 12/22/2026 10 saudi riyals  0406619600003 2112026 82026150:2/0 Checkhdy ملتتما مسإ /ceةبيرض ةروتاف /deناونعلا gعيقوتلا AN NO ank details eficiary Nam efiiary Ban نلا ىلاخ 123321 0041126990000 ثيدحلاتلا ا تلا ةكرش CUS-0625 ىربلا لقنلل فيسلا SA744500 لاير نوس 135307111100 ناميلس ءانبأ ةكر  سلا كنب لا",
+              "time_s": 0.95,
+              "char_count": 398,
+              "ram_delta_mb": 0.0,
+              "vram_mib": 0,
+              "gpu_util_pct": 0,
+              "error": null,
+              "cer": 0.8851,
+              "wer": 0.9977
+            }
+          }
+        }
+      ],
+      "engine_totals": {
+        "tesseract": {
+          "total_time_s": 1.89,
+          "avg_time_s_per_page": 1.89,
+          "avg_cer": 0.0,
+          "avg_wer": 0.0,
+          "pages_scored": 1
+        },
+        "paddleocr_en": {
+          "total_time_s": 2.81,
+          "avg_time_s_per_page": 2.81,
+          "avg_cer": 0.8328,
+          "avg_wer": 0.9953,
+          "pages_scored": 1
+        },
+        "paddleocr_ar": {
+          "total_time_s": 0.95,
+          "avg_time_s_per_page": 0.95,
+          "avg_cer": 0.8851,
+          "avg_wer": 0.9977,
+          "pages_scored": 1
+        }
+      }
+    }
+  ],
+  "qwen3_inference": {
+    "num_predict_500": {
+      "time_s": 46.8,
+      "done_reason": "length",
+      "response_chars": 1786,
+      "json_extracted": null,
+      "json_success": false,
+      "vram_mib": 2326,
+      "gpu_util_pct": 50,
+      "vram_delta_mib": null,
+      "ram_delta_mb": 309.0
+    },
+    "num_predict_1000": {
+      "time_s": 51.1,
+      "done_reason": "length",
+      "response_chars": 3774,
+      "json_extracted": null,
+      "json_success": false,
+      "vram_mib": 2326,
+      "gpu_util_pct": 45,
+      "vram_delta_mib": 0,
+      "ram_delta_mb": -1.0
+    },
+    "num_predict_1500": {
+      "time_s": 79.7,
+      "done_reason": "length",
+      "response_chars": 5744,
+      "json_extracted": null,
+      "json_success": false,
+      "vram_mib": 2326,
+      "gpu_util_pct": 44,
+      "vram_delta_mib": 0,
+      "ram_delta_mb": -62.0
+    }
+  },
+  "concurrent_workload": {
+    "paddleocr_cpu_ram_mb": 59.0,
+    "paddleocr_time_s": 0.5,
+    "ollama_gpu_vram_mib": 2326,
+    "ram_available_mb": 1018.0,
+    "concurrent_safe": true,
+    "note": "PaddleOCR runs on CPU, Ollama on GPU. No VRAM conflict. Concurrent execution is safe as long as RAM remains available."
+  }
+}

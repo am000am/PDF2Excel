@@ -1,0 +1,47 @@
+[
+  {
+    "invoice": "inv_02_arabic_scanned_A.pdf",
+    "page": 1,
+    "image_px": "1659×2353",
+    "tess_chars": 793,
+    "paddle_en_chars": 592,
+    "paddle_ar_chars": 776,
+    "review_image": "inv_02_arabic_scanned_A_p01_REVIEW.png"
+  },
+  {
+    "invoice": "inv_03_arabic_scanned_B.pdf",
+    "page": 1,
+    "image_px": "1662×2359",
+    "tess_chars": 698,
+    "paddle_en_chars": 655,
+    "paddle_ar_chars": 707,
+    "review_image": "inv_03_arabic_scanned_B_p01_REVIEW.png"
+  },
+  {
+    "invoice": "inv_04_arabic_scanned_C.pdf",
+    "page": 1,
+    "image_px": "1659×2359",
+    "tess_chars": 849,
+    "paddle_en_chars": 660,
+    "paddle_ar_chars": 666,
+    "review_image": "inv_04_arabic_scanned_C_p01_REVIEW.png"
+  },
+  {
+    "invoice": "inv_05_arabic_scanned_D.pdf",
+    "page": 1,
+    "image_px": "1656×2356",
+    "tess_chars": 678,
+    "paddle_en_chars": 1046,
+    "paddle_ar_chars": 804,
+    "review_image": "inv_05_arabic_scanned_D_p01_REVIEW.png"
+  },
+  {
+    "invoice": "inv_06_arabic_scanned_E.pdf",
+    "page": 1,
+    "image_px": "1659×2353",
+    "tess_chars": 781,
+    "paddle_en_chars": 656,
+    "paddle_ar_chars": 842,
+    "review_image": "inv_06_arabic_scanned_E_p01_REVIEW.png"
+  }
+]

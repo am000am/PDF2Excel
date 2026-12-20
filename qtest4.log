@@ -1,0 +1,5 @@
+Testing think=False...
+Time: 7.5s
+response: 'We are given a text: "Invoice No: INV-2024-00147  Total Amount: 1725.00 SAR"\n We need to extract:\n   - invoice_number: which is the string after "Invoice No: " and before the space (but note there might be a space and then the next part)\n   - total: which is the number (as a string or number? but th'
+thinking len: 0
+done_reason: length

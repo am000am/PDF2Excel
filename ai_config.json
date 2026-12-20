@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-12-17 13:15:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.11.9",
+
+  "gpu_total_vram_mib": 4096,
+  "gpu_available": true,
+  "gpu_vram_cap_mib": 3800,
+
+  "ollama_model": "qwen3:4b",
+  "ollama_max_context_tokens": 4096,
+  "ollama_use_gpu": true,
+  "ollama_num_gpu": -1,
+
+  "ollama_notes": {
+    "thinking_mode": "Qwen3:4b uses chain-of-thought reasoning by default. Set think=false in API requests to suppress the <think> block. Even with think=false the model reasons in its response field before producing JSON. Set num_predict >= 1500 to allow the reasoning chain to complete and produce valid JSON output.",
+    "actual_json_extraction_confirmed": true,
+    "json_extraction_test": {
+      "prompt_tokens": 55,
+      "num_ctx": 1024,
+      "num_predict": 1500,
+      "time_to_response_s": 56.3,
+      "done_reason": "length",
+      "response_length_chars": 5294,
+      "parsed_json": {"invoice_number": "INV-2024-00147", "total": 1725.0},
+      "result": "SUCCESS"
+    },
+    "recommended_num_predict": 1500,
+    "recommended_think": false,
+    "vram_at_inference_mib": {
+      "num_ctx_512":  2327,
+      "num_ctx_2048": 2330,
+      "num_ctx_4096": 2345
+    },
+    "ram_delta_during_inference_mb": {
+      "num_ctx_512":  2149,
+      "num_ctx_2048": 2293,
+      "num_ctx_4096": 2299
+    },
+    "vram_after_unload_mib": 0,
+    "gpu_inference_confirmed": true,
+    "gpu_inference_evidence": "VRAM delta = 2327-2345 MiB on first load. nvidia-smi shows 2325 MiB used while model is resident. VRAM returns to 0 after unload. Confirmed GPU execution."
+  },
+
+  "paddleocr_available": true,
+  "paddleocr_functional": true,
+  "paddleocr_use_gpu": false,
+  "paddleocr_notes": {
+    "device": "cpu",
+    "compiled_with_cuda": false,
+    "cuda_toolkit_installed": false,
+    "cudnn_installed": false,
+    "gpu_unavailable_reason": "CUDA toolkit and cuDNN not installed. Only the NVIDIA display driver is present. GPU inference not possible without CUDA toolkit + cuDNN installation.",
+    "english_test": {
+      "input": "Invoice No: INV-2024-00147  Date: 15-01-2024  Total: 1725.00 SAR",
+      "extracted": "Invoice No: INV-2024-00147 Date: 15-01-2024 Total: 1725.00 SAR",
+      "confidence": 0.9739,
+      "time_s": 1.33,
+      "result": "PASS - full invoice line extracted accurately"
+    },
+    "arabic_test": {
+      "input": "رقم الفاتورة: INV-2024-00147  التاريخ: 15-01-2024  الإجمالي: 1725.00 ريال",
+      "extracted_fragments": ["٥٥٥٥٥٥٥٥٥٥٥", "٧N", "2024-0014", "15-01", "٥7250"],
+      "time_s": 43.99,
+      "result": "FAIL - Arabic text garbled into Eastern Arabic digit placeholders. The PP-OCRv4 Arabic model does not reliably recognize Arabic script rendered on a plain white background via PIL. Real invoice scans must be tested before declaring Arabic support.",
+      "note": "This test used PIL-generated synthetic text. PaddleOCR Arabic requires real scanned invoice images for a valid benchmark. The Arabic model (arabic_PP-OCRv4_rec) was downloaded and loaded correctly."
+    },
+    "mixed_test": {
+      "input": "Invoice رقم الفاتورة No: INV-2024-00147  Total الإجمالي: 1725.00 SAR",
+      "extracted_fragments": ["Inwoice", "024-00147", "1725.00", "S"],
+      "time_s": 0.77,
+      "result": "PARTIAL - numeric values extracted, Arabic fragments garbled, English slightly corrupted ('Inwoice'). Mixed-language on a single line is problematic for the Arabic model."
+    }
+  },
+
+  "ocr_primary_engine": "paddleocr",
+  "ocr_fallback_engine": "tesseract",
+  "ocr_decision_note": "PaddleOCR confirmed functional for English (confidence 0.97). Arabic accuracy on synthetic images is poor — must be validated on real invoice scans before use. Tesseract (bundled) remains the confirmed fallback and may outperform PaddleOCR on Arabic until real-scan benchmarks are run in Phase 1.",
+
+  "gpu_serialization_required": false,
+  "gpu_serialization_note": "PaddleOCR runs on CPU only (no CUDA toolkit). Ollama runs on GPU. No VRAM conflict. Serialization is not required at this time. If CUDA toolkit is later installed and PaddleOCR GPU is enabled, serialization will be required and this flag must be set to true.",
+
+  "phase0_decisions": {
+    "python_version": "3.11.9 — installed and confirmed working",
+    "paddlepaddle_version": "2.6.2 CPU (post1 does not exist on PyPI — base 2.6.2 used)",
+    "paddleocr_version": "2.9.1",
+    "ollama_version_installed": "latest (winget install)",
+    "qwen3_4b_downloaded": true,
+    "qwen3_4b_size_gb": 2.33,
+    "qwen3_4b_fits_in_4gb_vram": true,
+    "qwen3_4b_max_safe_ctx": 4096,
+    "qwen3_4b_vram_at_4096ctx": 2345,
+    "qwen3_4b_vram_headroom_mib": 1751,
+    "qwen3_4b_requires_num_predict_1500": true,
+    "arabic_ocr_benchmark_required": true,
+    "arabic_ocr_benchmark_note": "Phase 1 OCR benchmark on real invoice scans is mandatory before choosing Arabic OCR engine"
+  }
+}

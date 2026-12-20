@@ -1,0 +1,160 @@
+
+=======================================================
+Invoice: inv_07 (943 chars OCR text)
+=======================================================
+
+  Prompt: v1_basic
+    trial 1: 16.0s  done=stop  acc=37.5% (3/8)  vram=2328MiB  gpu=44%
+      invoice_number: 2050006678
+      invoice_date: 22/11/2026
+      vendor_name: SAIFMI2601063
+      total_amount: 47.00
+      vat_amount: 0.00
+      currency: SAR
+    trial 2: 6.0s  done=stop  acc=37.5% (3/8)  vram=2328MiB  gpu=41%
+      invoice_number: 2050006678
+      invoice_date: 22/11/2026
+      vendor_name: SAIFMI2601063
+      total_amount: 47.00
+      vat_amount: 0.00
+      currency: SAR
+
+  Prompt: v2_structured
+    trial 1: 8.4s  done=stop  acc=37.5% (3/8)  vram=2330MiB  gpu=54%
+      invoice_number: SAIFMI2601063
+      invoice_date: 22/11/2026
+      vendor_name: alimall
+      total_amount: 47.00
+      vat_amount: 0.00
+      total_with_vat: 47.00
+    trial 2: 6.4s  done=stop  acc=37.5% (3/8)  vram=2330MiB  gpu=44%
+      invoice_number: SAIFMI2601063
+      invoice_date: 22/11/2026
+      vendor_name: alimall
+      total_amount: 47.00
+      vat_amount: 0.00
+      total_with_vat: 47.00
+
+  Prompt: v3_with_evidence
+    trial 1: 15.4s  done=stop  acc=0.0% (0/8)  vram=2330MiB  gpu=45%
+      invoice_number: {'value': 'SAIFMI2601063', 'evidence': 'SAIFMI2601063', 'confidence': 'high'}
+      invoice_date: {'value': '22/11/2026', 'evidence': '22/11/2026', 'confidence': 'high'}
+      total_amount: {'value': '47.00', 'evidence': '47.00', 'confidence': 'high'}
+      vat_amount: {'value': '0.00', 'evidence': '0.00', 'confidence': 'high'}
+      total_with_vat: {'value': '47.00', 'evidence': '47.00', 'confidence': 'high'}
+      currency: {'value': 'SAR', 'evidence': 'SAR', 'confidence': 'high'}
+    trial 2: 14.0s  done=stop  acc=0.0% (0/8)  vram=2330MiB  gpu=44%
+      invoice_number: {'value': 'SAIFMI2601063', 'evidence': 'SAIFMI2601063', 'confidence': 'high'}
+      invoice_date: {'value': '22/11/2026', 'evidence': '22/11/2026', 'confidence': 'high'}
+      total_amount: {'value': '47.00', 'evidence': '47.00', 'confidence': 'high'}
+      vat_amount: {'value': '0.00', 'evidence': '0.00', 'confidence': 'high'}
+      total_with_vat: {'value': '47.00', 'evidence': '47.00', 'confidence': 'high'}
+      currency: {'value': 'SAR', 'evidence': 'SAR', 'confidence': 'high'}
+
+  Prompt: v4_arabic_aware
+    trial 1: 8.0s  done=stop  acc=37.5% (3/8)  vram=2330MiB  gpu=31%
+      invoice_number: 9808336g1
+      invoice_date: 22/11/2026
+      total_amount: 47.00
+      vat_amount: 0.00
+      total_with_vat: 47.00
+      currency: SAR
+    trial 2: 6.0s  done=stop  acc=37.5% (3/8)  vram=2330MiB  gpu=45%
+      invoice_number: 9808336g1
+      invoice_date: 22/11/2026
+      total_amount: 47.00
+      vat_amount: 0.00
+      total_with_vat: 47.00
+      currency: SAR
+
+=======================================================
+Invoice: inv_01 (1424 chars OCR text)
+=======================================================
+
+  Prompt: v1_basic
+    trial 1: 8.7s  done=stop  acc=0.0% (0/4)  vram=2330MiB  gpu=44%
+      invoice_number: OCT26000082
+      invoice_date: 09DEC 2026
+      vendor_name: ALSAIF RECEMNA
+      total_amount: 4,200.00
+      vat_amount: 630.00
+      currency: USD
+    trial 2: 6.2s  done=stop  acc=0.0% (0/4)  vram=2330MiB  gpu=39%
+      invoice_number: OCT26000082
+      invoice_date: 09DEC 2026
+      vendor_name: ALSAIF RECEMNA
+      total_amount: 4,200.00
+      vat_amount: 630.00
+      currency: USD
+
+  Prompt: v2_structured
+    trial 1: 10.1s  done=stop  acc=0.0% (0/4)  vram=2330MiB  gpu=27%
+      invoice_number: None
+      invoice_date: 09DEC 2026
+      vendor_name: ALSAIF
+      total_amount: None
+      vat_amount: None
+      total_with_vat: None
+    trial 2: 5.9s  done=stop  acc=0.0% (0/4)  vram=2330MiB  gpu=22%
+      invoice_number: None
+      invoice_date: 09DEC 2026
+      vendor_name: ALSAIF
+      total_amount: None
+      vat_amount: None
+      total_with_vat: None
+
+  Prompt: v3_with_evidence
+    trial 1: 17.5s  done=stop  acc=0.0% (0/4)  vram=2330MiB  gpu=26%
+      invoice_number: {'value': None, 'evidence': '', 'confidence': 'low'}
+      invoice_date: {'value': None, 'evidence': '', 'confidence': 'low'}
+      total_amount: {'value': None, 'evidence': '', 'confidence': 'low'}
+      vat_amount: {'value': None, 'evidence': '', 'confidence': 'low'}
+      total_with_vat: {'value': None, 'evidence': '', 'confidence': 'low'}
+      currency: {'value': None, 'evidence': '', 'confidence': 'low'}
+    trial 2: 11.4s  done=stop  acc=0.0% (0/4)  vram=2330MiB  gpu=35%
+      invoice_number: {'value': None, 'evidence': '', 'confidence': 'low'}
+      invoice_date: {'value': None, 'evidence': '', 'confidence': 'low'}
+      total_amount: {'value': None, 'evidence': '', 'confidence': 'low'}
+      vat_amount: {'value': None, 'evidence': '', 'confidence': 'low'}
+      total_with_vat: {'value': None, 'evidence': '', 'confidence': 'low'}
+      currency: {'value': None, 'evidence': '', 'confidence': 'low'}
+
+  Prompt: v4_arabic_aware
+    trial 1: 12.0s  done=stop  acc=0.0% (0/4)  vram=2330MiB  gpu=47%
+      invoice_number: OCT26000082
+      invoice_date: 09DEC 2026
+      total_amount: 4,200.00
+      vat_amount: 630.00
+      total_with_vat: 4,830.00
+      currency: SAR
+    trial 2: 7.3s  done=stop  acc=0.0% (0/4)  vram=2330MiB  gpu=48%
+      invoice_number: OCT26000082
+      invoice_date: 09DEC 2026
+      total_amount: 4,200.00
+      vat_amount: 630.00
+      total_with_vat: 4,830.00
+      currency: SAR
+
+=======================================================
+SUMMARY — Accuracy by Prompt Version
+=======================================================
+Invoice    Prompt               Trial  Accuracy   Time    Invoice#        VAT amt   
+--------------------------------------------------------------------------------
+inv_07     v1_basic                  1 37.5%         16.0s 2050006678      0.00      
+inv_07     v1_basic                  2 37.5%          6.0s 2050006678      0.00      
+inv_07     v2_structured             1 37.5%          8.4s SAIFMI2601063   0.00      
+inv_07     v2_structured             2 37.5%          6.4s SAIFMI2601063   0.00      
+inv_07     v3_with_evidence          1 0.0%          15.4s SAIFMI2601063   0.00      
+inv_07     v3_with_evidence          2 0.0%          14.0s SAIFMI2601063   0.00      
+inv_07     v4_arabic_aware           1 37.5%          8.0s 9808336g1       0.00      
+inv_07     v4_arabic_aware           2 37.5%          6.0s 9808336g1       0.00      
+inv_01     v1_basic                  1 0.0%           8.7s OCT26000082     630.00    
+inv_01     v1_basic                  2 0.0%           6.2s OCT26000082     630.00    
+inv_01     v2_structured             1 0.0%          10.1s None            None      
+inv_01     v2_structured             2 0.0%           5.9s None            None      
+inv_01     v3_with_evidence          1 0.0%          17.5s None            None      
+inv_01     v3_with_evidence          2 0.0%          11.4s None            None      
+inv_01     v4_arabic_aware           1 0.0%          12.0s OCT26000082     630.00    
+inv_01     v4_arabic_aware           2 0.0%           7.3s OCT26000082     630.00    
+
+Report: c:\Users\LENOVO\Desktop\PDF2Excel\phase2\qwen3_validation\qwen3_validation_report.json
